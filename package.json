@@ -1,0 +1,9 @@
+{
+  "name": "kansai-trip-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:dist": "node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('index.html','dist/index.html');\"",
+    "deploy:cf": "npm run prepare:dist && cf deploy ./dist"
+  }
+}

@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>京阪神奈 9天8夜 自由行隨身攻略 (2027/1/17 - 1/25)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts: Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF9F5',      // 和紙米白
+            sand: '#F2EDE4',       // 暖沙底色
+            slateBlue: '#4A6B82',  // 灰藍色
+            forest: '#2D5A4C',     // 森林綠
+            coral: '#E06D53',      // 珊瑚橘
+            ink: '#1E293B',        // 深墨字色
+            cardBg: '#FFFFFF',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(30, 41, 59, 0.06)',
+            'fab': '0 8px 24px -4px rgba(224, 109, 83, 0.45)',
+            'bottom-nav': '0 -4px 20px rgba(30, 41, 59, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF9F5;
+      color: #1E293B;
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 日式青海波 (Seigaiha) 微透明紋理背景 */
+    .bg-seigaiha {
+      background-color: #2D5A4C;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M6 30a24 24 0 0 1 48 0M12 30a18 18 0 0 1 36 0M18 30a12 12 0 0 1 24 0M24 30a6 6 0 0 1 12 0'/%3E%3Cpath d='M-30 15a30 30 0 0 1 60 0M-24 15a24 24 0 0 1 48 0M-18 15a18 18 0 0 1 36 0M-12 15a12 12 0 0 1 24 0M-6 15a6 6 0 0 1 12 0'/%3E%3Cpath d='M30 15a30 30 0 0 1 60 0M36 15a24 24 0 0 1 48 0M42 15a18 18 0 0 1 36 0M48 15a12 12 0 0 1 24 0M54 15a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 登機證條碼裝飾 */
+    .barcode-deco {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #1E293B 0px, #1E293B 2px,
+        transparent 2px, transparent 4px,
+        #1E293B 4px, #1E293B 5px,
+        transparent 5px, transparent 8px,
+        #1E293B 8px, #1E293B 11px,
+        transparent 11px, transparent 13px,
+        #1E293B 13px, #1E293B 14px,
+        transparent 14px, transparent 18px
+      );
+    }
+
+    /* 護照入境章風格 */
+    .passport-stamp {
+      border-style: double;
+      border-width: 3px;
+      transform: rotate(-3deg);
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    /* 隱藏捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 99px;
+    }
+
+    /* 手機底部抽屜動畫 */
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet {
+      animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* iPhone 底部安全區 */
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #FFFFFF !important; color: #000000 !important; padding-bottom: 0 !important; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-28 md:pb-16 relative selection:bg-coral/20 selection:text-ink">
+
+  <!-- ==================== 頂部標題列 (含日式青海波紋理) ==================== -->
+  <header class="bg-seigaiha text-paper sticky top-0 z-40 shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+      <!-- 可編輯主標題 -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
+          <i class="ph-bold ph-compass text-xl text-coral"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-base md:text-xl font-bold tracking-wide outline-none border-b border-transparent hover:border-white/40 focus:border-coral focus:bg-black/20 px-1 py-0.5 rounded transition truncate">
+              京阪神奈 9天8夜 自由行隨身攻略
+            </h1>
+            <i class="ph-bold ph-pencil-simple text-xs text-white/60 shrink-0"></i>
+          </div>
+          <p class="text-[11px] text-white/75 px-1 font-mono tracking-wider">2027.01.17 — 01.25 ｜ KANSAI TRIP</p>
+        </div>
+      </div>
+
+      <!-- 快捷操作按鈕 -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="window.print()" class="min-h-[38px] flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-1.5 rounded-xl font-medium transition text-xs">
+          <i class="ph-bold ph-printer text-sm"></i>
+          <span class="hidden sm:inline">列印/PDF</span>
+        </button>
+        <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[38px] flex items-center gap-1 bg-coral/90 hover:bg-coral text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs" title="重置為初始行程">
+          <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+          <span class="hidden md:inline">重置</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 電腦版頂部導覽列 (手機版隱藏，改用底部固定導覽列) -->
+    <nav class="hidden md:flex max-w-5xl mx-auto px-4 gap-1 border-t border-white/15 text-sm">
+      <button onclick="switchTab('itinerary')" id="tab-desktop-itinerary" class="desktop-tab-btn border-b-2 border-coral text-white font-bold px-5 py-3 flex items-center gap-2 transition">
+        <i class="ph-bold ph-calendar-blank text-base"></i> 每日行程表
+      </button>
+      <button onclick="switchTab('flight')" id="tab-desktop-flight" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-5 py-3 flex items-center gap-2 transition">
+        <i class="ph-bold ph-airplane-tilt text-base"></i> 航班設定
+      </button>
+      <button onclick="switchTab('packing')" id="tab-desktop-packing" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-5 py-3 flex items-center gap-2 transition">
+        <i class="ph-bold ph-suitcase-rolling text-base"></i> 行李清單
+      </button>
+      <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-5 py-3 flex items-center gap-2 transition">
+        <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== 主內容區域 ==================== -->
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 py-5 space-y-5">
+
+    <!-- 登機證樣式航班資訊橫幅 (Boarding Pass) -->
+    <section onclick="switchTab('flight')" class="cursor-pointer group relative bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft overflow-hidden transition hover:border-slateBlue/50">
+      <!-- 頂部航空公司色條 -->
+      <div class="bg-slateBlue text-white px-4 py-2 flex items-center justify-between text-xs">
+        <div class="flex items-center gap-2 font-bold tracking-wide">
+          <i class="ph-fill ph-airplane-tilt text-coral text-sm"></i>
+          <span>BOARDING PASS</span>
+          <span class="opacity-50">|</span>
+          <span id="bp-airline-name" class="font-medium text-white/95">跨航高CP值組合 (IT + CI)</span>
+        </div>
+        <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full flex items-center gap-1 group-hover:bg-coral transition no-print">
+          <i class="ph-bold ph-arrows-left-right"></i> 切換航班
+        </span>
+      </div>
+
+      <!-- 登機證主體 -->
+      <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 relative">
+        <!-- 左側：起降機場大字代碼 -->
+        <div class="flex items-center justify-between md:justify-start gap-4 sm:gap-6 flex-1">
+          <div>
+            <div id="bp-dep-code" class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KHH</div>
+            <div id="bp-dep-city" class="text-[11px] text-slate-500 mt-1 font-medium">高雄小港</div>
+          </div>
+
+          <div class="flex-1 md:flex-none md:w-28 flex flex-col items-center">
+            <span id="bp-flight-type" class="text-[10px] font-bold text-forest bg-forest/10 px-2 py-0.5 rounded-full mb-1">直飛航班</span>
+            <div class="w-full flex items-center gap-1 text-slateBlue">
+              <div class="h-[2px] flex-1 border-b-2 border-dashed border-slateBlue/40"></div>
+              <i class="ph-fill ph-airplane text-coral text-lg transform rotate-90"></i>
+              <div class="h-[2px] flex-1 border-b-2 border-dashed border-slateBlue/40"></div>
+            </div>
+            <span class="text-[10px] font-mono text-slate-400 mt-1">9D8N TRIP</span>
+          </div>
+
+          <div class="text-right md:text-left">
+            <div class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KIX</div>
+            <div class="text-[11px] text-slate-500 mt-1 font-medium">大阪關西 T1</div>
+          </div>
+        </div>
+
+        <!-- 虛線撕裂線 + 兩側半圓票券缺口 (桌面版為垂直線，手機版為水平線) -->
+        <div class="relative flex md:flex-col items-center justify-center my-1 md:my-0 md:mx-2">
+          <!-- 手機版左右半圓缺口 -->
+          <div class="md:hidden absolute -left-6 w-5 h-5 rounded-full bg-paper border-r border-slate-200"></div>
+          <div class="md:hidden absolute -right-6 w-5 h-5 rounded-full bg-paper border-l border-slate-200"></div>
+          <div class="w-full md:w-px h-px md:h-16 border-b-2 md:border-b-0 md:border-l-2 border-dashed border-slate-200"></div>
+        </div>
+
+        <!-- 右側：去回程詳細時刻與條碼裝飾 -->
+        <div class="flex items-center justify-between gap-4 md:w-80 shrink-0">
+          <div class="space-y-1.5 text-xs flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="bg-forest text-white text-[10px] font-bold px-1.5 py-0.5 rounded">去程</span>
+              <span id="bp-dep-info" class="font-mono font-bold text-ink">IT284 06:55 ➔ 10:40</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="bg-coral text-white text-[10px] font-bold px-1.5 py-0.5 rounded">回程</span>
+              <span id="bp-ret-info" class="font-mono font-bold text-ink">CI177 20:35 ➔ 22:50</span>
+            </div>
+          </div>
+          <!-- 條碼裝飾 -->
+          <div class="hidden sm:flex flex-col items-center opacity-75">
+            <div class="w-10 h-11 barcode-deco"></div>
+            <span class="text-[8px] font-mono text-slate-400 tracking-widest mt-0.5">KANSAI27</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: 每日行程表 ==================== -->
+    <section id="sec-itinerary" class="space-y-4">
+      
+      <!-- 橫向滑動 Day 1 ~ Day 9 圓角膠囊選單 + 模式切換 -->
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print space-y-2.5">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="day-tabs-header">
+          <!-- JS 動態生成 Day 1 ~ Day 9 膠囊 -->
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button onclick="toggleViewMode()" class="min-h-[40px] flex-1 sm:flex-none text-xs bg-sand hover:bg-slate-200/70 text-ink font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
+            <i class="ph-bold ph-rows text-slateBlue text-sm" id="view-mode-icon"></i>
+            <span id="view-mode-text">切換為 9 天全覽</span>
+          </button>
+
+          <!-- 電腦版新增按鈕 (手機版使用右下角 FAB) -->
+          <button onclick="openAddEventModal()" class="hidden md:flex min-h-[40px] text-xs bg-coral hover:bg-[#c85a41] text-white font-bold px-4 py-2 rounded-xl transition items-center gap-1.5 shadow-sm">
+            <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
+          </button>
+        </div>
+      </div>
+
+      <!-- 行程時間軸容器 -->
+      <div id="timeline-container" class="space-y-6">
+        <!-- JS 動態渲染每日行程 -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: 航班設定 ==================== -->
+    <section id="sec-flight" class="hidden space-y-4">
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
+        <div class="flex items-center gap-2.5 mb-1.5">
+          <div class="w-9 h-9 rounded-xl bg-slateBlue/10 text-slateBlue flex items-center justify-center">
+            <i class="ph-bold ph-airplane-tilt text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">航班方案選擇</h2>
+            <p class="text-xs text-slate-500">點選後即時連動更新首頁登機證與起降資訊</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5" id="flight-options-grid">
+          <!-- JS 動態渲染航班選項 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: 行李清單 ==================== -->
+    <section id="sec-packing" class="hidden space-y-4">
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-forest/10 text-forest flex items-center justify-center">
+              <i class="ph-bold ph-suitcase-rolling text-xl"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-ink">出國行李打包清單</h2>
+              <p class="text-xs text-slate-500">勾選狀態自動儲存於本機瀏覽器</p>
+            </div>
+          </div>
+          <button onclick="showConfirmDialog('確定要重置所有行李勾選狀態嗎？', resetPackingChecklistConfirmed)" class="min-h-[40px] text-xs text-coral bg-coral/10 hover:bg-coral/20 font-bold px-3.5 py-2 rounded-xl transition">
+            重置勾選
+          </button>
+        </div>
+
+        <!-- 進度條 -->
+        <div class="bg-sand/80 border border-slate-200/60 rounded-2xl p-4 mb-5">
+          <div class="flex items-center justify-between text-xs font-bold text-ink mb-2">
+            <span class="flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-forest text-base"></i> 打包完成進度</span>
+            <span id="packing-progress-text" class="font-mono text-forest">0 / 0 (0%)</span>
+          </div>
+          <div class="w-full bg-white rounded-full h-3 overflow-hidden border border-slate-200/70">
+            <div id="packing-progress-bar" class="bg-gradient-to-r from-forest to-slateBlue h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 新增自訂項目 -->
+        <div class="flex gap-2 mb-6">
+          <input type="text" id="new-packing-item-input" placeholder="新增打包項目 (如：相機電池、暖暖包)..." class="min-h-[44px] flex-1 bg-paper border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-forest">
+          <button onclick="addCustomPackingItem()" class="min-h-[44px] bg-forest hover:bg-[#23473c] text-white px-5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+            新增
+          </button>
+        </div>
+
+        <!-- 分類清單 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="packing-grid">
+          <!-- JS 動態渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: 旅遊攻略 & 購物優惠券 ==================== -->
+    <section id="sec-guides" class="hidden space-y-5">
+      
+      <!-- 1. 撕票優惠券 (Ticket Stub Coupons) -->
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 rounded-xl bg-coral/15 text-coral flex items-center justify-center">
+            <i class="ph-bold ph-ticket text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">免稅購物優惠券指南</h2>
+            <p class="text-xs text-slate-500">結帳前出示「護照正本 + 條碼」，享最高 10% 免稅 + 7% 折扣</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          
+          <!-- Coupon 1: Bic Camera -->
+          <div class="relative flex bg-paper border border-coral/40 rounded-2xl overflow-hidden shadow-sm">
+            <div class="w-24 bg-coral text-white flex flex-col items-center justify-center p-2 text-center shrink-0 relative">
+              <span class="text-[10px] font-bold tracking-widest opacity-90">COUPON</span>
+              <span class="text-xl font-black font-mono leading-tight mt-0.5">17%</span>
+              <span class="text-[10px] font-bold">MAX OFF</span>
+              <!-- 票券半圓缺口 -->
+              <div class="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-coral/30"></div>
+              <div class="absolute -bottom-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-coral/30"></div>
+            </div>
+            <div class="p-3.5 flex-1 border-l-2 border-dashed border-coral/40 space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">Bic Camera 電器美妝</h3>
+              <p class="text-slate-600 leading-relaxed">• 免稅 10% + 相機/家電額外 <b>7%</b><br>• 藥妝/食品/清酒額外 <b>5%</b></p>
+              <p class="text-[11px] text-coral font-medium">💡 結帳時出示手機優惠券條碼即可</p>
+            </div>
+          </div>
+
+          <!-- Coupon 2: Don Quijote -->
+          <div class="relative flex bg-paper border border-slateBlue/40 rounded-2xl overflow-hidden shadow-sm">
+            <div class="w-24 bg-slateBlue text-white flex flex-col items-center justify-center p-2 text-center shrink-0 relative">
+              <span class="text-[10px] font-bold tracking-widest opacity-90">COUPON</span>
+              <span class="text-xl font-black font-mono leading-tight mt-0.5">15%</span>
+              <span class="text-[10px] font-bold">MAX OFF</span>
+              <div class="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-slateBlue/30"></div>
+              <div class="absolute -bottom-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-slateBlue/30"></div>
+            </div>
+            <div class="p-3.5 flex-1 border-l-2 border-dashed border-slateBlue/40 space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">驚安殿堂 唐吉訶德</h3>
+              <p class="text-slate-600 leading-relaxed">• 未稅滿 ¥10,000：免稅 10% + <b>5%</b><br>• 未稅滿 ¥30,000：免稅 10% + <b>7%</b></p>
+              <p class="text-[11px] text-slateBlue font-medium">💡 需現場開啟電子優惠券網頁點擊使用</p>
+            </div>
+          </div>
+
+          <!-- Coupon 3: Matsumoto Kiyoshi -->
+          <div class="relative flex bg-paper border border-forest/40 rounded-2xl overflow-hidden shadow-sm">
+            <div class="w-24 bg-forest text-white flex flex-col items-center justify-center p-2 text-center shrink-0 relative">
+              <span class="text-[10px] font-bold tracking-widest opacity-90">COUPON</span>
+              <span class="text-xl font-black font-mono leading-tight mt-0.5">17%</span>
+              <span class="text-[10px] font-bold">MAX OFF</span>
+              <div class="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-forest/30"></div>
+              <div class="absolute -bottom-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-forest/30"></div>
+            </div>
+            <div class="p-3.5 flex-1 border-l-2 border-dashed border-forest/40 space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">松本清 / 尚都樂客藥妝</h3>
+              <p class="text-slate-600 leading-relaxed">• 滿 ¥10,000 折 3% / 滿 ¥30,000 折 5%<br>• 滿 ¥50,000 免稅 10% + <b>7%</b></p>
+              <p class="text-[11px] text-forest font-medium">💡 合利他命、EVE、防曬美妝補貨必用</p>
+            </div>
+          </div>
+
+          <!-- Coupon 4: Department Stores -->
+          <div class="relative flex bg-paper border border-amber-600/40 rounded-2xl overflow-hidden shadow-sm">
+            <div class="w-24 bg-amber-700 text-white flex flex-col items-center justify-center p-2 text-center shrink-0 relative">
+              <span class="text-[10px] font-bold tracking-widest opacity-90">GUEST</span>
+              <span class="text-xl font-black font-mono leading-tight mt-0.5">5%</span>
+              <span class="text-[10px] font-bold">+ TAX FREE</span>
+              <div class="absolute -top-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-amber-600/30"></div>
+              <div class="absolute -bottom-2.5 -right-2.5 w-5 h-5 rounded-full bg-cardBg border border-amber-600/30"></div>
+            </div>
+            <div class="p-3.5 flex-1 border-l-2 border-dashed border-amber-600/40 space-y-1.5">
+              <h3 class="font-bold text-ink text-sm">大丸 / 高島屋 / 阪急百貨</h3>
+              <p class="text-slate-600 leading-relaxed">• 憑護照至 1F 服務台領取貴賓優惠卡<br>• 單筆滿 ¥3,000 享 <b>95折</b> 並可退稅</p>
+              <p class="text-[11px] text-amber-800 font-medium">💡 適用梅田阪急、心齋橋大丸與京都河原町</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. 關西交通全攻略 -->
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 rounded-xl bg-slateBlue/15 text-slateBlue flex items-center justify-center">
+            <i class="ph-bold ph-train text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">關西交通全攻略</h2>
+            <p class="text-xs text-slate-500">機場特急、ICOCA 綁定與跨城優惠票券</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          <div class="p-4 bg-paper rounded-xl border border-slate-200/80 space-y-1.5">
+            <h3 class="font-bold text-forest text-sm flex items-center gap-1.5"><i class="ph-bold ph-ticket"></i> HARUKA 機場特急</h3>
+            <p class="text-slate-600 leading-relaxed">
+              • <b>Day 1 關西機場 ➔ 京都</b>：預購電子票，於 KIX 白色機台掃護照領票，80 分鐘直達京都。<br>
+              • <b>Day 9 難波 ➔ 臨空城/機場</b>：搭南海電鐵空港急行（約 38 分鐘）最順路。
+            </p>
+          </div>
+
+          <div class="p-4 bg-paper rounded-xl border border-slate-200/80 space-y-1.5">
+            <h3 class="font-bold text-slateBlue text-sm flex items-center gap-1.5"><i class="ph-bold ph-device-mobile"></i> ICOCA (Apple Pay)</h3>
+            <p class="text-slate-600 leading-relaxed">
+              • 直接於 iPhone 錢包加入 <b>ICOCA / Suica</b>，隨時信用卡儲值，免排隊買票。<br>
+              • 京都公車、大阪地鐵、JR、近鐵與超商皆可一嗶通行。
+            </p>
+          </div>
+
+          <div class="p-4 bg-paper rounded-xl border border-slate-200/80 space-y-1.5">
+            <h3 class="font-bold text-coral text-sm flex items-center gap-1.5"><i class="ph-bold ph-map-trifold"></i> 推薦必買一日券</h3>
+            <p class="text-slate-600 leading-relaxed">
+              • <b>阪神電車一日券 (¥700)</b>：Day 6 難波往返神戶三宮必備，搭一趟來回就回本。<br>
+              • <b>大阪地鐵一日券</b>：Day 7、8 跑大阪城、梅田、通天閣極划算。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Day 5 USJ 環球影城攻略 -->
+      <div class="bg-seigaiha text-paper rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-3 border-b border-white/15 pb-3.5">
+          <div class="w-10 h-10 rounded-xl bg-coral text-white flex items-center justify-center text-xl shrink-0">
+            <i class="ph-bold ph-sparkle"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Day 5 日本環球影城 (USJ) 實戰攻略</h2>
+            <p class="text-xs text-white/75">週四平日入園｜超級任天堂世界整理券搶票秘訣</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs leading-relaxed">
+          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
+            <h3 class="font-bold text-coral text-sm">1. 入園前準備與 APP 綁定</h3>
+            <p class="text-white/90">• <b>提前綁定門票</b>：下載 USJ 官方 APP，先掃描綁定所有同行者的門票 QR Code。</p>
+            <p class="text-white/90">• <b>提早 45 分鐘排隊</b>：預計 08:30 開園，建議 07:45 前抵達大門（常提早開門）。</p>
+          </div>
+
+          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
+            <h3 class="font-bold text-coral text-sm">2. 瑪利歐「整理券」搶票步驟</h3>
+            <p class="text-white/90">• <b>過閘門立刻開 APP</b>：一通過驗票口，馬上點選「區域入場整理券」。</p>
+            <p class="text-white/90">• <b>全體同批次</b>：勾選所有綁定門票，搶取最早時段進入超級任天堂世界。</p>
+          </div>
+
+          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
+            <h3 class="font-bold text-coral text-sm">3. 省時排隊技巧</h3>
+            <p class="text-white/90">• <b>開園直衝</b>：搶完整理券後，先衝「哈利波特禁忌之旅」或「飛天翼龍」。</p>
+            <p class="text-white/90">• <b>Single Rider 單人通道</b>：若排隊超過 60 分鐘，善用單人通道可省下一半時間。</p>
+          </div>
+
+          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
+            <h3 class="font-bold text-coral text-sm">4. 1月冬季防風與錯峰用餐</h3>
+            <p class="text-white/90">• <b>海風防寒</b>：大阪灣冬季體感極冷，務必帶防風外套、毛帽與暖暖包。</p>
+            <p class="text-white/90">• <b>錯峰吃飯</b>：11:00 前或 14:30 後再進三根掃帚／奇諾比奧咖啡廳避開人潮。</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ==================== 手機版右下角浮動新增按鈕 (FAB) ==================== -->
+  <button id="mobile-fab" onclick="openAddEventModal()" aria-label="新增行程" class="md:hidden fixed bottom-20 right-4 z-40 w-14 h-14 rounded-full bg-coral hover:bg-[#c85a41] active:scale-95 text-white shadow-fab flex items-center justify-center transition no-print">
+    <i class="ph-bold ph-plus text-2xl"></i>
+  </button>
+
+  <!-- ==================== 手機版底部固定導覽列 (Fixed Bottom Tab Bar) ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cardBg/95 backdrop-blur-md border-t border-slate-200 shadow-bottom-nav pb-safe no-print">
+    <div class="grid grid-cols-4 h-16">
+      <button onclick="switchTab('itinerary')" id="tab-mobile-itinerary" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-coral font-bold transition">
+        <i class="ph-fill ph-calendar-blank text-xl"></i>
+        <span class="text-[11px]">每日行程</span>
+      </button>
+      <button onclick="switchTab('flight')" id="tab-mobile-flight" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
+        <i class="ph-bold ph-airplane-tilt text-xl"></i>
+        <span class="text-[11px]">航班設定</span>
+      </button>
+      <button onclick="switchTab('packing')" id="tab-mobile-packing" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
+        <i class="ph-bold ph-suitcase-rolling text-xl"></i>
+        <span class="text-[11px]">行李清單</span>
+      </button>
+      <button onclick="switchTab('guides')" id="tab-mobile-guides" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-400 font-medium transition">
+        <i class="ph-bold ph-ticket text-xl"></i>
+        <span class="text-[11px]">旅遊攻略</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== 編輯 / 新增行程彈窗 (手機版為 Bottom Sheet) ==================== -->
+  <div id="event-modal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-50 hidden flex items-end md:items-center justify-center md:p-4">
+    <div class="animate-sheet bg-white rounded-t-3xl md:rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-t md:border border-slate-200 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar pb-safe">
+      <!-- 手機版拖曳指示條 -->
+      <div class="md:hidden w-10 h-1.5 bg-slate-200 rounded-full mx-auto -mt-1 mb-2"></div>
+
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="event-modal-title" class="font-bold text-ink text-base flex items-center gap-2">
+          <i class="ph-bold ph-pencil-simple text-coral"></i> 編輯行程項目
+        </h3>
+        <button onclick="closeEventModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center">
+          <i class="ph-bold ph-x text-base"></i>
+        </button>
+      </div>
+
+      <form id="event-form" onsubmit="handleSaveEvent(event)" class="space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="modal-day-idx">
+        <input type="hidden" id="modal-spot-idx">
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1 text-xs">選擇天數</label>
+          <select id="modal-day-select" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink font-medium focus:outline-none focus:border-forest"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1 text-xs">時間</label>
+            <input type="text" id="modal-time" required placeholder="09:00 - 11:00" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-forest">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1 text-xs">標籤類別</label>
+            <select id="modal-tag" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-forest">
+              <option value="景點">景點</option>
+              <option value="美食">美食</option>
+              <option value="交通">交通</option>
+              <option value="購物">購物</option>
+              <option value="體驗">體驗</option>
+              <option value="住宿">住宿</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1 text-xs">景點 / 項目名稱</label>
+          <input type="text" id="modal-title-input" required placeholder="例如：伏見稻荷大社" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 font-bold text-ink focus:outline-none focus:border-forest">
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1 text-xs">Google 地圖搜尋地點 / 地址 (自動導航依據)</label>
+          <input type="text" id="modal-location" placeholder="輸入景點名稱或地址" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-forest">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1 text-xs">交通方式</label>
+            <input type="text" id="modal-transit" placeholder="例如：JR 奈良線 5 分鐘" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-forest">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1 text-xs">預估費用 / 門票</label>
+            <input type="text" id="modal-cost" placeholder="例如：門票 ¥500" class="min-h-[44px] w-full bg-paper border border-slate-200 rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-forest">
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 mb-1 text-xs">詳細說明 / 備註</label>
+          <textarea id="modal-desc" rows="3" placeholder="輸入必吃美食、拍照重點或預約資訊..." class="w-full bg-paper border border-slate-200 rounded-xl p-3 text-ink focus:outline-none focus:border-forest"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeEventModal()" class="min-h-[46px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+            取消
+          </button>
+          <button type="submit" class="min-h-[46px] rounded-xl bg-forest hover:bg-[#23473c] text-white font-bold transition shadow-sm">
+            儲存變更
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 自訂確認對話框 (手機版為 Bottom Sheet) ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 bg-ink/60 backdrop-blur-xs z-50 hidden flex items-end md:items-center justify-center md:p-4">
+    <div class="animate-sheet bg-white rounded-t-3xl md:rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t md:border border-slate-200 space-y-4 text-center pb-safe">
+      <div class="md:hidden w-10 h-1.5 bg-slate-200 rounded-full mx-auto -mt-2 mb-1"></div>
+      <div class="w-12 h-12 rounded-full bg-coral/15 text-coral flex items-center justify-center mx-auto text-2xl">
+        <i class="ph-bold ph-warning-circle"></i>
+      </div>
+      <h3 class="font-bold text-ink text-sm leading-relaxed" id="confirm-modal-msg">確定要執行此操作嗎？</h3>
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="min-h-[46px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">取消</button>
+        <button id="confirm-modal-btn" class="min-h-[46px] rounded-xl bg-coral hover:bg-[#c85a41] text-white text-sm font-bold transition">確定執行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT 核心邏輯 ==================== -->
+  <script>
+    // --- 航班設定資料 ---
+    const flightConfigs = {
+      COMBO: {
+        name: "跨航高CP值組合 (虎航去 + 華航回)",
+        depCode: "KHH",
+        depCity: "高雄小港",
+        type: "高雄直飛",
+        depInfo: "IT284 06:55 ➔ 10:40",
+        retInfo: "CI177 20:35 ➔ 22:50",
+        note: "極致早去晚回，兼顧票價與回程 23kg 托運額度",
+        priceTag: "約 NT$17,987"
+      },
+      CI: {
+        name: "中華航空 (China Airlines)",
+        depCode: "KHH",
+        depCity: "高雄小港",
+        type: "高雄直飛",
+        depInfo: "CI166 07:00 ➔ 10:40",
+        retInfo: "CI177 20:35 ➔ 22:50",
+        note: "同航開票規範統一，含機上餐飲與 23kg 托運",
+        priceTag: "約 NT$19,701"
+      },
+      BR: {
+        name: "長榮航空 (EVA Air)",
+        depCode: "KHH",
+        depCity: "高雄小港",
+        type: "高雄直飛",
+        depInfo: "BR182 07:05 ➔ 10:55",
+        retInfo: "BR147 20:35 ➔ 22:55",
+        note: "五星級傳統航空服務，時間帶與華航相近",
+        priceTag: "約 NT$20,809"
+      },
+      TPE_HSR: {
+        name: "桃園出發 + 左營高鐵來回",
+        depCode: "TPE",
+        depCity: "桃園國際機場",
+        type: "高鐵+機捷",
+        depInfo: "CI156 08:30 ➔ 12:00",
+        retInfo: "CI173 19:00 ➔ 21:10",
+        note: "含高鐵+機捷來回 $2,730，雙人可省約 $6,000-$8,000",
+        priceTag: "約 NT$16,847"
+      }
+    };
+
+    // --- 城市氣象座標與護照印章配色 ---
+    const cityMeta = {
+      '京都': { lat: 35.0116, lon: 135.7681, en: 'KYOTO', stampClass: 'text-forest border-forest bg-forest/5' },
+      '大阪': { lat: 34.6937, lon: 135.5023, en: 'OSAKA', stampClass: 'text-coral border-coral bg-coral/5' },
+      '神戶': { lat: 34.6901, lon: 135.1955, en: 'KOBE', stampClass: 'text-slateBlue border-slateBlue bg-slateBlue/5' },
+      '奈良': { lat: 34.6851, lon: 135.8048, en: 'NARA', stampClass: 'text-amber-700 border-amber-700 bg-amber-50' }
+    };
+    let weatherCache = {};
+
+    // --- 完整 9 天預設行程 ---
+    const defaultItineraryData = {
+      mainTitle: "京阪神奈 9天8夜 自由行隨身攻略",
+      selectedAirline: "COMBO",
+      days: [
+        {
+          dayNum: 1, date: "1/17 (日)", city: "京都",
+          title: "抵達關西 ➔ HARUKA 直奔京都 ➔ 伏見稻荷千本鳥居",
+          hotel: "京都車站周邊飯店",
+          spots: [
+            { time: "06:55 - 10:40", title: "搭機抵達大阪關西機場 (KIX T1)", location: "關西國際機場 第一航廈", tag: "交通", desc: "入境審查並領取行李，事前準備好 Visit Japan Web QR Code 截圖。", transit: "步行至 JR 關西機場站 (約 8 分鐘)", cost: "已含於機票" },
+            { time: "11:15 - 12:40", title: "搭乘 JR HARUKA 特急直達京都", location: "京都車站", tag: "交通", desc: "於白色機台掃描護照與預購 QR Code 領取實體車票，80 分鐘直達京都。", transit: "步行至飯店寄放行李", cost: "約 ¥1,800" },
+            { time: "13:00 - 14:15", title: "京都車站 Porta 地下街午餐", location: "京都車站 Porta 地下街", tag: "美食", desc: "寄放行李後享用東洋亭漢堡排，或到中村藤吉外帶抹茶霜淇淋。", transit: "搭 JR 奈良線至稻荷站 (5 分鐘)", cost: "約 ¥1,800" },
+            { time: "14:30 - 17:00", title: "伏見稻荷大社 (千本鳥居)", location: "伏見稻荷大社", tag: "景點", desc: "午後順光拍攝朱紅色千本鳥居，步行至奧社奉拜所參拜狐狸繪馬。", transit: "搭 JR 奈良線返回京都站 (5 分鐘)", cost: "免費參觀" },
+            { time: "18:00 - 20:30", title: "京都拉麵小路晚餐 & 空中徑路夜景", location: "京都拉麵小路", tag: "美食", desc: "於京都車站 10F 拉麵小路吃德島拉麵，餐後走空中徑路拍京都塔夜景。", transit: "步行返回飯店 Check-in", cost: "約 ¥1,200" }
+          ]
+        },
+        {
+          dayNum: 2, date: "1/18 (一)", city: "京都",
+          title: "古都經典散策：清水寺 ➔ 二三年坂 ➔ 錦市場 ➔ 祇園先斗町",
+          hotel: "京都車站周邊飯店",
+          spots: [
+            { time: "08:30 - 11:00", title: "清水寺 & 國寶清水舞台", location: "清水寺", tag: "景點", desc: "趁清晨遊客較少時登清水舞台俯瞰京都市景，並於音羽瀑布祈福。", transit: "步行順遊三年坂、二年坂", cost: "門票 ¥400" },
+            { time: "11:00 - 12:45", title: "二年坂、三年坂老街 & 榻榻米星巴克", location: "京都二寧坂ヤサカ茶屋店", tag: "景點", desc: "漫步石板老街，造訪百年町家改造的榻榻米星巴克與八坂之塔拍照點。", transit: "搭公車或步行前往錦市場 (15 分鐘)", cost: "咖啡約 ¥600" },
+            { time: "13:15 - 15:15", title: "錦市場 (京都人的廚房)", location: "錦市場", tag: "美食", desc: "品嚐三木雞卵玉子燒、鮮烤扇貝、和牛串與豆乳甜甜圈（留意店內站食規定）。", transit: "步行至八坂神社 (12 分鐘)", cost: "約 ¥2,000" },
+            { time: "15:45 - 18:00", title: "八坂神社 ➔ 花見小路 ➔ 祇園白川", location: "八坂神社", tag: "景點", desc: "傍晚欣賞舞殿點燈的八坂神社，漫步花見小路與祇園白川辰巳大明神。", transit: "步行跨過鴨川至先斗町", cost: "免費參觀" },
+            { time: "18:30 - 20:30", title: "先斗町巷弄京料理 / 雞水炊鍋", location: "先斗町", tag: "美食", desc: "在充滿江戶風情的石板窄巷享用暖呼呼的雞水炊鍋或京風串燒。", transit: "搭地鐵或公車返回京都站", cost: "約 ¥3,500" }
+          ]
+        },
+        {
+          dayNum: 3, date: "1/19 (二)", city: "京都",
+          title: "嵐山竹林小徑 ➔ 金閣寺冬景 ➔ 四條河原町購物",
+          hotel: "京都車站周邊飯店",
+          spots: [
+            { time: "08:30 - 11:15", title: "嵐山竹林小徑 ➔ 野宮神社 ➔ 天龍寺", location: "嵐山竹林小徑", tag: "景點", desc: "搭 JR 嵯峨野線抵達嵐山，穿過竹林小徑參拜野宮神社與世界遺產天龍寺。", transit: "步行至渡月橋 (10 分鐘)", cost: "天龍寺 ¥500" },
+            { time: "11:15 - 13:00", title: "渡月橋 & 桂川畔 % Arabica 咖啡", location: "% Arabica Kyoto Arashiyama", tag: "美食", desc: "在桂川畔品嚐人氣拿鐵，順逛嵐山商店街吃湯豆腐或和牛可樂餅。", transit: "搭嵐電轉公車前往金閣寺 (35 分鐘)", cost: "約 ¥1,500" },
+            { time: "13:45 - 15:30", title: "金閣寺 (鹿苑寺)", location: "鹿苑寺 (金閣寺)", tag: "景點", desc: "欣賞金箔舍利殿倒映鏡湖池，若逢冬季降雪更有絕美「雪金閣」奇景。", transit: "搭市公車 205 號至四條河原町", cost: "門票 ¥500" },
+            { time: "16:30 - 19:00", title: "四條河原町 & 新京極商店街", location: "四條河原町", tag: "購物", desc: "逛高島屋、大丸百貨、任天堂京都店 (Nintendo KYOTO) 與新京極藥妝。", transit: "步行至晚餐地點", cost: "自由購物" },
+            { time: "19:15 - 20:45", title: "京都勝牛炸牛排晚餐", location: "京都勝牛 四條河原町店", tag: "美食", desc: "品嚐外酥內嫩的 60 秒現炸牛排，搭配山葵與溫泉蛋沾醬。", transit: "搭地鐵返回京都車站飯店", cost: "約 ¥2,200" }
+          ]
+        },
+        {
+          dayNum: 4, date: "1/20 (三)", city: "奈良",
+          title: "京都退房 ➔ 奈良公園餵鹿與東大寺 ➔ 進駐大阪難波",
+          hotel: "大阪難波 / 心齋橋周邊飯店",
+          spots: [
+            { time: "08:30 - 09:30", title: "京都退房 ➔ 搭近鐵直達奈良寄放行李", location: "近鐵奈良站", tag: "交通", desc: "搭乘近鐵京都線直達近鐵奈良站，將大件行李寄放於站內大型置物櫃。", transit: "步行至奈良公園 (10 分鐘)", cost: "車資 ¥760 / 寄物 ¥800" },
+            { time: "09:45 - 12:15", title: "奈良公園餵鹿 & 東大寺大佛殿", location: "東大寺", tag: "景點", desc: "購買鹿仙貝與小鹿互動拍照，參觀世界最大木造建築東大寺大佛殿。", transit: "步行前往春日大社 (15 分鐘)", cost: "門票 ¥600 / 仙貝 ¥200" },
+            { time: "12:30 - 14:30", title: "春日大社 & 奈良町志津香釜飯", location: "春日大社", tag: "美食", desc: "漫步森林石燈籠參道，午餐享用現煮志津香釜飯與中谷堂現搗艾草麻糬。", transit: "回車站取行李，搭近鐵直達大阪難波 (40 分鐘)", cost: "約 ¥2,000" },
+            { time: "15:30 - 17:00", title: "大阪難波飯店 Check-in 休息", location: "大阪難波站", tag: "住宿", desc: "辦理入住手續，放置行李稍作充電。", transit: "步行至道頓堀 (5 分鐘)", cost: "住宿費" },
+            { time: "17:30 - 21:00", title: "道頓堀跑跑人 ➔ 心齋橋筋美食血拚", location: "道頓堀固力果跑跑人招牌", tag: "購物", desc: "拍攝固力果招牌，吃章魚燒、千房大阪燒，並開啟心齋橋藥妝採買模式。", transit: "步行返回飯店", cost: "自由消費" }
+          ]
+        },
+        {
+          dayNum: 5, date: "1/21 (四)", city: "大阪",
+          title: "日本環球影城 (USJ) 全日狂歡（週四平日避人潮）",
+          hotel: "大阪難波 / 心齋橋周邊飯店",
+          spots: [
+            { time: "07:15 - 08:00", title: "難波出發 ➔ 抵達 USJ 大門排隊", location: "Universal City 站", tag: "交通", desc: "搭阪神轉 JR 夢咲線至環球城站，提早 45 分鐘排隊準備衝開園。", transit: "步行至驗票口 (5 分鐘)", cost: "車資 ¥360" },
+            { time: "08:30 - 12:30", title: "超級任天堂世界 (瑪利歐園區)", location: "日本環球影城", tag: "體驗", desc: "入園瞬間用 USJ APP 搶整理券！玩瑪利歐賽車、耀西冒險，吃奇諾比奧咖啡廳。", transit: "園區內步行", cost: "門票約 ¥8,600" },
+            { time: "12:30 - 16:30", title: "哈利波特魔法世界 & 飛天翼龍", location: "哈利波特的魔法世界", tag: "體驗", desc: "體驗禁忌之旅、喝奶油啤酒，並利用 Single Rider 挑戰飛天翼龍與好萊塢美夢。", transit: "園區內步行", cost: "餐飲自理" },
+            { time: "17:00 - 19:00", title: "好萊塢大道夜景 & 紀念品採購", location: "日本環球影城", tag: "購物", desc: "採買瑪利歐、小小兵與哈利波特限定周邊，拍夜間地球儀。", transit: "步行至 Citywalk", cost: "自由購物" },
+            { time: "19:15 - 21:00", title: "Universal Citywalk 晚餐 ➔ 返回難波", location: "Universal Citywalk Osaka", tag: "美食", desc: "在園區外享用 Shake Shack 漢堡或風神雷神拉麵後搭車回難波。", transit: "搭電車回難波 (25 分鐘)", cost: "約 ¥2,000" }
+          ]
+        },
+        {
+          dayNum: 6, date: "1/22 (五)", city: "神戶",
+          title: "異國港都神戶：北野異人館 ➔ 神戶牛排 ➔ 神戶港夜景",
+          hotel: "大阪難波 / 心齋橋周邊飯店",
+          spots: [
+            { time: "09:00 - 10:00", title: "搭阪神電車直達神戶三宮", location: "神戶三宮站", tag: "交通", desc: "使用阪神電車一日券，從大阪難波搭快速急行約 45 分鐘直達三宮。", transit: "步行上坡至北野異人館 (15 分鐘)", cost: "阪神一日券 ¥700" },
+            { time: "10:15 - 12:30", title: "北野異人館街 & 北野物語館星巴克", location: "風見雞館", tag: "景點", desc: "參觀紅磚風見雞館與萌黃之館，在百年洋房星巴克概念店打卡。", transit: "步行返回三宮商圈 (15 分鐘)", cost: "門票約 ¥650" },
+            { time: "12:45 - 14:30", title: "頂級神戶牛排鐵板燒午餐", location: "神戶牛排 Ishida 三宮店", tag: "美食", desc: "享用入口即化的 A5 神戶牛午間鐵板燒套餐（建議出發前 1 個月預約）。", transit: "搭地鐵或 City Loop 至神戶港 (15 分鐘)", cost: "約 ¥7,000" },
+            { time: "15:00 - 17:30", title: "神戶港 umie 商場 & 馬賽克廣場", location: "Kobe Harborland umie", tag: "購物", desc: "逛海景商場、吉卜力橡子共和國與麵包超人博物館外圍。", transit: "步行至港邊觀景步道", cost: "自由購物" },
+            { time: "17:45 - 20:00", title: "神戶港塔璀璨夜景 & 港灣晚餐", location: "神戶港塔", tag: "景點", desc: "拍攝紅色神戶港塔與摩天輪倒影，晚餐後搭阪神電車返回大阪難波。", transit: "搭阪神電車返回難波 (45 分鐘)", cost: "約 ¥3,000" }
+          ]
+        },
+        {
+          dayNum: 7, date: "1/23 (六)", city: "大阪",
+          title: "大阪城天守閣 ➔ 梅田百貨戰區 ➔ 藍天大廈百萬夜景",
+          hotel: "大阪難波 / 心齋橋周邊飯店",
+          spots: [
+            { time: "09:00 - 11:45", title: "大阪城公園 & 天守閣", location: "大阪城天守閣", tag: "景點", desc: "漫步護城河與梅林，登上天守閣 8F 展望台俯瞰大阪市區全景。", transit: "搭地鐵前往梅田 (20 分鐘)", cost: "門票 ¥600" },
+            { time: "12:15 - 16:30", title: "梅田商圈 (LUCUA、大丸、阪急百貨)", location: "大丸梅田店", tag: "購物", desc: "吃利久牛舌午餐，逛大丸 13F 寶可夢中心與 Nintendo OSAKA 旗艦店。", transit: "步行至梅田藍天大廈 (10 分鐘)", cost: "自由購物" },
+            { time: "17:00 - 19:15", title: "梅田藍天大廈 空中庭園展望台", location: "梅田藍天大廈", tag: "景點", desc: "搭透明電梯登頂 173 公尺露天展望台，拍 360 度大阪夕陽與城市夜景。", transit: "搭御堂筋線返回心齋橋", cost: "門票 ¥1,500" },
+            { time: "19:45 - 21:30", title: "心齋橋黑毛和牛燒肉晚餐", location: "松阪牛燒肉 M 法善寺橫丁店", tag: "美食", desc: "品嚐厚切牛舌與入口即化的松阪和牛拼盤，犒賞雙腳。", transit: "步行返回難波飯店", cost: "約 ¥6,500" }
+          ]
+        },
+        {
+          dayNum: 8, date: "1/24 (日)", city: "大阪",
+          title: "難波八坂神社 ➔ 通天閣新世界 ➔ 心齋橋最後補貨",
+          hotel: "大阪難波 / 心齋橋周邊飯店",
+          spots: [
+            { time: "09:30 - 11:00", title: "難波八坂神社 (巨型獅子殿)", location: "難波八坂神社", tag: "景點", desc: "朝聖 12 公尺高巨型獅子頭本殿，祈求招福勝運與金運。", transit: "搭御堂筋線至動物園前站 (8 分鐘)", cost: "免費參觀" },
+            { time: "11:30 - 14:15", title: "通天閣 & 新世界昭和老街炸串", location: "通天閣", tag: "美食", desc: "登通天閣拍復古霓虹街景，午餐吃元祖串炸達摩（記得醬汁不可二次沾）。", transit: "搭地鐵至日本橋站 (10 分鐘)", cost: "門票 ¥900 / 餐 ¥1,500" },
+            { time: "14:45 - 18:00", title: "千日前道具屋筋 & 心齋橋藥妝最後補貨", location: "千日前道具屋筋商店街", tag: "購物", desc: "逛日本職人餐具街，隨後於唐吉訶德、松本清或 Bic Camera 用優惠券掃貨。", transit: "步行回飯店放戰利品", cost: "自由購物" },
+            { time: "18:45 - 21:00", title: "道頓堀蟹道樂 / 居酒屋慶功宴", location: "蟹道樂 道頓堀本店", tag: "美食", desc: "旅程最後一晚享用螃蟹會席料理或串燒居酒屋，回飯店打包行李。", transit: "步行返回飯店", cost: "約 ¥7,000" }
+          ]
+        },
+        {
+          dayNum: 9, date: "1/25 (一)", city: "大阪",
+          title: "難波退房 ➔ 臨空城 Outlet 血拚 ➔ 關西機場滿載返台",
+          hotel: "溫暖的家",
+          spots: [
+            { time: "09:00 - 10:00", title: "飯店退房 ➔ 搭南海電鐵至臨空城", location: "臨空城站 (Rinku-Town)", tag: "交通", desc: "從難波搭南海電鐵空港急行（約 38 分鐘）至臨空城站，行李寄放置物櫃。", transit: "步行至 Outlet (6 分鐘)", cost: "車資 ¥780 / 寄物 ¥800" },
+            { time: "10:15 - 16:30", title: "臨空城 Outlet (Rinku Premium Outlets)", location: "Rinku Premium Outlets", tag: "購物", desc: "關西最大海景 Outlet 最後採買（ASICS、Mont-bell、Nike、精品），海景區午餐。", transit: "搭一站電車至關西機場 (6 分鐘)", cost: "自由購物" },
+            { time: "17:30 - 20:15", title: "關西機場 T1 報到託運 & 免稅店補貨", location: "關西國際機場 第一航廈", tag: "交通", desc: "辦理登機與行李託運，出關後掃貨 Royce 生巧克力、白色戀人與伴手禮。", transit: "前往登機門", cost: "免稅自理" },
+            { time: "20:35 - 22:50", title: "搭機返抵台灣，圓滿結束 9 天旅程", location: "高雄國際機場 (KHH)", tag: "交通", desc: "平安降落返抵國門，提取行李回家好好休息！", transit: "捷運或計程車回家", cost: "-" }
+          ]
+        }
+      ]
+    };
+
+    // --- 行李預設分類 ---
+    const defaultPackingCategories = {
+      "重要證件與金融": ["護照正本 (效期6個月以上)", "Visit Japan Web 截圖", "日幣現金", "海外高回饋信用卡 (2張以上)", "網卡 / eSIM 設定完成"],
+      "1月冬季保暖衣物": ["防風羽絨衣 / 大衣", "發熱衣與保暖褲", "圍巾 / 毛帽 / 手套", "好走耐穿運動鞋", "貼式暖暖包"],
+      "3C 與攝影裝備": ["行動電源 (限隨身手提)", "多孔快充頭 / 充電線", "相機 / 記憶卡 / 備用電池", "iPhone 錢包綁定 ICOCA"],
+      "旅行隨身小物": ["折疊傘", "保溫瓶", "環保購物袋 (退稅購物用)", "個人常備藥 / 休足時間"]
+    };
+
+    // --- 狀態管理 ---
+    let appData = null;
+    let activeDayFilter = 1;
+    let viewMode = 'single';
+    let packingState = {};
+    let pendingConfirmAction = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppData();
+      renderAll();
+      fetchAllCityWeather();
+    });
+
+    function loadAppData() {
+      const saved = localStorage.getItem('kansai_2027_app_v2');
+      if (saved) {
+        try { appData = JSON.parse(saved); } catch (e) { appData = JSON.parse(JSON.stringify(defaultItineraryData)); }
+      } else {
+        appData = JSON.parse(JSON.stringify(defaultItineraryData));
+      }
+
+      const savedPacking = localStorage.getItem('kansai_2027_packing_v2');
+      if (savedPacking) {
+        try { packingState = JSON.parse(savedPacking); } catch (e) { initDefaultPackingState(); }
+      } else {
+        initDefaultPackingState();
+      }
+    }
+
+    function saveAppData() {
+      localStorage.setItem('kansai_2027_app_v2', JSON.stringify(appData));
+      renderMainTitle();
+      renderBoardingPass();
+      renderTimeline();
+    }
+
+    function saveMainTitle(newTitle) {
+      if (newTitle && newTitle.trim()) {
+        appData.mainTitle = newTitle.trim();
+        saveAppData();
+      }
+    }
+
+    // --- 自訂確認對話框 ---
+    function showConfirmDialog(msg, onConfirm) {
+      document.getElementById('confirm-modal-msg').innerText = msg;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirm-modal-btn').addEventListener('click', () => {
+      if (pendingConfirmAction) pendingConfirmAction();
+      closeConfirmModal();
+    });
+
+    function resetItineraryConfirmed() {
+      appData = JSON.parse(JSON.stringify(defaultItineraryData));
+      activeDayFilter = 1;
+      viewMode = 'single';
+      saveAppData();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderMainTitle();
+      renderBoardingPass();
+      renderDayTabsHeader();
+      renderTimeline();
+      renderFlightOptions();
+      renderPackingList();
+    }
+
+    function renderMainTitle() {
+      const el = document.getElementById('app-main-title');
+      if (el && appData.mainTitle) el.innerText = appData.mainTitle;
+    }
+
+    // --- 登機證渲染 ---
+    function renderBoardingPass() {
+      const key = appData.selectedAirline || 'COMBO';
+      const cfg = flightConfigs[key] || flightConfigs.COMBO;
+      document.getElementById('bp-airline-name').innerText = cfg.name;
+      document.getElementById('bp-dep-code').innerText = cfg.depCode;
+      document.getElementById('bp-dep-city').innerText = cfg.depCity;
+      document.getElementById('bp-flight-type').innerText = cfg.type;
+      document.getElementById('bp-dep-info').innerText = cfg.depInfo;
+      document.getElementById('bp-ret-info').innerText = cfg.retInfo;
+    }
+
+    // --- 分頁切換 (同時連動手機底部導覽列與電腦頂部導覽列) ---
+    function switchTab(tabId) {
+      // 電腦版頁籤樣式
+      document.querySelectorAll('.desktop-tab-btn').forEach(btn => {
+        btn.classList.remove('border-coral', 'text-white', 'font-bold');
+        btn.classList.add('border-transparent', 'text-white/70');
+      });
+      const dBtn = document.getElementById(`tab-desktop-${tabId}`);
+      if (dBtn) {
+        dBtn.classList.add('border-coral', 'text-white', 'font-bold');
+        dBtn.classList.remove('border-transparent', 'text-white/70');
+      }
+
+      // 手機版底部導覽列樣式
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        btn.classList.remove('text-coral', 'font-bold');
+        btn.classList.add('text-slate-400', 'font-medium');
+        const icon = btn.querySelector('i');
+        if (icon) { icon.classList.remove('ph-fill'); icon.classList.add('ph-bold'); }
+      });
+      const mBtn = document.getElementById(`tab-mobile-${tabId}`);
+      if (mBtn) {
+        mBtn.classList.add('text-coral', 'font-bold');
+        mBtn.classList.remove('text-slate-400', 'font-medium');
+        const icon = mBtn.querySelector('i');
+        if (icon) { icon.classList.remove('ph-bold'); icon.classList.add('ph-fill'); }
+      }
+
+      // 區塊顯示控制
+      ['itinerary', 'flight', 'packing', 'guides'].forEach(sec => {
+        const el = document.getElementById(`sec-${sec}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`sec-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      // 僅在每日行程分頁顯示手機版右下角 FAB
+      const fab = document.getElementById('mobile-fab');
+      if (fab) {
+        if (tabId === 'itinerary') fab.classList.remove('hidden');
+        else fab.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 橫向膠囊選單 ---
+    function renderDayTabsHeader() {
+      const container = document.getElementById('day-tabs-header');
+      if (!container) return;
+
+      let html = '';
+      appData.days.forEach((d, idx) => {
+        const dayNum = idx + 1;
+        const isActive = (viewMode === 'single' && activeDayFilter === dayNum);
+        html += `
+          <button onclick="selectSingleDay(${dayNum})" class="min-h-[42px] px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 shrink-0 ${isActive ? 'bg-forest text-white shadow-sm' : 'bg-paper border border-slate-200 text-ink hover:bg-sand'}">
+            <span>Day ${dayNum}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-sand text-slateBlue'}">${d.city}</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+
+      document.getElementById('view-mode-text').innerText = (viewMode === 'single') ? '切換為 9 天全覽' : '切換為單日模式';
+      document.getElementById('view-mode-icon').className = (viewMode === 'single') ? 'ph-bold ph-rows text-slateBlue text-sm' : 'ph-bold ph-columns text-slateBlue text-sm';
+    }
+
+    function selectSingleDay(dayNum) {
+      activeDayFilter = dayNum;
+      viewMode = 'single';
+      renderDayTabsHeader();
+      renderTimeline();
+    }
+
+    function toggleViewMode() {
+      viewMode = (viewMode === 'single') ? 'all' : 'single';
+      renderDayTabsHeader();
+      renderTimeline();
+    }
+
+    function navigateDay(delta) {
+      const nextDay = activeDayFilter + delta;
+      if (nextDay >= 1 && nextDay <= 9) {
+        selectSingleDay(nextDay);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+      }
+    }
+
+    // --- Open-Meteo 實時氣象 ---
+    async function fetchAllCityWeather() {
+      for (const cityName of Object.keys(cityMeta)) {
+        const meta = cityMeta[cityName];
+        try {
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${meta.lat}&longitude=${meta.lon}&current_weather=true&daily=precipitation_probability_max&timezone=Asia%2FTokyo`;
+          const res = await fetch(url);
+          const data = await res.json();
+          weatherCache[cityName] = {
+            temp: Math.round(data.current_weather.temperature),
+            pop: data.daily.precipitation_probability_max[0] || 0
+          };
+        } catch (e) {
+          weatherCache[cityName] = null;
+        }
+      }
+      renderTimeline();
+    }
+
+    // --- 每日行程時間軸渲染 ---
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      if (!container) return;
+      let html = '';
+
+      appData.days.forEach((dayData, dIdx) => {
+        const dayNum = dIdx + 1;
+        if (viewMode === 'single' && activeDayFilter !== dayNum) return;
+
+        const meta = cityMeta[dayData.city] || cityMeta['大阪'];
+        const cityWeather = weatherCache[dayData.city];
+        const weatherHtml = cityWeather
+          ? `<div class="flex items-center gap-1.5 text-xs font-mono font-bold text-slateBlue bg-paper px-2.5 py-1 rounded-xl border border-slate-200/80">
+               <i class="ph-fill ph-cloud-sun text-coral text-sm"></i>
+               <span>${cityWeather.temp}°C</span>
+               <span class="text-slate-300">|</span>
+               <i class="ph-fill ph-drop text-sky-500 text-xs"></i>
+               <span>${cityWeather.pop}%</span>
+             </div>`
+          : `<div class="text-[11px] text-slate-400 bg-paper px-2.5 py-1 rounded-xl border border-slate-200/60">氣象更新中...</div>`;
+
+        html += `
+          <article class="bg-cardBg border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-soft print-shadow-none page-break space-y-4">
+            
+            <!-- 單日標題列 (含護照入境章城市徽章 + 實時天氣) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <div class="flex items-center gap-3">
+                <!-- 護照入境章風格城市徽章 -->
+                <div class="passport-stamp ${meta.stampClass} px-2.5 py-1 rounded-lg text-center leading-tight shrink-0">
+                  <div class="text-[9px] font-mono font-bold tracking-widest opacity-80">${meta.en}</div>
+                  <div class="text-xs font-black tracking-wider">${dayData.city}</div>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="bg-ink text-white font-mono font-bold text-xs px-2 py-0.5 rounded-md">DAY ${dayData.dayNum}</span>
+                    <span class="font-bold text-ink text-sm sm:text-base">${dayData.date}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 flex items-center gap-1 mt-1">
+                    <i class="ph-fill ph-bed text-slateBlue"></i>
+                    <span>${dayData.hotel}</span>
+                  </div>
+                </div>
+              </div>
+              ${weatherHtml}
+            </div>
+
+            <!-- 當日主題 -->
+            <div class="font-bold text-sm text-ink bg-sand/70 px-3.5 py-2.5 rounded-xl border border-slate-200/50 flex items-center gap-2">
+              <i class="ph-fill ph-map-pin-line text-coral text-base shrink-0"></i>
+              <span>${dayData.title}</span>
+            </div>
+
+            <!-- 景點時間軸 -->
+            <div class="space-y-3.5 relative pl-3 sm:pl-4 border-l-2 border-slate-200 ml-1.5 pt-1">
+        `;
+
+        dayData.spots.forEach((spot, sIdx) => {
+          const locQuery = encodeURIComponent(spot.location || spot.title);
+          const mapNavUrl = `https://www.google.com/maps/search/?api=1&query=${locQuery}`;
+          let transitRouteUrl = '';
+          if (sIdx > 0) {
+            const prevSpot = dayData.spots[sIdx - 1];
+            const prevLoc = encodeURIComponent(prevSpot.location || prevSpot.title);
+            transitRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${prevLoc}&destination=${locQuery}&travelmode=transit`;
+          }
+
+          let tagClass = 'bg-slateBlue/10 text-slateBlue';
+          if (spot.tag === '美食') tagClass = 'bg-coral/15 text-coral';
+          if (spot.tag === '景點') tagClass = 'bg-forest/15 text-forest';
+          if (spot.tag === '購物') tagClass = 'bg-purple-100 text-purple-700';
+          if (spot.tag === '體驗') tagClass = 'bg-amber-100 text-amber-800';
+
+          html += `
+            <div class="relative pl-4 sm:pl-5 group">
+              <!-- 時間軸圓點 -->
+              <div class="absolute -left-[21px] sm:-left-[25px] top-3.5 w-3.5 h-3.5 rounded-full bg-paper border-[3px] border-coral group-hover:scale-125 transition"></div>
+
+              <div class="bg-paper/70 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 space-y-2.5 hover:border-slateBlue/50 hover:bg-white transition">
+                
+                <!-- 時間與操作列 -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-xs text-slateBlue bg-white px-2 py-0.5 rounded-md border border-slate-200/70">${spot.time}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full font-bold ${tagClass}">${spot.tag}</span>
+                  </div>
+                  
+                  <div class="flex items-center gap-1 no-print">
+                    <button onclick="moveSpot(${dIdx}, ${sIdx}, -1)" title="上移" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-sand hover:text-ink ${sIdx === 0 ? 'opacity-25 pointer-events-none' : ''}">
+                      <i class="ph-bold ph-arrow-up text-sm"></i>
+                    </button>
+                    <button onclick="moveSpot(${dIdx}, ${sIdx}, 1)" title="下移" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-sand hover:text-ink ${sIdx === dayData.spots.length - 1 ? 'opacity-25 pointer-events-none' : ''}">
+                      <i class="ph-bold ph-arrow-down text-sm"></i>
+                    </button>
+                    <button onclick="openEditEventModal(${dIdx}, ${sIdx})" class="h-8 px-2.5 bg-sand hover:bg-slate-200 text-ink rounded-lg text-xs font-bold flex items-center gap-1 transition">
+                      <i class="ph-bold ph-pencil-simple"></i> 編輯
+                    </button>
+                    <button onclick="showConfirmDialog('確定要刪除「${spot.title}」嗎？', () => deleteSpotConfirmed(${dIdx}, ${sIdx}))" title="刪除" class="w-8 h-8 rounded-lg flex items-center justify-center text-coral/80 hover:bg-coral/10 hover:text-coral transition">
+                      <i class="ph-bold ph-trash text-sm"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 景點標題與地點 -->
+                <div>
+                  <h4 class="font-bold text-ink text-sm sm:text-base">${spot.title}</h4>
+                  <div class="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                    <i class="ph-fill ph-map-pin text-coral"></i>
+                    <span>${spot.location}</span>
+                  </div>
+                </div>
+
+                <!-- 說明 -->
+                <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">${spot.desc}</p>
+
+                <!-- 底部交通、費用與 Google 導航按鈕 -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-2.5 border-t border-slate-200/70 gap-2.5 text-xs">
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-500">
+                    ${spot.transit ? `<span class="flex items-center gap-1"><i class="ph-bold ph-path text-slateBlue"></i> ${spot.transit}</span>` : ''}
+                    ${spot.cost ? `<span class="flex items-center gap-1"><i class="ph-bold ph-coins text-amber-600"></i> ${spot.cost}</span>` : ''}
+                  </div>
+
+                  <div class="flex items-center gap-2 no-print">
+                    ${transitRouteUrl ? `
+                      <a href="${transitRouteUrl}" target="_blank" class="min-h-[38px] flex-1 sm:flex-none justify-center text-xs bg-slateBlue/10 hover:bg-slateBlue/20 text-slateBlue px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition">
+                        <i class="ph-bold ph-train"></i> 交通路線
+                      </a>
+                    ` : ''}
+                    <a href="${mapNavUrl}" target="_blank" class="min-h-[38px] flex-1 sm:flex-none justify-center text-xs bg-forest hover:bg-[#23473c] text-white px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition">
+                      <i class="ph-bold ph-navigation-arrow"></i> Google 導航
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          `;
+        });
+
+        html += `</div>`;
+
+        // 單日模式底部大面積「上一天 / 下一天」切換鍵 (單手大拇指好按)
+        if (viewMode === 'single') {
+          html += `
+            <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 no-print">
+              <button onclick="navigateDay(-1)" ${dayNum === 1 ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === 1 ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-sand hover:bg-slate-200 text-ink active:scale-[0.98]'}">
+                <i class="ph-bold ph-caret-left text-base"></i> 上一天 ${dayNum > 1 ? `(Day ${dayNum - 1})` : ''}
+              </button>
+              <button onclick="navigateDay(1)" ${dayNum === 9 ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === 9 ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-forest hover:bg-[#23473c] text-white shadow-sm active:scale-[0.98]'}">
+                下一天 ${dayNum < 9 ? `(Day ${dayNum + 1})` : ''} <i class="ph-bold ph-caret-right text-base"></i>
+              </button>
+            </div>
+          `;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // --- 行程 CRUD ---
+    function moveSpot(dIdx, sIdx, dir) {
+      const spots = appData.days[dIdx].spots;
+      const target = sIdx + dir;
+      if (target < 0 || target >= spots.length) return;
+      [spots[sIdx], spots[target]] = [spots[target], spots[sIdx]];
+      saveAppData();
+    }
+
+    function deleteSpotConfirmed(dIdx, sIdx) {
+      appData.days[dIdx].spots.splice(sIdx, 1);
+      saveAppData();
+    }
+
+    function openAddEventModal(dIdx = activeDayFilter - 1) {
+      document.getElementById('event-modal-title').innerHTML = '<i class="ph-bold ph-plus-circle text-coral"></i> 新增自訂行程';
+      document.getElementById('modal-day-idx').value = dIdx;
+      document.getElementById('modal-spot-idx').value = -1;
+      populateDaySelect(dIdx);
+      document.getElementById('modal-time').value = '10:00 - 11:30';
+      document.getElementById('modal-title-input').value = '';
+      document.getElementById('modal-location').value = '';
+      document.getElementById('modal-tag').value = '景點';
+      document.getElementById('modal-transit').value = '';
+      document.getElementById('modal-cost').value = '';
+      document.getElementById('modal-desc').value = '';
+      document.getElementById('event-modal').classList.remove('hidden');
+    }
+
+    function openEditEventModal(dIdx, sIdx) {
+      document.getElementById('event-modal-title').innerHTML = '<i class="ph-bold ph-pencil-simple text-coral"></i> 編輯行程項目';
+      document.getElementById('modal-day-idx').value = dIdx;
+      document.getElementById('modal-spot-idx').value = sIdx;
+      populateDaySelect(dIdx);
+      const spot = appData.days[dIdx].spots[sIdx];
+      document.getElementById('modal-time').value = spot.time || '';
+      document.getElementById('modal-title-input').value = spot.title || '';
+      document.getElementById('modal-location').value = spot.location || '';
+      document.getElementById('modal-tag').value = spot.tag || '景點';
+      document.getElementById('modal-transit').value = spot.transit || '';
+      document.getElementById('modal-cost').value = spot.cost || '';
+      document.getElementById('modal-desc').value = spot.desc || '';
+      document.getElementById('event-modal').classList.remove('hidden');
+    }
+
+    function populateDaySelect(selectedIdx) {
+      const sel = document.getElementById('modal-day-select');
+      sel.innerHTML = appData.days.map((d, idx) =>
+        `<option value="${idx}" ${idx === selectedIdx ? 'selected' : ''}>Day ${d.dayNum} (${d.date}) - ${d.city}</option>`
+      ).join('');
+    }
+
+    function closeEventModal() {
+      document.getElementById('event-modal').classList.add('hidden');
+    }
+
+    function handleSaveEvent(e) {
+      e.preventDefault();
+      const dIdx = parseInt(document.getElementById('modal-day-select').value);
+      const sIdx = parseInt(document.getElementById('modal-spot-idx').value);
+      const title = document.getElementById('modal-title-input').value.trim();
+
+      const newSpot = {
+        time: document.getElementById('modal-time').value.trim(),
+        title: title,
+        location: document.getElementById('modal-location').value.trim() || title,
+        tag: document.getElementById('modal-tag').value,
+        transit: document.getElementById('modal-transit').value.trim(),
+        cost: document.getElementById('modal-cost').value.trim(),
+        desc: document.getElementById('modal-desc').value.trim()
+      };
+
+      if (sIdx === -1) appData.days[dIdx].spots.push(newSpot);
+      else appData.days[dIdx].spots[sIdx] = newSpot;
+
+      saveAppData();
+      closeEventModal();
+    }
+
+    // --- 航班設定 ---
+    function selectAirline(code) {
+      appData.selectedAirline = code;
+      saveAppData();
+      renderFlightOptions();
+    }
+
+    function renderFlightOptions() {
+      const grid = document.getElementById('flight-options-grid');
+      if (!grid) return;
+      const selected = appData.selectedAirline || 'COMBO';
+
+      grid.innerHTML = Object.keys(flightConfigs).map(code => {
+        const cfg = flightConfigs[code];
+        const isSel = (code === selected);
+        return `
+          <div onclick="selectAirline('${code}')" class="cursor-pointer rounded-2xl p-4 transition border-2 ${isSel ? 'border-coral bg-coral/5 shadow-sm' : 'border-slate-200 bg-paper hover:border-slateBlue/50'}">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-ink text-sm">${cfg.name}</span>
+              ${isSel ? '<span class="bg-coral text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-mono font-bold text-slateBlue">${cfg.priceTag}</span>`}
+            </div>
+            <div class="space-y-1 text-xs text-slate-600 font-mono">
+              <p><span class="text-forest font-sans font-bold">去程：</span>${cfg.depInfo}</p>
+              <p><span class="text-coral font-sans font-bold">回程：</span>${cfg.retInfo}</p>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2.5 pt-2 border-t border-slate-200/70">${cfg.note}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- 行李清單 ---
+    function initDefaultPackingState() {
+      packingState = {};
+      Object.values(defaultPackingCategories).flat().forEach(item => {
+        packingState[item] = false;
+      });
+      savePackingState();
+    }
+
+    function savePackingState() {
+      localStorage.setItem('kansai_2027_packing_v2', JSON.stringify(packingState));
+      renderPackingList();
+    }
+
+    function togglePackingItem(item) {
+      packingState[item] = !packingState[item];
+      savePackingState();
+    }
+
+    function addCustomPackingItem() {
+      const input = document.getElementById('new-packing-item-input');
+      const val = input.value.trim();
+      if (!val) return;
+      packingState[val] = false;
+      input.value = '';
+      savePackingState();
+    }
+
+    function resetPackingChecklistConfirmed() {
+      initDefaultPackingState();
+    }
+
+    function renderPackingList() {
+      const grid = document.getElementById('packing-grid');
+      if (!grid) return;
+
+      const keys = Object.keys(packingState);
+      const checkedCount = keys.filter(k => packingState[k]).length;
+      const totalCount = keys.length;
+      const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+
+      document.getElementById('packing-progress-text').innerText = `${checkedCount} / ${totalCount} (${pct}%)`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      const categorized = {};
+      Object.keys(defaultPackingCategories).forEach(cat => categorized[cat] = []);
+      categorized["自訂項目"] = [];
+
+      keys.forEach(item => {
+        let matched = false;
+        for (const cat of Object.keys(defaultPackingCategories)) {
+          if (defaultPackingCategories[cat].includes(item)) {
+            categorized[cat].push(item);
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) categorized["自訂項目"].push(item);
+      });
+
+      grid.innerHTML = Object.keys(categorized).map(cat => {
+        const items = categorized[cat];
+        if (items.length === 0) return '';
+        const done = items.filter(i => packingState[i]).length;
+        return `
+          <div class="bg-paper border border-slate-200/80 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-200/70 pb-2">
+              <h3 class="font-bold text-ink text-xs sm:text-sm">${cat}</h3>
+              <span class="text-xs font-mono font-bold text-slateBlue">${done}/${items.length}</span>
+            </div>
+            <div class="space-y-1">
+              ${items.map(item => {
+                const isChecked = packingState[item];
+                const safeItem = item.replace(/'/g, "\\'");
+                return `
+                  <label onclick="togglePackingItem('${safeItem}')" class="min-h-[38px] flex items-center gap-2.5 cursor-pointer px-1.5 py-1 rounded-lg hover:bg-sand/60 transition select-none">
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 accent-forest pointer-events-none">
+                    <span class="text-xs sm:text-sm ${isChecked ? 'line-through text-slate-400' : 'text-ink font-medium'}">${item}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
