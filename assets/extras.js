@@ -110,6 +110,7 @@ function initExtras() {
 }
 
 function renderExtras() {
+  renderFoodGuide();
   renderOverview();
   renderFilterBar();
   renderMap();
@@ -312,6 +313,24 @@ function renderSpotDialog() {
             </div>`).join('')}
         </dl>
 
+        ${info.eat ? `
+        <div>
+          <h3 class="font-bold text-ink">必吃名單</h3>
+          <ul class="mt-1 divide-y divide-slate-200">
+            ${info.eat.map(e => `
+              <li>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.shop} ${forecastCity(day, spot)}`)}" target="_blank" rel="noopener" class="flex items-start justify-between gap-3 py-3">
+                  <span class="min-w-0">
+                    <b class="block text-ink">${e.dish}</b>
+                    <span class="block text-sm text-plum">${e.shop} <i class="ph-bold ph-navigation-arrow text-xs"></i></span>
+                    ${e.note ? `<span class="block text-xs text-slate-600 mt-0.5">${e.note}</span>` : ''}
+                  </span>
+                  ${e.price ? `<span class="shrink-0 text-sm font-bold text-beni">${e.price}</span>` : ''}
+                </a>
+              </li>`).join('')}
+          </ul>
+          <p class="text-xs text-slate-500">價格與時間是 2026 年 12 月查到的資料，出發前請再確認。</p>
+        </div>` : ''}
         ${info.hi ? `<div><h3 class="font-bold text-ink">不要錯過</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-beni">${info.hi.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         ${info.tips ? `<div><h3 class="font-bold text-ink">出發前知道</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-plum">${info.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 
@@ -570,6 +589,18 @@ function renderCoupons() {
         <span class="block text-xs text-slate-600 mt-0.5">${c.kind}</span>
         <span class="inline-flex items-center gap-1.5 text-sm font-bold text-beni mt-2"><i class="ph-bold ph-barcode text-lg"></i> 顯示條碼</span>
       </span>
+    </button>`).join('');
+}
+
+function renderFoodGuide() {
+  const stops = appData.days.flatMap(d => d.spots.filter(s => spotDetails[s.id]?.eat).map(s => ({ day: d, spot: s, eat: spotDetails[s.id].eat })));
+  $('food-guide').innerHTML = stops.map(({ day, spot, eat }) => `
+    <button onclick="openSpotById('${spot.id}')" class="flex items-center gap-3 text-left bg-oshiroi border border-slate-300 rounded-2xl p-3.5 hover:border-beni transition">
+      <span class="min-w-0 flex-1">
+        <span class="block text-xs text-slate-600">${esc(day.date)} ${esc(forecastCity(day, spot))}・${esc(spot.location)}</span>
+        <span class="block font-bold text-ink text-sm sm:text-base mt-0.5">${eat.map(e => e.dish).join('、')}</span>
+      </span>
+      <i class="ph-bold ph-caret-right text-beni shrink-0"></i>
     </button>`).join('');
 }
 

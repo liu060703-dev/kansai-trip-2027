@@ -55,11 +55,19 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* 列印版行程平常不顯示 */
+#print-trip { display: none; }
+
 @media print {
   .no-print { display: none !important; }
   body { background-color: #FFFFFF !important; color: #000000 !important; padding-bottom: 0 !important; }
   .print-shadow-none { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
   .page-break { page-break-before: always; }
+  @page { margin: 10mm; }
+  /* 縮小到一天剛好一頁 A4 */
+  #print-trip { display: block !important; zoom: .74; }
+  #print-trip article:first-of-type { page-break-before: auto; }
+  dialog { display: none !important; }
 }
 
 /* 標題用明體，呼應京都老舖招牌 */

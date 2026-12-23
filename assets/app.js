@@ -8,7 +8,6 @@ const cityMeta = {
 // --- 狀態管理 ---
 let appData = null;
 let activeDayFilter = 1;
-let printing = false;
 let packingState = {};
 let pendingConfirmAction = null;
 
@@ -183,9 +182,24 @@ function selectSingleDay(dayNum) {
   renderMap();
 }
 
-// 畫面只顯示一天，列印時才把 7 天全部放進來
-window.addEventListener('beforeprint', () => { printing = true; renderTimeline(); });
-window.addEventListener('afterprint', () => { printing = false; renderTimeline(); });
+// --- 列印：不論停在哪個分頁、哪一天或哪個篩選，都印出全部行程 ---
+function renderPrintout() {
+  const cfg = flightConfigs[appData.selectedAirline] || flightConfigs.COMBO;
+  document.getElementById('print-trip').innerHTML = `
+    <h1 class="text-2xl font-black whitespace-pre-line">${esc(appData.mainTitle)}</h1>
+    <p class="flex items-center gap-2 text-sm mt-2"><b>去程</b> ${flightLine(cfg.depInfo)}</p>
+    <p class="flex items-center gap-2 text-sm mt-1 mb-4"><b>回程</b> ${flightLine(cfg.retInfo)}</p>
+    ${timelineHtml(true).replaceAll('loading="lazy"', '')}`;
+}
+window.addEventListener('beforeprint', renderPrintout);
+
+async function printTrip() {
+  renderPrintout();
+  // 等照片載入再列印，最多等 3 秒
+  const photos = [...document.querySelectorAll('#print-trip img')].map(img => img.decode().catch(() => {}));
+  await Promise.race([Promise.all(photos), new Promise(done => setTimeout(done, 3000))]);
+  window.print();
+}
 
 function navigateDay(delta) {
   const nextDay = activeDayFilter + delta;
@@ -197,8 +211,10 @@ function navigateDay(delta) {
 
 // --- 每日行程時間軸渲染 ---
 function renderTimeline() {
-  const container = document.getElementById('timeline-container');
-  if (!container) return;
+  document.getElementById('timeline-container').innerHTML = timelineHtml();
+}
+
+function timelineHtml(printing = false) {
   let html = '';
 
   appData.days.forEach((dayData, dIdx) => {
@@ -242,7 +258,7 @@ function renderTimeline() {
     `;
 
     dayData.spots.forEach((spot, sIdx) => {
-      if (!matchesFilter(spot)) return;
+      if (!printing && !matchesFilter(spot)) return;
       const locQuery = encodeURIComponent(spot.location || spot.title);
       const mapNavUrl = `https://www.google.com/maps/search/?api=1&query=${locQuery}`;
       let transitRouteUrl = '';
@@ -263,7 +279,7 @@ function renderTimeline() {
           <!-- 時間軸圓點 -->
           <div class="absolute -left-[21px] sm:-left-[25px] top-3.5 w-3.5 h-3.5 rounded-full bg-oshiroi border-[3px] border-beni group-hover:scale-125 transition"></div>
 
-          <div class="bg-oshiroi/70 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 space-y-2.5 hover:border-fuji/50 hover:bg-white transition">
+          <div class="break-inside-avoid bg-oshiroi/70 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 space-y-2.5 hover:border-fuji/50 hover:bg-white transition">
             
             <!-- 時間與操作列 -->
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -328,7 +344,7 @@ function renderTimeline() {
       `;
     });
 
-    if (!dayData.spots.some(matchesFilter)) {
+    if (!printing && !dayData.spots.some(matchesFilter)) {
       html += `<p class="text-sm text-slate-500 pl-4 py-4">這一天沒有符合篩選的行程。</p>`;
     }
     html += `</div>`;
@@ -350,7 +366,7 @@ function renderTimeline() {
     html += `</article>`;
   });
 
-  container.innerHTML = html;
+  return html;
 }
 
 // --- 行程 CRUD ---
