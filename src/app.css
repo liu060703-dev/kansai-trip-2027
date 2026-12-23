@@ -65,11 +65,11 @@ body {
 /* 標題用明體，呼應京都老舖招牌 */
 h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
 
-/* 行程簡介：祇園夜色與舞妓背影 */
-.gion-art { float: right; height: 150px; margin: 4px -6px 0 10px; pointer-events: none; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
-@media (min-width: 1024px) { .gion-art { height: 210px; margin: 8px -6px -24px 24px; } }
+/* 頂部欄：祇園夜色與舞妓背影 */
+.gion-art { float: right; height: 112px; margin: 4px -6px -16px 10px; pointer-events: none; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
+@media (min-width: 1024px) { .gion-art { height: 150px; margin: 4px -6px -24px 24px; } }
 /* 其他分頁只留倒數與標題 */
-#app-header.compact :is(#trip-art, #trip-intro, #app-main-title br) { display: none; }
+#app-header.compact :is(#trip-art, #app-main-title br) { display: none; }
 #app-header.compact #app-main-title { font-size: 1.125rem; }
 
 /* 暖簾：標題列下緣 */
