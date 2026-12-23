@@ -118,10 +118,27 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
   color: #fff;
 }
 
-/* 手機：天數選單固定在底部導覽列上方，單手就能切換 */
-@media (max-width: 1023px) {
+/* 手機：頁面固定一個螢幕高，只有 #app-scroll 捲動。
+   iOS 收起鍵盤後會把 position: fixed 的元素留在畫面中間，所以底部的元素都不用 fixed。 */
+@media screen and (max-width: 1023px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #app-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 6.5rem;
+  }
+  /* 以 body 為定位基準，不會跟著 #app-scroll 捲動；單手就能切換天數 */
   .day-dock {
-    position: fixed;
+    position: absolute;
     left: 0;
     right: 0;
     bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
@@ -130,7 +147,7 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
     background: #F3E6EB;
     border-top: 1px solid #D9C3CE;
   }
-  body { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); }
+  #decoration:not([hidden]), body > #toast { position: absolute; }
 }
 @media print { .day-dock { display: none; } }
 

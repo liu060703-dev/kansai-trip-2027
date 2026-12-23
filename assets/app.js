@@ -157,7 +157,12 @@ function switchTab(tabId, guide = null) {
     else fab.classList.add('hidden');
   }
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollToTop('smooth');
+}
+
+// 手機版捲動的是 #app-scroll，電腦版是整個視窗
+function scrollToTop(behavior = 'auto') {
+  [window, document.getElementById('app-scroll')].forEach(el => el.scrollTo({ top: 0, behavior }));
 }
 
 // --- 橫向膠囊選單 ---

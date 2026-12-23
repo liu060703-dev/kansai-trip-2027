@@ -102,6 +102,12 @@ function initExtras() {
   if (linked) openSpotById(linked[1]);
   if (guideFromUrl()) switchTab('guides', guideFromUrl());
 
+  // iOS 收起鍵盤後可能沒把畫面推回原位
+  document.addEventListener('focusout', () => setTimeout(() => {
+    const typing = document.activeElement?.matches('input, textarea, select, [contenteditable]');
+    if (!typing && matchMedia('(max-width: 1023px)').matches) window.scrollTo(0, 0);
+  }, 150));
+
   window.addEventListener('popstate', () => {
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     guideInHistory = false;
@@ -421,7 +427,7 @@ function showGuide(id) {
   $('guide-menu').hidden = Boolean(id);
   $('guide-back').hidden = !id;
   document.querySelectorAll('[data-guide]').forEach(el => { el.hidden = el.id !== `guide-${id}`; });
-  window.scrollTo(0, 0);
+  scrollToTop();
 }
 
 function openGuide(id) {

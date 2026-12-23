@@ -24,6 +24,8 @@
 </head>
 <body class="min-h-screen lg:pb-16 relative selection:bg-beni/20 selection:text-ink">
 
+  <!-- 手機版由這一層捲動，底部功能欄不必浮動定位 -->
+  <div id="app-scroll">
   <!-- ==================== 頂部欄：倒數與標題 ==================== -->
   <header id="app-header" class="bg-seigaiha text-oshiroi no-print">
     <div class="relative max-w-5xl mx-auto px-4 py-3">
@@ -360,14 +362,15 @@
     </section>
 
   </main>
+  </div>
 
   <!-- ==================== 手機版右下角浮動新增按鈕 (FAB) ==================== -->
-  <button id="mobile-fab" onclick="openAddEventModal()" aria-label="新增行程" class="lg:hidden fixed right-4 z-40 w-14 h-14 rounded-full bg-beni hover:bg-[#971F31] active:scale-95 text-white shadow-fab flex items-center justify-center transition no-print">
+  <button id="mobile-fab" onclick="openAddEventModal()" aria-label="新增行程" class="lg:hidden absolute right-4 z-40 w-14 h-14 rounded-full bg-beni hover:bg-[#971F31] active:scale-95 text-white shadow-fab flex items-center justify-center transition no-print">
     <i class="ph-bold ph-plus text-2xl"></i>
   </button>
 
   <!-- ==================== 手機版底部固定導覽列 (Fixed Bottom Tab Bar) ==================== -->
-  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cardBg/95 backdrop-blur-md border-t border-slate-200 shadow-bottom-nav pb-safe no-print">
+  <nav class="lg:hidden shrink-0 relative z-40 bg-cardBg border-t border-slate-200 shadow-bottom-nav pb-safe no-print">
     <div class="grid grid-cols-4 h-16">
       <button onclick="switchTab('itinerary')" id="tab-mobile-itinerary" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-beni font-bold transition">
         <i class="ph-fill ph-calendar-blank text-xl"></i>
