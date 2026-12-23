@@ -64,7 +64,7 @@ body {
   .print-shadow-none { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
   .page-break { page-break-before: always; }
   @page { margin: 10mm; }
-  /* 縮小到一天剛好一頁 A4 */
+  /* 縮小版面，五個行程剛好一頁 A4 */
   #print-trip { display: block !important; zoom: .74; }
   #print-trip article:first-of-type { page-break-before: auto; }
   dialog { display: none !important; }
