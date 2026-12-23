@@ -82,8 +82,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:White_paper_lanterns_hanging_in_Buden_Yasaka_Shrine_in_Kyoto_Japan.jpg"
   },
   "pontocho": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Pontocho_Alley,_Kyoto_(53589184823).jpg/960px-Pontocho_Alley,_Kyoto_(53589184823).jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Pontocho_Alley,_Kyoto_(53589184823).jpg/330px-Pontocho_Alley,_Kyoto_(53589184823).jpg",
+    "src": "assets/img/pontocho.jpg",
+    "thumb": "assets/img/pontocho-s.jpg",
     "alt": "先斗町窄巷",
     "author": "Sergiy Galyonkin from Raleigh, USA",
     "license": "CC BY-SA 2.0",
@@ -118,8 +118,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Kinkaku-ji_(Golden_Pavillon).jpg"
   },
   "kawaramachi": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Shinkyogoku_by_Flowizm_in_Kyoto.jpg/960px-Shinkyogoku_by_Flowizm_in_Kyoto.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Shinkyogoku_by_Flowizm_in_Kyoto.jpg/330px-Shinkyogoku_by_Flowizm_in_Kyoto.jpg",
+    "src": "assets/img/kawaramachi.jpg",
+    "thumb": "assets/img/kawaramachi-s.jpg",
     "alt": "新京極商店街",
     "author": "Flowizm from Nakagyo, Kyoto",
     "license": "CC BY 2.0",
@@ -136,8 +136,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Beef_at_Gyukatsu_Ichinisan_in_Akihabara.jpg"
   },
   "kintetsu": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kintetsu_Nara_station_20140902.jpg/960px-Kintetsu_Nara_station_20140902.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Kintetsu_Nara_station_20140902.jpg/330px-Kintetsu_Nara_station_20140902.jpg",
+    "src": "assets/img/kintetsu.jpg",
+    "thumb": "assets/img/kintetsu-s.jpg",
     "alt": "近鐵奈良站",
     "author": "Degueulasse",
     "license": "CC BY 3.0",
@@ -163,8 +163,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Lanterns_at_Kasuga_Taisha.JPG"
   },
   "namba": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Nankai_namba_station03s3872.jpg/960px-Nankai_namba_station03s3872.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Nankai_namba_station03s3872.jpg/330px-Nankai_namba_station03s3872.jpg",
+    "src": "assets/img/namba.jpg",
+    "thumb": "assets/img/namba-s.jpg",
     "alt": "難波車站大樓",
     "author": "663highland",
     "license": "CC BY 2.5",
@@ -199,8 +199,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Super_Nintendo_World_in_Universal_Studios_Japan_(53851790346).jpg"
   },
   "hogwarts": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan.jpg/960px-Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan.jpg/330px-Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan.jpg",
+    "src": "assets/img/hogwarts.jpg",
+    "thumb": "assets/img/hogwarts-s.jpg",
     "alt": "日本環球影城的霍格華茲城堡",
     "author": "Tokumeigakarinoaoshima",
     "license": "CC0",
@@ -235,8 +235,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_-_Japan.jpg"
   },
   "umeda": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Umeda_Hankyu_Department_Store.JPG/960px-Umeda_Hankyu_Department_Store.JPG",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Umeda_Hankyu_Department_Store.JPG/330px-Umeda_Hankyu_Department_Store.JPG",
+    "src": "assets/img/umeda.jpg",
+    "thumb": "assets/img/umeda-s.jpg",
     "alt": "梅田阪急百貨",
     "author": "KishujiRapid",
     "license": "CC BY-SA 3.0",
@@ -244,8 +244,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Umeda_Hankyu_Department_Store.JPG"
   },
   "umedasky": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg/960px-Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg/330px-Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg",
+    "src": "assets/img/umedasky.jpg",
+    "thumb": "assets/img/umedasky-s.jpg",
     "alt": "梅田藍天大廈",
     "author": "Martin Falbisoner",
     "license": "CC BY-SA 4.0",
@@ -253,8 +253,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg"
   },
   "yakiniku": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/090906_yakiniku.jpg/960px-090906_yakiniku.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/090906_yakiniku.jpg/330px-090906_yakiniku.jpg",
+    "src": "assets/img/yakiniku.jpg",
+    "thumb": "assets/img/yakiniku-s.jpg",
     "alt": "日式燒肉",
     "author": "mypicture",
     "license": "CC BY-SA 3.0",
@@ -262,8 +262,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:090906_yakiniku.jpg"
   },
   "nambayasaka": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Namba-Yasaka-Shrine-lions_head_theater.jpg/960px-Namba-Yasaka-Shrine-lions_head_theater.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Namba-Yasaka-Shrine-lions_head_theater.jpg/330px-Namba-Yasaka-Shrine-lions_head_theater.jpg",
+    "src": "assets/img/nambayasaka.jpg",
+    "thumb": "assets/img/nambayasaka-s.jpg",
     "alt": "難波八坂神社獅子殿",
     "author": "Immanuelle",
     "license": "CC BY 4.0",

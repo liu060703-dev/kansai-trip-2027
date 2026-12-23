@@ -86,7 +86,7 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
   background-image: linear-gradient(180deg, rgba(43, 19, 48, 0.15), rgba(43, 19, 48, 0.55));
 }
 .gion-art { position: absolute; right: -28px; bottom: 0; height: 100%; max-height: 440px; pointer-events: none; }
-@media (max-width: 767px) { .gion-art { height: 225px; top: 0; right: -34px; mask-image: linear-gradient(#000 80%, transparent); -webkit-mask-image: linear-gradient(#000 80%, transparent); } }
+@media (max-width: 767px) { .gion-art { height: 158px; top: 0; right: -6px; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); } }
 
 /* 暖簾：標題列下緣 */
 .noren {
