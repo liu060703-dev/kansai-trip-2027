@@ -24,7 +24,7 @@
 | `assets/data.js` | 行程、航班、行李與景點介紹 |
 | `assets/photos.js` | 照片網址、作者與授權（Wikimedia Commons） |
 | `assets/airlines/` | 航空公司圖標，商標屬各公司所有，僅用於識別航班 |
-| `assets/icons/` | 網站圖標（自繪鳥居、滿月與青海波） |
+| `assets/icons/` | 網站圖標（使用者提供的圖片；分頁小圖示取中間的角色） |
 | `assets/app.js`、`assets/extras.js` | 行程編輯、互動功能 |
 | `assets/location.js` | 定位與距離 |
 | `assets/decoration.js` | 飄雪、下雨等頁面裝飾 |
