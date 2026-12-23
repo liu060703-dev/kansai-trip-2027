@@ -201,14 +201,6 @@ async function printTrip() {
   window.print();
 }
 
-function navigateDay(delta) {
-  const nextDay = activeDayFilter + delta;
-  if (nextDay >= 1 && nextDay <= appData.days.length) {
-    selectSingleDay(nextDay);
-    window.scrollTo({ top: 120, behavior: 'smooth' });
-  }
-}
-
 // --- 每日行程時間軸渲染 ---
 function renderTimeline() {
   document.getElementById('timeline-container').innerHTML = timelineHtml();
@@ -348,20 +340,6 @@ function timelineHtml(printing = false) {
       html += `<p class="text-sm text-slate-500 pl-4 py-4">這一天沒有符合篩選的行程。</p>`;
     }
     html += `</div>`;
-
-    // 單日模式底部大面積「上一天 / 下一天」切換鍵 (單手大拇指好按)
-    if (!printing) {
-      html += `
-        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 no-print">
-          <button onclick="navigateDay(-1)" ${dayNum === 1 ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === 1 ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-sakura hover:bg-slate-200 text-ink active:scale-[0.98]'}">
-            <i class="ph-bold ph-caret-left text-base"></i> 上一天 ${dayNum > 1 ? `(Day ${dayNum - 1})` : ''}
-          </button>
-          <button onclick="navigateDay(1)" ${dayNum === appData.days.length ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === appData.days.length ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-plum hover:bg-[#2A1730] text-white shadow-sm active:scale-[0.98]'}">
-            下一天 ${dayNum < appData.days.length ? `(Day ${dayNum + 1})` : ''} <i class="ph-bold ph-caret-right text-base"></i>
-          </button>
-        </div>
-      `;
-    }
 
     html += `</article>`;
   });
