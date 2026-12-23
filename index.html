@@ -27,26 +27,13 @@
   <!-- ==================== 頂部欄：倒數與標題 ==================== -->
   <header id="app-header" class="bg-seigaiha text-oshiroi no-print">
     <div class="relative max-w-5xl mx-auto px-4 py-3">
-      <div class="flex items-center justify-between gap-2">
-        <p class="flex items-center gap-2 min-w-0 leading-tight">
-          <span id="countdown-number" class="text-4xl font-serif font-black tabular-nums leading-none text-kin"></span>
-          <span>
-            <span id="countdown-label" class="block text-sm font-bold text-kin"></span>
-            <span class="block text-xs text-white/80">2027/1/17–1/23</span>
-          </span>
-        </p>
-        <!-- 快捷操作按鈕 -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="printTrip()" aria-label="列印全部行程" class="min-h-[38px] flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs">
-            <i class="ph-bold ph-printer text-sm"></i>
-            <span class="hidden sm:inline">列印/PDF</span>
-          </button>
-          <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[38px] flex items-center gap-1 bg-beni/90 hover:bg-beni text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs" title="重置為初始行程">
-            <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
-            <span class="hidden md:inline">重置</span>
-          </button>
-        </div>
-      </div>
+      <p class="flex items-center gap-2 min-w-0 leading-tight">
+        <span id="countdown-number" class="text-4xl font-serif font-black tabular-nums leading-none text-kin"></span>
+        <span>
+          <span id="countdown-label" class="block text-sm font-bold text-kin"></span>
+          <span class="block text-xs text-white/80">2027/1/17–1/23</span>
+        </span>
+      </p>
       <div id="trip-art"></div>
       <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-2xl lg:text-4xl font-black leading-snug mt-1 outline-none rounded focus:bg-black/20">冬天的關西，<br>三座城市慢慢走</h1>
     </div>
@@ -294,6 +281,15 @@
 
     <!-- ==================== SECTION 4: 旅行工具 ==================== -->
     <section id="sec-tools" class="hidden space-y-5">
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
+        <h2 class="text-base sm:text-lg font-bold text-ink">列印與重置行程</h2>
+        <p class="text-xs text-slate-500 mt-0.5">列印會包含全部 7 天；重置會清掉你編輯過的行程</p>
+        <div class="grid grid-cols-2 gap-3 mt-4 text-sm font-bold">
+          <button onclick="printTrip()" class="min-h-[48px] rounded-xl bg-plum hover:bg-[#2A1730] text-white flex items-center justify-center gap-2 transition"><i class="ph-bold ph-printer text-lg"></i> 列印／PDF</button>
+          <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[48px] rounded-xl bg-beni/10 hover:bg-beni/20 text-beni flex items-center justify-center gap-2 transition"><i class="ph-bold ph-arrow-counter-clockwise text-lg"></i> 重置行程</button>
+        </div>
+      </div>
+
       <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
         <h2 class="text-base sm:text-lg font-bold text-ink">旅費記帳與日幣換算</h2>
         <p class="text-xs text-slate-500 mt-0.5">匯率請填當天牌告，紀錄只存在這台裝置</p>
