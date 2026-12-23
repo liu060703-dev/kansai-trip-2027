@@ -503,16 +503,40 @@ function renderCoupons() {
     </button>`).join('');
 }
 
+// 先分城市，再分地點；同一地點就算排在不同天也放在一起
 function renderFoodGuide() {
-  const stops = appData.days.flatMap(d => d.spots.filter(s => spotDetails[s.id]?.eat).map(s => ({ day: d, spot: s, eat: spotDetails[s.id].eat })));
-  $('food-guide').innerHTML = stops.map(({ day, spot, eat }) => `
-    <button onclick="openSpotById('${spot.id}')" class="flex items-center gap-3 text-left bg-oshiroi border border-slate-300 rounded-2xl p-3.5 hover:border-beni transition">
-      <span class="min-w-0 flex-1">
-        <span class="block text-xs text-slate-600">${esc(day.date)} ${esc(forecastCity(day, spot))}・${esc(spot.location)}</span>
-        <span class="block font-bold text-ink text-sm sm:text-base mt-0.5">${eat.map(e => e.dish).join('、')}</span>
-      </span>
-      <i class="ph-bold ph-caret-right text-beni shrink-0"></i>
-    </button>`).join('');
+  const cities = new Map();
+  appData.days.forEach(day => day.spots.forEach(spot => {
+    const { eat, area = spot.location } = detailOf(spot);
+    if (!eat) return;
+    const city = forecastCity(day, spot);
+    if (!cities.has(city)) cities.set(city, new Map());
+    const areas = cities.get(city);
+    if (!areas.has(area)) areas.set(area, []);
+    areas.get(area).push(...eat.map(e => ({ ...e, spot, date: day.date })));
+  }));
+
+  $('food-guide').innerHTML = [...cities].map(([city, areas]) => `
+    <section>
+      <h3 class="font-bold text-lg text-plum">${esc(city)}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 items-start">
+        ${[...areas].map(([area, foods]) => `
+        <div class="bg-oshiroi border border-slate-200 rounded-2xl overflow-hidden">
+          <h4 class="px-4 py-2.5 bg-sakura font-bold text-ink text-base flex items-center gap-1.5"><i class="ph-fill ph-map-pin text-beni"></i> ${esc(area)}</h4>
+          <div class="divide-y divide-slate-200">
+            ${foods.map(f => `
+            <button onclick="openSpotById('${f.spot.id}')" class="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-sakura/60 transition">
+              <span class="min-w-0 flex-1">
+                <span class="block font-bold text-ink text-sm sm:text-base">${f.dish}</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">${f.shop}${f.price ? `・${f.price}` : ''}</span>
+              </span>
+              <span class="text-xs text-slate-600 shrink-0">${esc(f.date)}</span>
+              <i class="ph-bold ph-caret-right text-beni shrink-0"></i>
+            </button>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
 }
 
 function openCoupon(i) {
