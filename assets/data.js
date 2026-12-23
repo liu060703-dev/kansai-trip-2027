@@ -31,7 +31,7 @@ const flightConfigs = {
 };
 
 const defaultItineraryData = {
-  mainTitle: "冬天的關西，\n三座城市慢慢走",
+  mainTitle: "冬天的關西，三座城市慢慢走",
   selectedAirline: "COMBO",
   days: [
     { "dayNum":1,"date":"1/17 (日)","city":"京都","title":"抵達關西 ➔ HARUKA 直奔京都 ➔ 伏見稻荷千本鳥居","hotel":"京都車站周邊飯店", spots: [

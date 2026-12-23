@@ -28,6 +28,7 @@ function loadAppData() {
   updateSavedTrip(appData);
   // 沒改過標題的舊存檔換成新標題
   if (appData.mainTitle === '京阪奈 7天6夜 自由行隨身攻略') appData.mainTitle = defaultItineraryData.mainTitle;
+  if (appData.mainTitle) appData.mainTitle = oneLine(appData.mainTitle);
 
   const savedPacking = localStorage.getItem('kansai_2027_packing_v2');
   if (savedPacking) {
@@ -45,9 +46,14 @@ function saveAppData() {
   renderExtras();
 }
 
+// 標題固定顯示成一行，舊存檔的換行也一併收掉
+function oneLine(title) {
+  return title.trim().replace(/，\s*\n\s*/g, '，').replace(/\s*\n\s*/g, ' ');
+}
+
 function saveMainTitle(newTitle) {
   if (newTitle && newTitle.trim()) {
-    appData.mainTitle = newTitle.trim();
+    appData.mainTitle = oneLine(newTitle);
     saveAppData();
   }
 }
@@ -148,9 +154,6 @@ function switchTab(tabId) {
     else fab.classList.add('hidden');
   }
 
-  // 精簡標題會收掉換行，只在每日行程開放編輯，避免把換行存丟
-  document.getElementById('app-header').classList.toggle('compact', tabId !== 'itinerary');
-  document.getElementById('app-main-title').contentEditable = tabId === 'itinerary';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -186,7 +189,7 @@ function selectSingleDay(dayNum) {
 function renderPrintout() {
   const cfg = flightConfigs[appData.selectedAirline] || flightConfigs.COMBO;
   document.getElementById('print-trip').innerHTML = `
-    <h1 class="text-2xl font-black whitespace-pre-line">${esc(appData.mainTitle)}</h1>
+    <h1 class="text-2xl font-black">${esc(appData.mainTitle)}</h1>
     <p class="flex items-center gap-2 text-sm mt-2"><b>去程</b> ${flightLine(cfg.depInfo)}</p>
     <p class="flex items-center gap-2 text-sm mt-1 mb-4"><b>回程</b> ${flightLine(cfg.retInfo)}</p>
     ${timelineHtml(true).replaceAll('loading="lazy"', '')}`;
