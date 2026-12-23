@@ -1,4 +1,4 @@
-// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、集章、記帳、日文溝通卡
+// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、記帳、日文溝通卡
 
 const JOURNAL_KEY = 'kansai_2027_journal_v1';
 const BUDGET_KEY = 'kansai_2027_budget_v1';
@@ -90,7 +90,7 @@ function initExtras() {
   renderBudget();
   renderCoupons();
 
-  ['spot-dialog', 'phrase-dialog', 'coupon-dialog'].forEach(id => {
+  ['spot-dialog', 'flight-dialog', 'phrase-dialog', 'coupon-dialog'].forEach(id => {
     const dlg = $(id);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   });
@@ -111,7 +111,6 @@ function initExtras() {
 function renderExtras() {
   renderOverview();
   renderFilterBar();
-  renderStamps();
   renderMap();
 }
 
@@ -146,12 +145,6 @@ const maikoSvg = `
   <path d="M174 0h8v14h-8z" fill="#1C1020"/>
 </svg>`;
 
-const cityRoute = [
-  { city: '京都', days: '1/17–1/19', day: 1, text: '清晨的清水寺、嵐山竹林與千本鳥居' },
-  { city: '奈良', days: '1/20', day: 4, text: '和鹿打招呼，仰望東大寺大佛' },
-  { city: '大阪', days: '1/20–1/23', day: 5, text: '環球影城、天守閣與道頓堀的夜' }
-];
-
 function countdownText() {
   const day = 86400000;
   const todayJst = Math.floor((Date.now() + 9 * 3600000) / day);
@@ -162,8 +155,6 @@ function countdownText() {
 }
 
 function renderOverview() {
-  const all = appData.days.flatMap(d => d.spots);
-  const done = all.filter(isVisited).length;
   const cd = countdownText();
   $('trip-overview').innerHTML = `
     ${maikoSvg}
@@ -173,18 +164,6 @@ function renderOverview() {
         <h2 class="text-2xl sm:text-4xl font-black leading-snug mt-3">冬天的關西，<br>三座城市慢慢走</h2>
       </div>
       <p class="mt-4 text-sm sm:text-base leading-relaxed max-w-[36em]">先在京都住三晚，把古寺與老街留給人少的清晨；途經奈良看鹿，再以大阪為據點玩環球影城、登天守閣、看梅田夜景。最後一天逛完新世界，傍晚搭機回家。</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
-        ${cityRoute.map(c => `
-          <button onclick="selectSingleDay(${c.day}); $('sec-itinerary').scrollIntoView({ behavior: 'smooth' })" class="text-left rounded-xl bg-[#2B1330]/80 hover:bg-[#2B1330] border border-kin/50 p-3 transition">
-            <span class="flex items-baseline justify-between gap-2"><b class="text-base">${c.city}</b><span class="text-xs">${c.days}</span></span>
-            <span class="block text-xs leading-relaxed mt-1">${c.text}</span>
-          </button>`).join('')}
-      </div>
-      <button onclick="switchTab('tools')" class="mt-4 min-h-[40px] w-full flex items-center gap-3 text-xs sm:text-sm font-bold">
-        <span class="shrink-0">已打卡 ${done} / ${all.length}</span>
-        <span class="flex-1 h-2 rounded-full bg-white/30 overflow-hidden"><span class="block h-full bg-kin rounded-full" style="width:${all.length ? done / all.length * 100 : 0}%"></span></span>
-        <span class="shrink-0">看集章冊</span>
-      </button>
     </div>`;
 }
 
@@ -366,7 +345,7 @@ function renderSpotDialog() {
     <div class="sheet-actions">
       <button onclick="stepSpot(-1)" ${isFirst ? 'disabled' : ''} aria-label="上一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-left"></i></button>
       <button onclick="toggleFav()" aria-pressed="${fav}" aria-label="收藏" class="sheet-icon-btn ${fav ? 'text-beni' : ''}"><i class="${fav ? 'ph-fill' : 'ph-bold'} ph-heart"></i></button>
-      <button onclick="toggleVisited()" aria-pressed="${isVisited(spot)}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${isVisited(spot) ? 'bg-plum/10 text-plum border border-plum' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="ph-bold ${isVisited(spot) ? 'ph-check' : 'ph-stamp'}"></i> ${isVisited(spot) ? '已打卡，點此取消' : '打卡蓋章'}</button>
+      <button onclick="toggleVisited()" aria-pressed="${isVisited(spot)}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${isVisited(spot) ? 'bg-plum/10 text-plum border border-plum' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="ph-bold ${isVisited(spot) ? 'ph-check' : 'ph-map-pin-line'}"></i> ${isVisited(spot) ? '已打卡，點此取消' : '打卡'}</button>
       <button onclick="stepSpot(1)" ${isLast ? 'disabled' : ''} aria-label="下一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-right"></i></button>
     </div>`;
   $('spot-dialog').querySelector('.sheet-scroll').scrollTop = keepScroll;
@@ -387,11 +366,9 @@ function toggleKey(group, message) {
   saveJournal();
   renderSpotDialog();
   renderTimeline();
-  renderOverview();
-  renderStamps();
   if (on) toast(message);
 }
-const toggleVisited = () => toggleKey('visited', '蓋章完成，已收進集章冊');
+const toggleVisited = () => toggleKey('visited', '已打卡');
 const toggleFav = () => toggleKey('favs', '已加入收藏，可用上方篩選查看');
 
 async function shareSpot() {
@@ -440,36 +417,6 @@ function renderMap() {
   });
   if (points.length) dayMap.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
   else dayMap.setView([34.85, 135.5], 9);
-}
-
-// ==================== 集章冊 ====================
-function renderStamps() {
-  $('stamp-book').innerHTML = Object.keys(cityMeta).map(city => {
-    const spots = appData.days.filter(d => d.city === city).flatMap(d => d.spots).filter(s => s.tag !== '交通' && s.tag !== '住宿');
-    if (!spots.length) return '';
-    const done = spots.filter(isVisited).length;
-    return `
-      <div>
-        <div class="flex items-baseline justify-between border-b border-slate-200 pb-2">
-          <h3 class="font-bold text-ink">${city}</h3><span class="text-xs text-slate-600">${done === spots.length ? '全部收集完成' : `${done} / ${spots.length}`}</span>
-        </div>
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-3">
-          ${spots.map((s, i) => {
-            const p = photoOf(s);
-            const on = isVisited(s);
-            const when = on ? new Date(journal.visited[s.id]) : null;
-            return `
-              <button onclick="openSpotById('${esc(s.id)}')" class="text-center group" aria-label="${esc(s.title)}${on ? '，已打卡' : ''}">
-                <span class="stamp ${on ? 'on' : ''}" style="--tilt:${(i % 3 - 1) * 5}deg">
-                  ${on && p ? `<img src="${p.thumb}" alt="" loading="lazy">` : `<i class="ph-bold ${tagIcons[s.tag] || 'ph-map-pin'}"></i>`}
-                </span>
-                <span class="block text-xs leading-snug mt-2 ${on ? 'font-bold text-ink' : 'text-slate-600'}">${esc(s.title.split(/ ➔ | & | \(/)[0])}</span>
-                ${when ? `<span class="block text-[11px] text-plum">${when.getMonth() + 1}/${when.getDate()} 打卡</span>` : ''}
-              </button>`;
-          }).join('')}
-        </div>
-      </div>`;
-  }).join('');
 }
 
 // ==================== 記帳與換算 ====================

@@ -193,23 +193,6 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .map-pin.done { background: #432348; }
 
-/* 集章 */
-.stamp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto;
-  border-radius: 50%;
-  border: 2px dashed #94A3B8;
-  color: #64748B;
-  font-size: 1.6rem;
-  overflow: hidden;
-}
-.stamp.on { border: 4px double #B8283F; padding: 3px; color: #B8283F; transform: rotate(var(--tilt)); }
-.stamp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-
 #toast {
   position: fixed;
   left: 50%;

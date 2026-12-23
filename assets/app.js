@@ -81,7 +81,6 @@ function renderAll() {
   renderBoardingPass();
   renderDayTabsHeader();
   renderTimeline();
-  renderFlightOptions();
   renderPackingList();
   renderExtras();
 }
@@ -132,7 +131,7 @@ function switchTab(tabId) {
   }
 
   // 區塊顯示控制
-  ['itinerary', 'flight', 'packing', 'guides', 'tools'].forEach(sec => {
+  ['itinerary', 'packing', 'guides', 'tools'].forEach(sec => {
     const el = document.getElementById(`sec-${sec}`);
     if (el) el.classList.add('hidden');
   });
@@ -449,35 +448,39 @@ function handleSaveEvent(e) {
   closeEventModal();
 }
 
-// --- 航班設定 ---
+// --- 切換航班 ---
+function openFlightDialog() {
+  const selected = appData.selectedAirline || 'COMBO';
+  const dlg = document.getElementById('flight-dialog');
+  dlg.innerHTML = `
+    <div class="sheet-scroll custom-scrollbar p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="flight-dialog-title" class="text-xl sm:text-2xl font-black">切換航班</h2>
+          <p class="text-sm text-slate-600 mt-1">票價是舊的估算，訂票前請重新查價</p>
+        </div>
+        <button onclick="document.getElementById('flight-dialog').close()" aria-label="關閉" class="w-11 h-11 shrink-0 rounded-full bg-sakura text-lg"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div class="grid gap-3 mt-5">
+        ${Object.entries(flightConfigs).map(([code, cfg]) => `
+          <button onclick="selectAirline('${code}')" aria-pressed="${code === selected}" class="text-left rounded-2xl p-4 transition border-2 ${code === selected ? 'border-beni bg-beni/5' : 'border-slate-200 bg-oshiroi hover:border-fuji/50'}">
+            <span class="flex items-center justify-between gap-2">
+              <span class="font-bold text-ink text-sm">${cfg.name}</span>
+              ${code === selected ? '<span class="bg-beni text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-bold text-fuji shrink-0">${cfg.priceTag}</span>`}
+            </span>
+            <span class="block text-sm text-ink font-mono mt-2"><b class="text-plum font-sans">去程</b> ${cfg.depInfo}</span>
+            <span class="block text-sm text-ink font-mono mt-1"><b class="text-beni font-sans">回程</b> ${cfg.retInfo}</span>
+            <span class="block text-xs text-slate-600 leading-relaxed mt-2">${cfg.note}</span>
+          </button>`).join('')}
+      </div>
+    </div>`;
+  dlg.showModal();
+}
+
 function selectAirline(code) {
   appData.selectedAirline = code;
   saveAppData();
-  renderFlightOptions();
-}
-
-function renderFlightOptions() {
-  const grid = document.getElementById('flight-options-grid');
-  if (!grid) return;
-  const selected = appData.selectedAirline || 'COMBO';
-
-  grid.innerHTML = Object.keys(flightConfigs).map(code => {
-    const cfg = flightConfigs[code];
-    const isSel = (code === selected);
-    return `
-      <div onclick="selectAirline('${code}')" class="cursor-pointer rounded-2xl p-4 transition border-2 ${isSel ? 'border-beni bg-beni/5 shadow-sm' : 'border-slate-200 bg-oshiroi hover:border-fuji/50'}">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="font-bold text-ink text-sm">${cfg.name}</span>
-          ${isSel ? '<span class="bg-beni text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-mono font-bold text-fuji">${cfg.priceTag}</span>`}
-        </div>
-        <div class="space-y-1 text-xs text-slate-600 font-mono">
-          <p><span class="text-plum font-sans font-bold">去程：</span>${cfg.depInfo}</p>
-          <p><span class="text-beni font-sans font-bold">回程：</span>${cfg.retInfo}</p>
-        </div>
-        <p class="text-[11px] text-slate-500 mt-2.5 pt-2 border-t border-slate-200/70">${cfg.note}</p>
-      </div>
-    `;
-  }).join('');
+  document.getElementById('flight-dialog').close();
 }
 
 // --- 行李清單 ---
