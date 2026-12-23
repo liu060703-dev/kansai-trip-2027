@@ -1,21 +1,18 @@
-// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、記帳、日文溝通卡
+// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、必吃名單、優惠條碼
 
 const JOURNAL_KEY = 'kansai_2027_journal_v1';
-const BUDGET_KEY = 'kansai_2027_budget_v1';
 // 日本氣象廳近 7 日預報，由 Cloudflare Worker 每晚 21:00（台灣時間）更新
 const FORECAST_URL = location.hostname.endsWith('github.io') ? 'https://kansai-trip-2027.liu060703.workers.dev/api/forecast' : '/api/forecast';
 
 const tagIcons = { 景點: 'ph-camera', 美食: 'ph-fork-knife', 交通: 'ph-train', 購物: 'ph-shopping-bag', 體驗: 'ph-sparkle', 住宿: 'ph-bed' };
 
 let journal = { visited: {}, favs: {}, notes: {} };
-let budget = { rate: 0.21, total: 60000, items: [] };
 let activeFilter = '全部';
 let forecast = { status: 'loading', cities: {} };
 let mapVisible = false;
 let dayMap = null;
 let mapLayer = null;
 let openedSpot = null; // { dIdx, sIdx }
-let phraseCategory = '全部';
 
 const $ = id => document.getElementById(id);
 
@@ -28,7 +25,6 @@ function readStore(key, fallback) {
 }
 
 function saveJournal() { localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal)); }
-function saveBudget() { localStorage.setItem(BUDGET_KEY, JSON.stringify(budget)); }
 
 function toast(msg) {
   const el = $('toast');
@@ -84,14 +80,12 @@ function updateSavedTrip(trip) {
 
 function initExtras() {
   journal = readStore(JOURNAL_KEY, journal);
-  budget = readStore(BUDGET_KEY, budget);
   renderTimeline();
   renderExtras();
-  renderPhrases();
-  renderBudget();
   renderCoupons();
+  initDecoration();
 
-  ['spot-dialog', 'flight-dialog', 'phrase-dialog', 'coupon-dialog'].forEach(id => {
+  ['spot-dialog', 'flight-dialog', 'coupon-dialog'].forEach(id => {
     const dlg = $(id);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   });
@@ -200,6 +194,7 @@ async function fetchForecast() {
     forecast.status = 'error';
   }
   renderTimeline();
+  updateDecoration();
   if (openedSpot) renderSpotDialog();
 }
 
@@ -431,125 +426,6 @@ function renderMap() {
   });
   if (points.length) dayMap.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
   else dayMap.setView([34.85, 135.5], 9);
-}
-
-// ==================== 記帳與換算 ====================
-const expenseTypes = ['餐飲', '交通', '門票', '購物', '住宿', '其他'];
-const yen = n => `¥${Math.round(n).toLocaleString()}`;
-const twd = n => `NT$${Math.round(n * budget.rate).toLocaleString()}`;
-
-function renderBudget() {
-  const field = 'min-h-[44px] w-full bg-oshiroi border border-slate-300 rounded-xl px-3 text-base sm:text-sm text-ink focus:outline-none focus:border-plum';
-  $('budget-panel').innerHTML = `
-    <div class="grid grid-cols-2 gap-3 text-sm">
-      <label class="font-bold">匯率（1 日圓＝台幣）<input type="number" inputmode="decimal" step="0.001" min="0" value="${budget.rate}" oninput="setBudget('rate', this.value)" class="${field} mt-1 font-normal"></label>
-      <label class="font-bold">旅費預算（日圓）<input type="number" inputmode="numeric" min="0" step="1000" value="${budget.total}" oninput="setBudget('total', this.value)" class="${field} mt-1 font-normal"></label>
-    </div>
-    <div id="budget-summary" class="mt-5"></div>
-    <form onsubmit="addExpense(event)" class="grid grid-cols-2 sm:grid-cols-[1fr_8rem_7rem_auto] gap-2.5 mt-5">
-      <input id="exp-name" required maxlength="40" aria-label="花費項目" placeholder="花費項目" class="${field} col-span-2 sm:col-span-1">
-      <input id="exp-yen" required type="number" inputmode="numeric" min="1" aria-label="日圓金額" placeholder="日圓" oninput="$('exp-hint').textContent = this.value ? '約 ' + twd(this.value) : ''" class="${field}">
-      <select id="exp-type" aria-label="花費類別" class="${field}">${expenseTypes.map(t => `<option>${t}</option>`).join('')}</select>
-      <button class="col-span-2 sm:col-span-1 min-h-[44px] px-5 rounded-xl bg-plum hover:bg-[#2A1730] text-white font-bold text-sm">記一筆</button>
-    </form>
-    <p id="exp-hint" class="text-sm text-slate-600 mt-2 h-5"></p>
-    <ul id="expense-list" class="divide-y divide-slate-200 text-sm"></ul>`;
-  renderBudgetResult();
-}
-
-function setBudget(key, value) {
-  budget[key] = Math.max(0, Number(value) || 0);
-  saveBudget();
-  renderBudgetResult();
-}
-
-function addExpense(e) {
-  e.preventDefault();
-  budget.items.unshift({ id: Date.now(), name: $('exp-name').value.trim(), yen: Number($('exp-yen').value), type: $('exp-type').value });
-  saveBudget();
-  e.target.reset();
-  $('exp-hint').textContent = '';
-  renderBudgetResult();
-}
-
-function removeExpense(id) {
-  budget.items = budget.items.filter(x => x.id !== id);
-  saveBudget();
-  renderBudgetResult();
-}
-
-function renderBudgetResult() {
-  const spent = budget.items.reduce((a, x) => a + x.yen, 0);
-  const left = budget.total - spent;
-  const pct = budget.total ? Math.min(100, spent / budget.total * 100) : 0;
-  const byType = expenseTypes.map(t => [t, budget.items.filter(x => x.type === t).reduce((a, x) => a + x.yen, 0)]).filter(x => x[1]);
-  $('budget-summary').innerHTML = `
-    <div class="flex flex-wrap items-end justify-between gap-2">
-      <p class="text-sm text-slate-600">已花 <b class="text-2xl text-ink tabular-nums">${yen(spent)}</b>　約 ${twd(spent)}</p>
-      <p class="text-sm font-bold ${left < 0 ? 'text-red-700' : 'text-plum'}">${left < 0 ? '超出' : '還有'} ${yen(Math.abs(left))}</p>
-    </div>
-    <div class="h-3 rounded-full bg-sakura overflow-hidden mt-2"><div class="h-full rounded-full ${left < 0 ? 'bg-red-700' : 'bg-plum'}" style="width:${pct}%"></div></div>
-    ${byType.length ? `<p class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-slate-600">${byType.map(([t, n]) => `<span>${t} <b class="text-ink">${yen(n)}</b></span>`).join('')}</p>` : ''}`;
-  $('expense-list').innerHTML = budget.items.length
-    ? budget.items.map(x => `
-      <li class="flex items-center gap-3 py-2">
-        <span class="text-xs text-slate-600 w-8 shrink-0">${esc(x.type)}</span><span class="flex-1 min-w-0 truncate">${esc(x.name)}</span>
-        <span class="text-right"><b class="tabular-nums">${yen(x.yen)}</b><span class="block text-xs text-slate-500">${twd(x.yen)}</span></span>
-        <button onclick="removeExpense(${Number(x.id)})" aria-label="刪除 ${esc(x.name)}" class="w-10 h-10 rounded-lg text-slate-500 hover:bg-sakura hover:text-red-700"><i class="ph-bold ph-trash"></i></button>
-      </li>`).join('')
-    : '<li class="py-4 text-slate-500">還沒有紀錄，輸入金額就會換算成台幣。</li>';
-}
-
-// ==================== 日文溝通卡 ====================
-const phrases = [
-  ['餐廳', '我們有兩位', '二人です', 'futari desu'],
-  ['餐廳', '有中文菜單嗎？', '中国語のメニューはありますか？', 'chūgokugo no menyū wa arimasu ka'],
-  ['餐廳', '請給我這個', 'これをお願いします', 'kore o onegai shimasu'],
-  ['餐廳', '麻煩結帳', 'お会計をお願いします', 'okaikei o onegai shimasu'],
-  ['餐廳', '我對蝦蟹過敏', 'エビとカニのアレルギーがあります', 'ebi to kani no arerugī ga arimasu'],
-  ['購物', '可以免稅嗎？', '免税できますか？', 'menzei dekimasu ka'],
-  ['購物', '可以試穿嗎？', '試着してもいいですか？', 'shichaku shite mo ii desu ka'],
-  ['購物', '可以刷卡嗎？', 'カードは使えますか？', 'kādo wa tsukaemasu ka'],
-  ['交通', '這班車有到這裡嗎？', 'この電車はここに行きますか？', 'kono densha wa koko ni ikimasu ka'],
-  ['交通', '置物櫃在哪裡？', 'コインロッカーはどこですか？', 'koin rokkā wa doko desu ka'],
-  ['交通', '洗手間在哪裡？', 'お手洗いはどこですか？', 'otearai wa doko desu ka'],
-  ['住宿', '可以寄放行李嗎？', '荷物を預かってもらえますか？', 'nimotsu o azukatte moraemasu ka'],
-  ['求助', '可以幫我們拍照嗎？', '写真を撮ってもらえますか？', 'shashin o totte moraemasu ka'],
-  ['求助', '身體不舒服', '体の具合が悪いです', 'karada no guai ga warui desu'],
-  ['求助', '護照不見了', 'パスポートをなくしました', 'pasupōto o nakushimashita']
-];
-
-function renderPhrases() {
-  $('phrase-filter').innerHTML = ['全部', ...new Set(phrases.map(p => p[0]))].map(c => `
-    <button onclick="phraseCategory='${c}'; renderPhrases()" aria-pressed="${c === phraseCategory}" class="min-h-[40px] px-3.5 rounded-xl text-xs font-bold shrink-0 border ${c === phraseCategory ? 'bg-ink text-white border-ink' : 'bg-oshiroi text-ink border-slate-200'}">${c}</button>`).join('');
-  $('phrase-grid').innerHTML = phrases.map((p, i) => phraseCategory !== '全部' && p[0] !== phraseCategory ? '' : `
-    <div class="flex items-stretch bg-oshiroi border border-slate-200 rounded-xl overflow-hidden">
-      <button onclick="showPhrase(${i})" class="flex-1 min-w-0 text-left p-3.5 hover:bg-sakura"><span class="block text-xs text-slate-600">${p[1]}</span><span lang="ja" class="block font-bold text-ink mt-1">${p[2]}</span></button>
-      <button onclick="speak(${i})" aria-label="播放：${p[1]}" class="w-12 shrink-0 text-xl text-plum hover:bg-sakura border-l border-slate-200"><i class="ph-bold ph-speaker-high"></i></button>
-    </div>`).join('');
-}
-
-function showPhrase(i) {
-  const p = phrases[i];
-  $('phrase-dialog').innerHTML = `
-    <div class="p-7 text-center">
-      <p lang="ja" class="text-3xl sm:text-4xl font-black leading-snug text-balance">${p[2]}</p>
-      <p class="text-sm text-slate-600 mt-4">${p[3]}</p><p class="font-bold mt-1">${p[1]}</p>
-      <div class="grid grid-cols-2 gap-2.5 mt-7 font-bold text-sm">
-        <button onclick="$('phrase-dialog').close()" class="min-h-[46px] rounded-xl bg-sakura hover:bg-slate-200">關閉</button>
-        <button onclick="speak(${i})" class="min-h-[46px] rounded-xl bg-plum hover:bg-[#2A1730] text-white"><i class="ph-bold ph-speaker-high"></i> 播放發音</button>
-      </div>
-    </div>`;
-  $('phrase-dialog').showModal();
-}
-
-function speak(i) {
-  if (!window.speechSynthesis) { toast('這個瀏覽器不支援發音'); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(phrases[i][2]);
-  u.lang = 'ja-JP';
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
 }
 
 // ==================== 優惠條碼 ====================

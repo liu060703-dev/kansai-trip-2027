@@ -140,7 +140,7 @@ function switchTab(tabId) {
   }
 
   // 區塊顯示控制
-  ['itinerary', 'packing', 'guides', 'tools'].forEach(sec => {
+  ['itinerary', 'packing', 'guides', 'settings'].forEach(sec => {
     const el = document.getElementById(`sec-${sec}`);
     if (el) el.classList.add('hidden');
   });
@@ -183,6 +183,7 @@ function selectSingleDay(dayNum) {
   renderDayTabsHeader();
   renderTimeline();
   renderMap();
+  updateDecoration();
 }
 
 // --- 列印：不論停在哪個分頁、哪一天或哪個篩選，都印出全部行程 ---

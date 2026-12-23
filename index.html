@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>冬天的關西，三座城市慢慢走｜京阪奈 7天6夜</title>
   
-  <meta name="description" content="京阪奈 7 天 6 夜自由行：每日行程、景點介紹、互動地圖、天氣預報、旅費記帳與日文溝通卡。">
+  <meta name="description" content="京阪奈 7 天 6 夜自由行：每日行程、景點介紹、互動地圖、天氣預報、必吃名單與優惠條碼。">
   <meta name="theme-color" content="#432348">
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
@@ -52,8 +52,8 @@
     <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
       <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
     </button>
-    <button onclick="switchTab('tools')" id="tab-desktop-tools" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-      <i class="ph-bold ph-toolbox text-base"></i> 旅行工具
+    <button onclick="switchTab('settings')" id="tab-desktop-settings" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-gear text-base"></i> 設定
     </button>
     </div>
     <div class="noren" aria-hidden="true"></div>
@@ -279,8 +279,15 @@
 
     </section>
 
-    <!-- ==================== SECTION 4: 旅行工具 ==================== -->
-    <section id="sec-tools" class="hidden space-y-5">
+    <!-- ==================== SECTION 4: 設定 ==================== -->
+    <section id="sec-settings" class="hidden space-y-5">
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
+        <h2 class="text-base sm:text-lg font-bold text-ink">頁面裝飾</h2>
+        <p class="text-xs text-slate-500 mt-0.5">選「依天氣」時，預報下雪就飄雪、下雨就飄雨</p>
+        <div id="decoration-options" class="grid grid-cols-5 gap-2 mt-4" role="group" aria-label="頁面裝飾"></div>
+        <p id="decoration-status" class="text-xs text-slate-600 mt-3" role="status"></p>
+      </div>
+
       <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
         <h2 class="text-base sm:text-lg font-bold text-ink">列印與重置行程</h2>
         <p class="text-xs text-slate-500 mt-0.5">列印會包含全部 7 天；重置會清掉你編輯過的行程</p>
@@ -288,19 +295,6 @@
           <button onclick="printTrip()" class="min-h-[48px] rounded-xl bg-plum hover:bg-[#2A1730] text-white flex items-center justify-center gap-2 transition"><i class="ph-bold ph-printer text-lg"></i> 列印／PDF</button>
           <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[48px] rounded-xl bg-beni/10 hover:bg-beni/20 text-beni flex items-center justify-center gap-2 transition"><i class="ph-bold ph-arrow-counter-clockwise text-lg"></i> 重置行程</button>
         </div>
-      </div>
-
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <h2 class="text-base sm:text-lg font-bold text-ink">旅費記帳與日幣換算</h2>
-        <p class="text-xs text-slate-500 mt-0.5">匯率請填當天牌告，紀錄只存在這台裝置</p>
-        <div id="budget-panel" class="mt-5"></div>
-      </div>
-
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <h2 class="text-base sm:text-lg font-bold text-ink">日文溝通卡</h2>
-        <p class="text-xs text-slate-500 mt-0.5">點卡片放大給店員看，也可以播放發音</p>
-        <div id="phrase-filter" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar"></div>
-        <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
       </div>
     </section>
 
@@ -326,9 +320,9 @@
         <i class="ph-bold ph-ticket text-xl"></i>
         <span class="text-[11px]">旅遊攻略</span>
       </button>
-      <button onclick="switchTab('tools')" id="tab-mobile-tools" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
-        <i class="ph-bold ph-toolbox text-xl"></i>
-        <span class="text-[11px]">旅行工具</span>
+      <button onclick="switchTab('settings')" id="tab-mobile-settings" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
+        <i class="ph-bold ph-gear text-xl"></i>
+        <span class="text-[11px]">設定</span>
       </button>
     </div>
   </nav>
@@ -437,12 +431,10 @@
   <!-- ==================== 優惠條碼彈出頁 ==================== -->
   <dialog id="coupon-dialog" class="sheet-dialog" aria-labelledby="coupon-dialog-title"></dialog>
 
-  <!-- ==================== 日文溝通卡放大 ==================== -->
-  <dialog id="phrase-dialog" class="sheet-dialog" aria-label="日文溝通卡"></dialog>
-
   <!-- 列印用：全部 7 天，畫面上不顯示 -->
   <div id="print-trip"></div>
 
+  <canvas id="decoration" class="no-print" aria-hidden="true" hidden></canvas>
   <div id="toast" role="status" aria-live="polite" class="no-print"></div>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
@@ -450,5 +442,6 @@
   <script src="assets/photos.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/extras.js"></script>
+  <script src="assets/decoration.js"></script>
 </body>
 </html>
