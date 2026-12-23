@@ -26,6 +26,7 @@ function loadAppData() {
   } else {
     appData = importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
   }
+  updateReturnTimes(appData);
 
   const savedPacking = localStorage.getItem('kansai_2027_packing_v2');
   if (savedPacking) {

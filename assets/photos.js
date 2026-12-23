@@ -28,8 +28,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%AC%E9%83%BD%E9%A7%85%E3%83%93%E3%83%AB.jpg"
   },
   "fushimi": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Fushimi_Inari_Senbon_Torii.jpg/960px-Fushimi_Inari_Senbon_Torii.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Fushimi_Inari_Senbon_Torii.jpg/330px-Fushimi_Inari_Senbon_Torii.jpg",
+    "src": "assets/img/fushimi.jpg",
+    "thumb": "assets/img/fushimi-s.jpg",
     "alt": "伏見稻荷大社千本鳥居",
     "author": "Yanajin33",
     "license": "CC BY-SA 3.0",
@@ -73,8 +73,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:A_view_of_Nishiki_Market,_Kyoto,_Japan.jpg"
   },
   "yasaka": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/White_paper_lanterns_hanging_in_Buden_Yasaka_Shrine_in_Kyoto_Japan.jpg/960px-White_paper_lanterns_hanging_in_Buden_Yasaka_Shrine_in_Kyoto_Japan.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/White_paper_lanterns_hanging_in_Buden_Yasaka_Shrine_in_Kyoto_Japan.jpg/330px-White_paper_lanterns_hanging_in_Buden_Yasaka_Shrine_in_Kyoto_Japan.jpg",
+    "src": "assets/img/yasaka.jpg",
+    "thumb": "assets/img/yasaka-s.jpg",
     "alt": "八坂神社舞殿燈籠",
     "author": "Basile Morin",
     "license": "CC BY-SA 4.0",
@@ -109,8 +109,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Arashiyama_Togetsukyo-bridge.jpg"
   },
   "kinkakuji": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Kinkaku-ji_(Golden_Pavillon).jpg/960px-Kinkaku-ji_(Golden_Pavillon).jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Kinkaku-ji_(Golden_Pavillon).jpg/330px-Kinkaku-ji_(Golden_Pavillon).jpg",
+    "src": "assets/img/kinkakuji.jpg",
+    "thumb": "assets/img/kinkakuji-s.jpg",
     "alt": "金閣寺倒映鏡湖池",
     "author": "Dmitrij Rodionov (DR)",
     "license": "CC BY-SA 4.0",
@@ -145,8 +145,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Kintetsu_Nara_station_20140902.jpg"
   },
   "todaiji": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Todai-ji.jpg/960px-Todai-ji.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Todai-ji.jpg/330px-Todai-ji.jpg",
+    "src": "assets/img/todaiji.jpg",
+    "thumb": "assets/img/todaiji-s.jpg",
     "alt": "東大寺大佛殿",
     "author": "Felix Filnkössl",
     "license": "CC BY-SA 3.0",
@@ -208,8 +208,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Hogwarts_School_of_Witchcraft_and_Wizardry_in_Universal_Studios_Japan.jpg"
   },
   "usjnight": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Hollywood_at_Universal_Studios_Japan.jpg/960px-Hollywood_at_Universal_Studios_Japan.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Hollywood_at_Universal_Studios_Japan.jpg/330px-Hollywood_at_Universal_Studios_Japan.jpg",
+    "src": "assets/img/usjnight.jpg",
+    "thumb": "assets/img/usjnight-s.jpg",
     "alt": "環球影城好萊塢區",
     "author": "Christophe95",
     "license": "CC BY-SA 4.0",
@@ -226,8 +226,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Universal_CityWalk_Osaka.JPG"
   },
   "osakacastle": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Osaka_Castle_-_Japan.jpg/960px-Osaka_Castle_-_Japan.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Osaka_Castle_-_Japan.jpg/330px-Osaka_Castle_-_Japan.jpg",
+    "src": "assets/img/osakacastle.jpg",
+    "thumb": "assets/img/osakacastle-s.jpg",
     "alt": "大阪城天守閣",
     "author": "Manish Prabhune",
     "license": "CC BY-SA 4.0",
@@ -271,8 +271,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Namba-Yasaka-Shrine-lions_head_theater.jpg"
   },
   "tsutenkaku": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Shinsekai_and_Tsutenkaku_Tower.jpg/960px-Shinsekai_and_Tsutenkaku_Tower.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Shinsekai_and_Tsutenkaku_Tower.jpg/330px-Shinsekai_and_Tsutenkaku_Tower.jpg",
+    "src": "assets/img/tsutenkaku.jpg",
+    "thumb": "assets/img/tsutenkaku-s.jpg",
     "alt": "通天閣與新世界",
     "author": "Sakai Yayoi",
     "license": "CC0",
@@ -280,8 +280,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_Tower.jpg"
   },
   "doguyasuji": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Sennichimae-doguya-suji_in_201408.JPG/960px-Sennichimae-doguya-suji_in_201408.JPG",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Sennichimae-doguya-suji_in_201408.JPG/330px-Sennichimae-doguya-suji_in_201408.JPG",
+    "src": "assets/img/doguyasuji.jpg",
+    "thumb": "assets/img/doguyasuji-s.jpg",
     "alt": "千日前道具屋筋商店街",
     "author": "Mc681",
     "license": "CC BY-SA 4.0",
@@ -289,8 +289,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Sennichimae-doguya-suji_in_201408.JPG"
   },
   "rapit": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Rapi-t_%CE%B2_61_at_Nankai_Namba_Station_2008-04-16.jpg/960px-Rapi-t_%CE%B2_61_at_Nankai_Namba_Station_2008-04-16.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Rapi-t_%CE%B2_61_at_Nankai_Namba_Station_2008-04-16.jpg/330px-Rapi-t_%CE%B2_61_at_Nankai_Namba_Station_2008-04-16.jpg",
+    "src": "assets/img/rapit.jpg",
+    "thumb": "assets/img/rapit-s.jpg",
     "alt": "南海電鐵特急 Rapi:t",
     "author": "Hideyuki KAMON",
     "license": "CC BY-SA 2.0",
@@ -298,8 +298,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Rapi-t_%CE%B2_61_at_Nankai_Namba_Station_2008-04-16.jpg"
   },
   "kixdepart": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansai_Airport_Terminal_1_Departure_2025.JPG/960px-Kansai_Airport_Terminal_1_Departure_2025.JPG",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Kansai_Airport_Terminal_1_Departure_2025.JPG/330px-Kansai_Airport_Terminal_1_Departure_2025.JPG",
+    "src": "assets/img/kixdepart.jpg",
+    "thumb": "assets/img/kixdepart-s.jpg",
     "alt": "關西機場第一航廈出境大廳",
     "author": "Fotointheworld",
     "license": "CC BY 4.0",
@@ -307,8 +307,8 @@ const spotPhotos = {
     "page": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Terminal_1_Departure_2025.JPG"
   },
   "khh": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Kaohsiung_Airport_Terminal.jpg/960px-Kaohsiung_Airport_Terminal.jpg",
-    "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Kaohsiung_Airport_Terminal.jpg/330px-Kaohsiung_Airport_Terminal.jpg",
+    "src": "assets/img/khh.jpg",
+    "thumb": "assets/img/khh-s.jpg",
     "alt": "高雄國際機場航廈",
     "author": "Alec @ Taiwan",
     "license": "CC BY 2.0",

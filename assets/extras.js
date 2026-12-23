@@ -72,6 +72,15 @@ function importNineDayTrip() {
   return trip;
 }
 
+// 已存檔的行程若還是舊的回程時間，換成華航冬季班表的時間；使用者自己改過的時間不動
+function updateReturnTimes(trip) {
+  const newTimes = { 'd7-5': ['16:50 - 20:15', '16:50 - 19:50'], 'd7-6': ['20:35 - 22:50', '20:10 - 22:45'] };
+  trip.days.flatMap(d => d.spots).forEach(s => {
+    const [before, after] = newTimes[s.id] || [];
+    if (before && s.time === before) s.time = after;
+  });
+}
+
 function initExtras() {
   journal = readStore(JOURNAL_KEY, journal);
   budget = readStore(BUDGET_KEY, budget);
