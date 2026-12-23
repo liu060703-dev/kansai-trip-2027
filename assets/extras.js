@@ -159,7 +159,8 @@ function countdownText() {
 function renderOverview() {
   const cd = countdownText();
   $('trip-art').innerHTML = maikoSvg;
-  $('trip-countdown').innerHTML = `<span class="text-4xl font-serif font-black tabular-nums mr-1">${cd.big}</span>${cd.small}`;
+  $('countdown-number').textContent = cd.big;
+  $('countdown-label').textContent = cd.small;
 }
 
 // ==================== 列表小元件 ====================

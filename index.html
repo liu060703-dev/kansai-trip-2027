@@ -21,11 +21,14 @@
 
   <!-- ==================== 頂部欄：倒數與標題 ==================== -->
   <header id="app-header" class="bg-seigaiha text-oshiroi no-print">
-    <div class="flow-root max-w-5xl mx-auto px-4 pt-3 pb-4 lg:pb-6">
+    <div class="relative max-w-5xl mx-auto px-4 py-3">
       <div class="flex items-center justify-between gap-2">
-        <p class="flex flex-wrap items-baseline gap-x-2.5 min-w-0">
-          <span id="trip-countdown" class="text-sm font-bold text-kin"></span>
-          <span class="text-xs text-white/80">2027/1/17–1/23</span>
+        <p class="flex items-center gap-2 min-w-0 leading-tight">
+          <span id="countdown-number" class="text-4xl font-serif font-black tabular-nums leading-none text-kin"></span>
+          <span>
+            <span id="countdown-label" class="block text-sm font-bold text-kin"></span>
+            <span class="block text-xs text-white/80">2027/1/17–1/23</span>
+          </span>
         </p>
         <!-- 快捷操作按鈕 -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -40,7 +43,7 @@
         </div>
       </div>
       <div id="trip-art"></div>
-      <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-2xl lg:text-4xl font-black leading-snug lg:mt-2 outline-none rounded focus:bg-black/20">冬天的關西，<br>三座城市慢慢走</h1>
+      <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-2xl lg:text-4xl font-black leading-snug mt-1 outline-none rounded focus:bg-black/20">冬天的關西，<br>三座城市慢慢走</h1>
     </div>
     <div class="noren lg:hidden" aria-hidden="true"></div>
   </header>
@@ -76,7 +79,7 @@
           <p class="flex items-center gap-1.5"><b class="text-beni shrink-0">回程</b><span id="bp-ret-info" class="flex items-center gap-1.5 font-mono text-ink"></span></p>
         </div>
         <button onclick="openFlightDialog()" class="min-h-[40px] shrink-0 bg-sakura hover:bg-slate-200/70 text-ink text-xs font-bold px-3 rounded-xl flex items-center gap-1 transition no-print">
-          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換<span class="-ml-1 hidden min-[360px]:inline">航班</span>
+          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換<span class="-ml-1 hidden min-[375px]:inline">航班</span>
         </button>
       </div>
 
