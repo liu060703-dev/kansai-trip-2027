@@ -101,6 +101,15 @@ function initExtras() {
 
   const linked = location.hash.match(/^#spot=([\w-]+)$/);
   if (linked) openSpotById(linked[1]);
+  if (guideFromUrl()) switchTab('guides', guideFromUrl());
+
+  window.addEventListener('popstate', () => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    guideInHistory = false;
+    const id = guideFromUrl();
+    if (id) switchTab('guides', id);
+    else showGuide(null);
+  });
 }
 
 function renderExtras() {
@@ -429,6 +438,39 @@ function renderMap() {
   else dayMap.setView([34.85, 135.5], 9);
 }
 
+// ==================== 旅遊攻略：四個功能塊，各自一頁 ====================
+let guideInHistory = false; // 從選單點進來的，返回時交給瀏覽器的上一頁
+
+function showGuide(id) {
+  $('guide-menu').hidden = Boolean(id);
+  $('guide-back').hidden = !id;
+  document.querySelectorAll('[data-guide]').forEach(el => { el.hidden = el.id !== `guide-${id}`; });
+  window.scrollTo(0, 0);
+}
+
+function openGuide(id) {
+  history.pushState(null, '', `#guide=${id}`);
+  guideInHistory = true;
+  showGuide(id);
+}
+
+function closeGuide() {
+  if (guideInHistory) history.back();
+  else resetGuide();
+}
+
+// 回到選單並清掉網址上的頁面標記
+function resetGuide() {
+  guideInHistory = false;
+  if (location.hash.startsWith('#guide=')) history.replaceState(null, '', location.pathname + location.search);
+  showGuide(null);
+}
+
+function guideFromUrl() {
+  const id = location.hash.match(/^#guide=(\w+)$/)?.[1];
+  return id && $(`guide-${id}`)?.hasAttribute('data-guide') ? id : null;
+}
+
 // ==================== 優惠條碼 ====================
 // 條碼直接取自發行頁，不自行重製；需要即時條碼的店家改為開啟該頁。內容於 2026-12 查證。
 const COUPON_KEY = 'kansai_2027_coupons_v1';
@@ -468,12 +510,6 @@ function renderCoupons() {
         <span class="inline-flex items-center gap-1.5 text-sm font-bold text-beni mt-2"><i class="ph-bold ph-barcode text-lg"></i> 顯示條碼</span>
       </span>
     </button>`).join('');
-}
-
-// 手機版攻略字卡：點標題才展開裡面的選項（電腦版一律展開，見 app.css）
-function toggleGuide(button) {
-  const open = button.closest('.guide-card').classList.toggle('open');
-  button.setAttribute('aria-expanded', open);
 }
 
 function renderFoodGuide() {

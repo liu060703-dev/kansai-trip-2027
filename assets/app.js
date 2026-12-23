@@ -112,7 +112,10 @@ function renderBoardingPass() {
 }
 
 // --- 分頁切換 (同時連動手機底部導覽列與電腦頂部導覽列) ---
-function switchTab(tabId) {
+function switchTab(tabId, guide = null) {
+  if (guide) showGuide(guide);
+  else resetGuide();
+
   // 電腦版頁籤樣式
   document.querySelectorAll('.desktop-tab-btn').forEach(btn => {
     btn.classList.remove('border-beni', 'text-white', 'font-bold');

@@ -80,19 +80,7 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
 /* 飄雪、下雨裝飾：蓋在內容上但不擋點擊，在導覽列之下 */
 #decoration:not([hidden]) { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
 
-/* 攻略字卡：手機版先收合，點標題列展開 */
-@media (max-width: 1023px) {
-  .guide-head { position: relative; }
-  .guide-toggle::after { content: ''; position: absolute; inset: -1.25rem; }
-  .guide-card.open .guide-caret { transform: rotate(180deg); }
-  .guide-card.open .guide-toggle::after { bottom: 0; }
-  .guide-card:not(.open) .guide-head { border-bottom: 0; padding-bottom: 0; }
-  .guide-card:not(.open) > :not(.guide-head) { display: none; }
-}
-@media (min-width: 1024px) {
-  .guide-toggle { pointer-events: none; }
-  .guide-caret { display: none; }
-}
+#sec-guides [hidden] { display: none; }
 
 /* 暖簾：標題列下緣 */
 .noren {
