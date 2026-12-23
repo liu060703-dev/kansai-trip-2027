@@ -1,26 +1,37 @@
-# 京阪神奈 9天8夜 自由行隨身攻略 (2027/1/17 - 1/25)
+# 京阪奈 7天6夜 自由行隨身攻略 (2027/1/17 - 1/23)
 
-單頁式關西旅遊隨身手冊，支援手機與桌面操作，資料自動儲存於瀏覽器 `localStorage`。
+單頁式關西旅遊隨身手冊，支援手機與桌面操作，個人資料只存在瀏覽器 `localStorage`。
 
 ## 主要功能
 
-- **每日行程表**：Day 1–Day 9 單日切換 / 9 天全覽、景點新增/編輯/排序/刪除、Google 地圖導航與大眾運輸路線連結、Open-Meteo 城市即時天氣。
-- **航班設定**：四種出發方案即時切換，同步更新首頁登機證橫幅。
-- **行李打包清單**：分類勾選、進度條追蹤與自訂項目新增。
-- **旅遊攻略 & 優惠券**：免稅購物優惠券、關西交通票券建議與 USJ 實戰攻略。
+- **每日行程**：單日切換 / 7 天全覽、類別篩選、收藏，可新增、編輯、排序與刪除。
+- **景點彈出頁**：照片、介紹、開放時間、門票、注意事項、個人筆記與分享連結。
+- **天氣預報**：日本氣象廳近 7 日預報，每晚 21:00（台灣時間）更新；還沒有預報時顯示「無資料」。
+- **互動地圖、集章冊、旅費記帳、日文溝通卡**。
+- **旅遊攻略**：優惠條碼彈出頁、交通建議、USJ 攻略與官方 App 連結。
 
 ## 線上連結
 
-- **GitHub Pages**：`https://liu060703-dev.github.io/kansai-trip-2027/`
 - **Cloudflare Workers**：`https://kansai-trip-2027.liu060703.workers.dev/`
+- **GitHub Pages**：`https://liu060703-dev.github.io/kansai-trip-2027/`
+
+## 檔案
+
+| 路徑 | 內容 |
+| --- | --- |
+| `assets/data.js` | 行程、航班、行李與景點介紹 |
+| `assets/photos.js` | 照片網址、作者與授權（Wikimedia Commons） |
+| `assets/app.js`、`assets/extras.js` | 行程編輯、互動功能 |
+| `src/worker.js` | 預報 API 與每日排程 |
+| `src/app.css` | 樣式來源，編譯成 `assets/tailwind.css` |
 
 ## 本機預覽與佈署
 
 ```powershell
-# 本機預覽
+npm install
+npm test
+npm run build:css        # 改過樣式或 class 後執行
 python -m http.server 8080
 
-# 佈署至 Cloudflare Workers
-npm.cmd run prepare:dist
-cf.cmd deploy ./dist
+npm.cmd run deploy:cf    # 佈署至 Cloudflare Workers
 ```

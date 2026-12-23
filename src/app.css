@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #FAF6F8;
+  color: #2B1B2E;
+  font-family: 'Noto Sans TC', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 日式青海波 (Seigaiha) 微透明紋理背景 */
+.bg-seigaiha {
+  background-color: #432348;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M6 30a24 24 0 0 1 48 0M12 30a18 18 0 0 1 36 0M18 30a12 12 0 0 1 24 0M24 30a6 6 0 0 1 12 0'/%3E%3Cpath d='M-30 15a30 30 0 0 1 60 0M-24 15a24 24 0 0 1 48 0M-18 15a18 18 0 0 1 36 0M-12 15a12 12 0 0 1 24 0M-6 15a6 6 0 0 1 12 0'/%3E%3Cpath d='M30 15a30 30 0 0 1 60 0M36 15a24 24 0 0 1 48 0M42 15a18 18 0 0 1 36 0M48 15a12 12 0 0 1 24 0M54 15a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 登機證條碼裝飾 */
+.barcode-deco {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #2B1B2E 0px, #2B1B2E 2px,
+    transparent 2px, transparent 4px,
+    #2B1B2E 4px, #2B1B2E 5px,
+    transparent 5px, transparent 8px,
+    #2B1B2E 8px, #2B1B2E 11px,
+    transparent 11px, transparent 13px,
+    #2B1B2E 13px, #2B1B2E 14px,
+    transparent 14px, transparent 18px
+  );
+}
+
+/* 護照入境章風格 */
+.passport-stamp {
+  border-style: double;
+  border-width: 3px;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* 隱藏捲軸但保留滑動功能 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+
+/* 手機底部抽屜動畫 */
+@keyframes slideUpSheet {
+  from { transform: translateY(100%); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-sheet {
+  animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* iPhone 底部安全區 */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background-color: #FFFFFF !important; color: #000000 !important; padding-bottom: 0 !important; }
+  .print-shadow-none { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+  .page-break { page-break-before: always; }
+}
+
+/* 標題用明體，呼應京都老舖招牌 */
+h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
+
+/* 行程簡介：祇園夜色與舞妓背影 */
+.gion {
+  background-color: #35193B;
+  background-image: linear-gradient(180deg, rgba(43, 19, 48, 0.15), rgba(43, 19, 48, 0.55));
+}
+.gion-art { position: absolute; right: -28px; bottom: 0; height: 100%; max-height: 440px; pointer-events: none; }
+@media (max-width: 767px) { .gion-art { height: 158px; top: 0; right: -6px; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); } }
+
+/* 暖簾：標題列下緣 */
+.noren {
+  height: 12px;
+  background: repeating-linear-gradient(90deg, #B8283F 0 calc(12.5% - 3px), transparent calc(12.5% - 3px) 12.5%);
+}
+
+/* 提燈：天數選單 */
+.lantern {
+  position: relative;
+  min-width: 62px;
+  min-height: 56px;
+  padding: 7px 10px;
+  border-radius: 16px / 24px;
+  background: #fff;
+  border: 1px solid #D9C3CE;
+  color: #2B1B2E;
+  text-align: center;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+.lantern::before, .lantern::after {
+  content: '';
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  height: 4px;
+  background: #2B1B2E;
+}
+.lantern::before { top: -3px; border-radius: 3px 3px 0 0; }
+.lantern::after { bottom: -3px; border-radius: 0 0 3px 3px; }
+.lantern.on {
+  background: repeating-linear-gradient(180deg, #B8283F 0 8px, #A92038 8px 9px);
+  border-color: #971F31;
+  color: #fff;
+}
+
+/* 手機：天數選單固定在底部導覽列上方，單手就能切換 */
+@media (max-width: 1023px) {
+  .day-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    z-index: 39;
+    padding: 9px 12px;
+    background: #F3E6EB;
+    border-top: 1px solid #D9C3CE;
+  }
+  body { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); }
+}
+@media print { .day-dock { display: none; } }
+
+/* 彈出頁：手機貼底、桌面置中 */
+.sheet-dialog {
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: #fff;
+  color: #2B1B2E;
+  overflow: hidden;
+}
+.sheet-dialog::backdrop { background: rgba(43, 27, 46, 0.7); }
+.sheet-dialog[open] { display: flex; flex-direction: column; animation: slideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.sheet-scroll { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; }
+.sheet-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #E2E8F0;
+}
+.sheet-icon-btn {
+  width: 48px;
+  min-height: 48px;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: #F3E6EB;
+  font-size: 1.25rem;
+}
+.sheet-icon-btn:disabled { opacity: 0.35; }
+@media (min-width: 768px) {
+  .sheet-dialog { width: 42rem; margin: auto; max-height: 88dvh; border-radius: 1.25rem; }
+  #phrase-dialog { width: 30rem; }
+}
+body:has(dialog[open]) { overflow: hidden; }
+
+/* 地圖編號 */
+.map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #B8283F;
+  color: #fff;
+  border: 2px solid #fff;
+  font: 700 14px 'Noto Sans TC', sans-serif;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.map-pin.done { background: #432348; }
+
+/* 集章 */
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 2px dashed #94A3B8;
+  color: #64748B;
+  font-size: 1.6rem;
+  overflow: hidden;
+}
+.stamp.on { border: 4px double #B8283F; padding: 3px; color: #B8283F; transform: rotate(var(--tilt)); }
+.stamp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 10rem;
+  transform: translate(-50%, 1rem);
+  background: #2B1B2E;
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 60;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+:focus-visible { outline: 3px solid #6A4F86; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.sheet-scroll:focus-visible { outline: none; }
