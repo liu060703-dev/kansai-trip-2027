@@ -80,30 +80,23 @@
         </button>
       </div>
 
-      <!-- 天數選單 + 模式切換 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print lg:space-y-2.5">
+      <!-- 天數選單 (手機版固定在底部導覽列上方) -->
+      <div class="contents lg:block lg:bg-cardBg lg:border border-slate-200/80 rounded-2xl p-2.5 lg:shadow-soft no-print">
         <div class="day-dock"><div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 lg:justify-between" id="day-tabs-header" role="group" aria-label="選擇天數"></div></div>
-
-        <div class="flex items-center justify-between gap-2 lg:pt-2 lg:border-t border-slate-100">
-          <button onclick="toggleViewMode()" class="min-h-[40px] flex-1 sm:flex-none text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="ph-bold ph-rows text-fuji text-sm" id="view-mode-icon"></i>
-            <span id="view-mode-text">切換為 7 天全覽</span>
-          </button>
-
-          <button onclick="toggleMap()" id="map-toggle" aria-pressed="false" class="min-h-[40px] flex-1 sm:flex-none text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="ph-bold ph-map-trifold text-fuji text-sm"></i>
-            <span id="map-toggle-text">顯示地圖</span>
-          </button>
-
-          <!-- 電腦版新增按鈕 (手機版使用右下角 FAB) -->
-          <button onclick="openAddEventModal()" class="hidden lg:flex min-h-[40px] text-xs bg-beni hover:bg-[#971F31] text-white font-bold px-4 py-2 rounded-xl transition items-center gap-1.5 shadow-sm">
-            <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
-          </button>
-        </div>
       </div>
 
-      <!-- 類別篩選 -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar no-print" id="filter-bar" role="group" aria-label="篩選行程類別"></div>
+      <!-- 類別篩選、地圖與新增 -->
+      <div class="flex items-center gap-2 no-print">
+        <div class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar" id="filter-bar" role="group" aria-label="篩選行程類別"></div>
+        <button onclick="toggleMap()" id="map-toggle" aria-pressed="false" class="min-h-[40px] shrink-0 text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 rounded-xl transition flex items-center gap-1.5">
+          <i class="ph-bold ph-map-trifold text-fuji text-sm"></i>
+          <span id="map-toggle-text">顯示地圖</span>
+        </button>
+        <!-- 電腦版新增按鈕 (手機版使用右下角 FAB) -->
+        <button onclick="openAddEventModal()" class="hidden lg:flex min-h-[40px] shrink-0 text-xs bg-beni hover:bg-[#971F31] text-white font-bold px-4 rounded-xl transition items-center gap-1.5 shadow-sm">
+          <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
+        </button>
+      </div>
 
       <!-- 互動地圖 -->
       <div id="map-panel" class="hidden bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print">

@@ -35,7 +35,7 @@ const defaultItineraryData = {
   selectedAirline: "COMBO",
   days: [
     { "dayNum":1,"date":"1/17 (日)","city":"京都","title":"抵達關西 ➔ HARUKA 直奔京都 ➔ 伏見稻荷千本鳥居","hotel":"京都車站周邊飯店", spots: [
-      {"id":"d1-1","time":"06:55 - 10:40","title":"搭機抵達大阪關西機場 (KIX T1)","location":"關西國際機場 第一航廈","tag":"交通","desc":"入境後先領行李、出示 Visit Japan Web QR Code，九天旅程從這裡開始。","transit":"步行至 JR 關西機場站 (約 8 分鐘)","cost":"已含於機票"},
+      {"id":"d1-1","time":"06:55 - 10:40","title":"搭機抵達大阪關西機場 (KIX T1)","location":"關西國際機場 第一航廈","tag":"交通","desc":"入境後先領行李、出示 Visit Japan Web QR Code，七天旅程從這裡開始。","transit":"步行至 JR 關西機場站 (約 8 分鐘)","cost":"已含於機票"},
       {"id":"d1-2","time":"11:15 - 12:40","title":"搭乘 JR HARUKA 特急直達京都","location":"京都車站","tag":"交通","desc":"一車直達京都，80 分鐘不用轉乘，抵達日最省力的走法。","transit":"步行至飯店寄放行李","cost":"外國旅客單程 ¥2,700"},
       {"id":"d1-3","time":"13:00 - 14:15","title":"京都車站 Porta 地下街午餐","location":"京都車站 Porta 地下街","tag":"美食","desc":"放好行李就在車站地下吃午餐，漢堡排和抹茶甜點一次解決。","transit":"搭 JR 奈良線至稻荷站 (5 分鐘)","cost":"約 ¥1,800"},
       {"id":"d1-4","time":"14:30 - 17:00","title":"伏見稻荷大社 (千本鳥居)","location":"伏見稻荷大社","tag":"景點","desc":"穿過綿延山間的朱紅鳥居隧道，走到奧社找狐狸繪馬。","transit":"搭 JR 奈良線返回京都站 (5 分鐘)","cost":"免費參觀"},

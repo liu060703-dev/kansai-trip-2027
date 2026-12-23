@@ -72,12 +72,13 @@ function importNineDayTrip() {
   return trip;
 }
 
-// 已存檔的行程若還是舊的回程時間，換成華航冬季班表的時間；使用者自己改過的時間不動
-function updateReturnTimes(trip) {
+// 更新已存檔行程裡的舊回程時間與「九天」字樣；使用者自己改過的內容不動
+function updateSavedTrip(trip) {
   const newTimes = { 'd7-5': ['16:50 - 20:15', '16:50 - 19:50'], 'd7-6': ['20:35 - 22:50', '20:10 - 22:45'] };
   trip.days.flatMap(d => d.spots).forEach(s => {
     const [before, after] = newTimes[s.id] || [];
     if (before && s.time === before) s.time = after;
+    if (s.id === 'd1-1') s.desc = s.desc.replace('九天旅程從這裡開始', '七天旅程從這裡開始');
   });
 }
 
@@ -395,7 +396,7 @@ function renderMap() {
   mapLayer.clearLayers();
   const points = [];
   appData.days.forEach((d, dIdx) => {
-    if (viewMode === 'single' && activeDayFilter !== dIdx + 1) return;
+    if (activeDayFilter !== dIdx + 1) return;
     const line = [];
     d.spots.forEach((s, sIdx) => {
       const ll = detailOf(s).ll;
@@ -403,7 +404,7 @@ function renderMap() {
       if (!ll || ll[1] < 130 || !matchesFilter(s)) return;
       line.push(ll);
       points.push(ll);
-      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin ${isVisited(s) ? 'done' : ''}">${viewMode === 'single' ? sIdx + 1 : d.dayNum}</span>` });
+      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin ${isVisited(s) ? 'done' : ''}">${sIdx + 1}</span>` });
       L.marker(ll, { icon, title: s.title, alt: s.title }).on('click', () => openSpot(dIdx, sIdx)).addTo(mapLayer);
     });
     L.polyline(line, { color: '#432348', weight: 3, opacity: 0.6, dashArray: '6 8' }).addTo(mapLayer);

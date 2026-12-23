@@ -6,7 +6,7 @@ import vm from 'node:vm';
 function load(saved) {
   const store = { ...saved };
   const ctx = vm.createContext({ localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } }, location: { hostname: 'x' }, console });
-  vm.runInContext(['data', 'photos', 'extras'].map(f => fs.readFileSync(`assets/${f}.js`, 'utf8')).join('\n') + '\n;globalThis.out = { importNineDayTrip, updateReturnTimes, defaultItineraryData, legacySpots, spotDetails };', ctx);
+  vm.runInContext(['data', 'photos', 'extras'].map(f => fs.readFileSync(`assets/${f}.js`, 'utf8')).join('\n') + '\n;globalThis.out = { importNineDayTrip, updateSavedTrip, defaultItineraryData, legacySpots, spotDetails };', ctx);
   return { ...ctx.out, store };
 }
 
@@ -42,8 +42,9 @@ test('舊的 9 天存檔會保留修改、刪除與自訂景點', () => {
 });
 
 test('存檔裡舊的回程時間會更新，自己改過的時間不動', () => {
-  const { updateReturnTimes } = load({});
-  const trip = { days: [{ spots: [{ id: 'd7-5', time: '17:30 - 20:00' }, { id: 'd7-6', time: '20:35 - 22:50' }, { id: 'c-1', time: '20:35 - 22:50' }] }] };
-  updateReturnTimes(trip);
-  assert.deepEqual(trip.days[0].spots.map(s => s.time), ['17:30 - 20:00', '20:10 - 22:45', '20:35 - 22:50']);
+  const { updateSavedTrip } = load({});
+  const trip = { days: [{ spots: [{ id: 'd1-1', time: '', desc: '九天旅程從這裡開始。' }, { id: 'd7-5', time: '17:30 - 20:00' }, { id: 'd7-6', time: '20:35 - 22:50' }, { id: 'c-1', time: '20:35 - 22:50' }] }] };
+  updateSavedTrip(trip);
+  assert.deepEqual(trip.days[0].spots.map(s => s.time), ['', '17:30 - 20:00', '20:10 - 22:45', '20:35 - 22:50']);
+  assert.equal(trip.days[0].spots[0].desc, '七天旅程從這裡開始。');
 });

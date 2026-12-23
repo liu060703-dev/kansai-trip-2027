@@ -8,7 +8,7 @@ const cityMeta = {
 // --- 狀態管理 ---
 let appData = null;
 let activeDayFilter = 1;
-let viewMode = 'single';
+let printing = false;
 let packingState = {};
 let pendingConfirmAction = null;
 
@@ -26,7 +26,7 @@ function loadAppData() {
   } else {
     appData = importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
   }
-  updateReturnTimes(appData);
+  updateSavedTrip(appData);
   // 沒改過標題的舊存檔換成新標題
   if (appData.mainTitle === '京阪奈 7天6夜 自由行隨身攻略') appData.mainTitle = defaultItineraryData.mainTitle;
 
@@ -73,7 +73,6 @@ document.getElementById('confirm-modal-btn').addEventListener('click', () => {
 function resetItineraryConfirmed() {
   appData = JSON.parse(JSON.stringify(defaultItineraryData));
   activeDayFilter = 1;
-  viewMode = 'single';
   saveAppData();
   renderAll();
 }
@@ -164,7 +163,7 @@ function renderDayTabsHeader() {
   let html = '';
   appData.days.forEach((d, idx) => {
     const dayNum = idx + 1;
-    const isActive = (viewMode === 'single' && activeDayFilter === dayNum);
+    const isActive = (activeDayFilter === dayNum);
     html += `
       <button onclick="selectSingleDay(${dayNum})" aria-pressed="${isActive}" class="lantern ${isActive ? 'on' : ''}">
         <span class="block text-[13px] font-bold">Day ${dayNum}</span>
@@ -175,25 +174,18 @@ function renderDayTabsHeader() {
   container.innerHTML = html;
   const on = container.querySelector('.on');
   if (on) container.scrollLeft = on.offsetLeft - (container.clientWidth - on.offsetWidth) / 2;
-
-  document.getElementById('view-mode-text').innerText = (viewMode === 'single') ? '切換為 7 天全覽' : '切換為單日模式';
-  document.getElementById('view-mode-icon').className = (viewMode === 'single') ? 'ph-bold ph-rows text-fuji text-sm' : 'ph-bold ph-columns text-fuji text-sm';
 }
 
 function selectSingleDay(dayNum) {
   activeDayFilter = dayNum;
-  viewMode = 'single';
   renderDayTabsHeader();
   renderTimeline();
   renderMap();
 }
 
-function toggleViewMode() {
-  viewMode = (viewMode === 'single') ? 'all' : 'single';
-  renderDayTabsHeader();
-  renderTimeline();
-  renderMap();
-}
+// 畫面只顯示一天，列印時才把 7 天全部放進來
+window.addEventListener('beforeprint', () => { printing = true; renderTimeline(); });
+window.addEventListener('afterprint', () => { printing = false; renderTimeline(); });
 
 function navigateDay(delta) {
   const nextDay = activeDayFilter + delta;
@@ -211,7 +203,7 @@ function renderTimeline() {
 
   appData.days.forEach((dayData, dIdx) => {
     const dayNum = dIdx + 1;
-    if (viewMode === 'single' && activeDayFilter !== dayNum) return;
+    if (!printing && activeDayFilter !== dayNum) return;
 
     const meta = cityMeta[dayData.city] || cityMeta['大阪'];
     html += `
@@ -342,7 +334,7 @@ function renderTimeline() {
     html += `</div>`;
 
     // 單日模式底部大面積「上一天 / 下一天」切換鍵 (單手大拇指好按)
-    if (viewMode === 'single') {
+    if (!printing) {
       html += `
         <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 no-print">
           <button onclick="navigateDay(-1)" ${dayNum === 1 ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === 1 ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-sakura hover:bg-slate-200 text-ink active:scale-[0.98]'}">
