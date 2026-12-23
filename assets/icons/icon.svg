@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>京都的朱紅鳥居與滿月</title>
+  <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="#4E2C59"/>
+    <circle cx="256" cy="226" r="186" fill="#F3D48A"/>
+    <g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="-64" cy="464" r="64"/><circle cx="-64" cy="464" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="64" cy="464" r="64"/><circle cx="64" cy="464" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="192" cy="464" r="64"/><circle cx="192" cy="464" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="320" cy="464" r="64"/><circle cx="320" cy="464" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="448" cy="464" r="64"/><circle cx="448" cy="464" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="576" cy="464" r="64"/><circle cx="576" cy="464" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="0" cy="498" r="64"/><circle cx="0" cy="498" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="128" cy="498" r="64"/><circle cx="128" cy="498" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="256" cy="498" r="64"/><circle cx="256" cy="498" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="384" cy="498" r="64"/><circle cx="384" cy="498" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="512" cy="498" r="64"/><circle cx="512" cy="498" r="36" fill="none"/></g><g fill="#4C2B56" stroke="#D9A93F" stroke-width="7"><circle cx="640" cy="498" r="64"/><circle cx="640" cy="498" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="-64" cy="532" r="64"/><circle cx="-64" cy="532" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="64" cy="532" r="64"/><circle cx="64" cy="532" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="192" cy="532" r="64"/><circle cx="192" cy="532" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="320" cy="532" r="64"/><circle cx="320" cy="532" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="448" cy="532" r="64"/><circle cx="448" cy="532" r="36" fill="none"/></g><g fill="#5B3566" stroke="#D9A93F" stroke-width="7"><circle cx="576" cy="532" r="64"/><circle cx="576" cy="532" r="36" fill="none"/></g>
+    <g fill="#C9253B">
+      <path d="M153 125h42l-17 315h-46zM317 125h42l21 315h-46z"/>
+      <path d="M104 226h304v36H104zM238 150h36v90h-36z"/>
+      <path d="M62 92q194 40 388 0l-14 62q-180 26-360 0z"/>
+    </g>
+    <path d="M52 76q204 44 408 0l-7 30q-197 40-394 0z" fill="#1E0F24"/>
+  </g>
+</svg>
