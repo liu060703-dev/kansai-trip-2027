@@ -92,12 +92,19 @@ function renderMainTitle() {
   if (el && appData.mainTitle) el.innerText = appData.mainTitle;
 }
 
-// --- 登機證渲染 ---
+// --- 航班字卡 ---
+// 由班號前兩碼對應航空公司圖標
+const airlineNames = { IT: '台灣虎航', CI: '中華航空', BR: '長榮航空' };
+function flightLine(info) {
+  const code = info.slice(0, 2);
+  return `<img src="assets/airlines/${code.toLowerCase()}.svg" alt="${airlineNames[code]}" title="${airlineNames[code]}" class="w-9 min-[360px]:w-12 h-6 object-contain shrink-0"><span class="whitespace-nowrap">${info}</span>`;
+}
+
 function renderBoardingPass() {
   const key = appData.selectedAirline || 'COMBO';
   const cfg = flightConfigs[key] || flightConfigs.COMBO;
-  document.getElementById('bp-dep-info').innerText = cfg.depInfo;
-  document.getElementById('bp-ret-info').innerText = cfg.retInfo;
+  document.getElementById('bp-dep-info').innerHTML = flightLine(cfg.depInfo);
+  document.getElementById('bp-ret-info').innerHTML = flightLine(cfg.retInfo);
 }
 
 // --- 分頁切換 (同時連動手機底部導覽列與電腦頂部導覽列) ---
@@ -468,8 +475,8 @@ function openFlightDialog() {
               <span class="font-bold text-ink text-sm">${cfg.name}</span>
               ${code === selected ? '<span class="bg-beni text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-bold text-fuji shrink-0">${cfg.priceTag}</span>`}
             </span>
-            <span class="block text-sm text-ink font-mono mt-2"><b class="text-plum font-sans">去程</b> ${cfg.depInfo}</span>
-            <span class="block text-sm text-ink font-mono mt-1"><b class="text-beni font-sans">回程</b> ${cfg.retInfo}</span>
+            <span class="flex items-center gap-2 text-sm text-ink font-mono mt-2"><b class="text-plum font-sans">去程</b> ${flightLine(cfg.depInfo)}</span>
+            <span class="flex items-center gap-2 text-sm text-ink font-mono mt-1"><b class="text-beni font-sans">回程</b> ${flightLine(cfg.retInfo)}</span>
             <span class="block text-xs text-slate-600 leading-relaxed mt-2">${cfg.note}</span>
           </button>`).join('')}
       </div>

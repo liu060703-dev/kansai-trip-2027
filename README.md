@@ -21,6 +21,7 @@
 | --- | --- |
 | `assets/data.js` | 行程、航班、行李與景點介紹 |
 | `assets/photos.js` | 照片網址、作者與授權（Wikimedia Commons） |
+| `assets/airlines/` | 航空公司圖標，商標屬各公司所有，僅用於識別航班 |
 | `assets/app.js`、`assets/extras.js` | 行程編輯、互動功能 |
 | `src/worker.js` | 預報 API 與每日排程 |
 | `src/app.css` | 樣式來源，編譯成 `assets/tailwind.css` |

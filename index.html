@@ -72,12 +72,12 @@
     <section id="sec-itinerary" class="space-y-4">
       <!-- 航班字卡 -->
       <div class="bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft pl-3.5 pr-2 py-1.5 flex items-center justify-between gap-2">
-        <div class="flex flex-col sm:flex-row sm:gap-6 text-xs leading-relaxed min-w-0">
-          <p><b class="text-plum">去程</b> <span id="bp-dep-info" class="font-mono text-ink"></span></p>
-          <p><b class="text-beni">回程</b> <span id="bp-ret-info" class="font-mono text-ink"></span></p>
+        <div class="flex flex-col sm:flex-row sm:gap-6 text-[11px] min-[360px]:text-xs leading-relaxed min-w-0">
+          <p class="flex items-center gap-1.5"><b class="text-plum shrink-0">去程</b><span id="bp-dep-info" class="flex items-center gap-1.5 font-mono text-ink"></span></p>
+          <p class="flex items-center gap-1.5"><b class="text-beni shrink-0">回程</b><span id="bp-ret-info" class="flex items-center gap-1.5 font-mono text-ink"></span></p>
         </div>
         <button onclick="openFlightDialog()" class="min-h-[40px] shrink-0 bg-sakura hover:bg-slate-200/70 text-ink text-xs font-bold px-3 rounded-xl flex items-center gap-1 transition no-print">
-          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換航班
+          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換<span class="-ml-1 hidden min-[360px]:inline">航班</span>
         </button>
       </div>
 
