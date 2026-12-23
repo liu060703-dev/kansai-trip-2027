@@ -159,12 +159,19 @@
     <!-- ==================== SECTION 3: 旅遊攻略 & 購物優惠券 ==================== -->
     <section id="sec-guides" class="hidden space-y-5">
       <!-- 功能選單 -->
-      <div id="guide-menu" class="grid grid-cols-2 gap-3 sm:gap-4">
+      <div id="guide-menu" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <button onclick="openGuide('food')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
           <span class="w-12 h-12 rounded-xl bg-beni/15 text-beni flex items-center justify-center"><i class="ph-bold ph-fork-knife text-2xl"></i></span>
           <span>
             <span class="block font-serif font-bold text-base sm:text-lg">必吃名單</span>
             <span class="block text-xs mt-0.5 opacity-75">沿路店家與料理</span>
+          </span>
+        </button>
+        <button onclick="openGuide('gift')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i class="ph-bold ph-gift text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">必買伴手禮</span>
+            <span class="block text-xs mt-0.5 opacity-75">各地名產與價格</span>
           </span>
         </button>
         <button onclick="openGuide('coupon')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
@@ -181,7 +188,7 @@
             <span class="block text-xs mt-0.5 opacity-75">特急、ICOCA、一日券</span>
           </span>
         </button>
-        <button onclick="openGuide('usj')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+        <button onclick="openGuide('usj')" class="col-span-2 lg:col-span-1 bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
           <span class="w-12 h-12 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center"><i class="ph-bold ph-sparkle text-2xl"></i></span>
           <span>
             <span class="block font-serif font-bold text-base sm:text-lg">環球影城</span>
@@ -203,6 +210,21 @@
           </div>
         </div>
         <div id="food-guide" class="space-y-6"></div>
+      </div>
+
+      <!-- 必買伴手禮 -->
+      <div id="guide-gift" data-guide hidden class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <i class="ph-bold ph-gift text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">必買伴手禮</h2>
+            <p class="text-xs text-slate-500">依城市與地點排好，點開看店家與保存天數</p>
+          </div>
+        </div>
+        <p class="rounded-xl bg-amber-50 text-amber-950 p-3.5 text-sm">肉類製品（包括 551 豬肉包）、新鮮水果和生鮮蛋不能帶回台灣，攜帶肉類最高可罰 100 萬元。</p>
+        <div id="gift-guide" class="space-y-6"></div>
       </div>
 
       <!-- 1. 撕票優惠券 (Ticket Stub Coupons) -->

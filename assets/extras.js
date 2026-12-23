@@ -112,7 +112,8 @@ function initExtras() {
 }
 
 function renderExtras() {
-  renderFoodGuide();
+  renderPlaceGuide('food-guide', 'eat');
+  renderPlaceGuide('gift-guide', 'buy');
   renderOverview();
   renderFilterBar();
   renderMap();
@@ -312,24 +313,8 @@ function renderSpotDialog() {
             </div>`).join('')}
         </dl>
 
-        ${info.eat ? `
-        <div>
-          <h3 class="font-bold text-ink">必吃名單</h3>
-          <ul class="mt-1 divide-y divide-slate-200">
-            ${info.eat.map(e => `
-              <li>
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${e.shop} ${forecastCity(day, spot)}`)}" target="_blank" rel="noopener" class="flex items-start justify-between gap-3 py-3">
-                  <span class="min-w-0">
-                    <b class="block text-ink">${e.dish}</b>
-                    <span class="block text-sm text-plum">${e.shop} <i class="ph-bold ph-navigation-arrow text-xs"></i></span>
-                    ${e.note ? `<span class="block text-xs text-slate-600 mt-0.5">${e.note}</span>` : ''}
-                  </span>
-                  ${e.price ? `<span class="shrink-0 text-sm font-bold text-beni">${e.price}</span>` : ''}
-                </a>
-              </li>`).join('')}
-          </ul>
-          <p class="text-xs text-slate-500">價格與時間是 2026 年 12 月查到的資料，出發前請再確認。</p>
-        </div>` : ''}
+        ${pickListHtml('必吃名單', info.eat, forecastCity(day, spot))}
+        ${pickListHtml('必買伴手禮', info.buy, forecastCity(day, spot))}
         ${info.hi ? `<div><h3 class="font-bold text-ink">不要錯過</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-beni">${info.hi.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         ${info.tips ? `<div><h3 class="font-bold text-ink">出發前知道</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-plum">${info.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 
@@ -429,7 +414,7 @@ function renderMap() {
   else dayMap.setView([34.85, 135.5], 9);
 }
 
-// ==================== 旅遊攻略：四個功能塊，各自一頁 ====================
+// ==================== 旅遊攻略：功能塊選單，各自一頁 ====================
 let guideInHistory = false; // 從選單點進來的，返回時交給瀏覽器的上一頁
 
 function showGuide(id) {
@@ -503,40 +488,65 @@ function renderCoupons() {
     </button>`).join('');
 }
 
-// 先分城市，再分地點；同一地點就算排在不同天也放在一起
-function renderFoodGuide() {
+// 必吃名單（eat）與必買伴手禮（buy）共用：先分城市，再分地點；同一地點就算排在不同天也放在一起
+function renderPlaceGuide(targetId, key) {
   const cities = new Map();
   appData.days.forEach(day => day.spots.forEach(spot => {
-    const { eat, area = spot.location } = detailOf(spot);
-    if (!eat) return;
-    const city = forecastCity(day, spot);
-    if (!cities.has(city)) cities.set(city, new Map());
-    const areas = cities.get(city);
-    if (!areas.has(area)) areas.set(area, []);
-    areas.get(area).push(...eat.map(e => ({ ...e, spot, date: day.date })));
+    const info = detailOf(spot);
+    (info[key] || []).forEach(pick => {
+      const city = pick.city || forecastCity(day, spot);
+      const area = pick.area || info.area || spot.location;
+      if (!cities.has(city)) cities.set(city, new Map());
+      const areas = cities.get(city);
+      if (!areas.has(area)) areas.set(area, []);
+      areas.get(area).push({ ...pick, spot, date: day.date });
+    });
   }));
 
-  $('food-guide').innerHTML = [...cities].map(([city, areas]) => `
+  $(targetId).innerHTML = [...cities].map(([city, areas]) => `
     <section>
       <h3 class="font-bold text-lg text-plum">${esc(city)}</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 items-start">
-        ${[...areas].map(([area, foods]) => `
+        ${[...areas].map(([area, picks]) => `
         <div class="bg-oshiroi border border-slate-200 rounded-2xl overflow-hidden">
           <h4 class="px-4 py-2.5 bg-sakura font-bold text-ink text-base flex items-center gap-1.5"><i class="ph-fill ph-map-pin text-beni"></i> ${esc(area)}</h4>
           <div class="divide-y divide-slate-200">
-            ${foods.map(f => `
-            <button onclick="openSpotById('${f.spot.id}')" class="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-sakura/60 transition">
+            ${picks.map(p => `
+            <button onclick="openSpotById('${p.spot.id}')" class="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-sakura/60 transition">
               <span class="min-w-0 flex-1">
-                <span class="block font-bold text-ink text-sm sm:text-base">${f.dish}</span>
-                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">${f.shop}${f.price ? `・${f.price}` : ''}</span>
+                <span class="block font-bold text-ink text-sm sm:text-base">${p.dish || p.item}</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">${p.shop}${p.price ? `・${p.price}` : ''}</span>
               </span>
-              <span class="text-xs text-slate-600 shrink-0">${esc(f.date)}</span>
+              <span class="text-xs text-slate-600 shrink-0">${esc(p.date)}</span>
               <i class="ph-bold ph-caret-right text-beni shrink-0"></i>
             </button>`).join('')}
           </div>
         </div>`).join('')}
       </div>
     </section>`).join('');
+}
+
+// 景點頁裡的清單，點店家開地圖
+function pickListHtml(title, picks, spotCity) {
+  if (!picks) return '';
+  return `
+        <div>
+          <h3 class="font-bold text-ink">${title}</h3>
+          <ul class="mt-1 divide-y divide-slate-200">
+            ${picks.map(p => `
+              <li>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.shop} ${p.city || spotCity}`)}" target="_blank" rel="noopener" class="flex items-start justify-between gap-3 py-3">
+                  <span class="min-w-0">
+                    <b class="block text-ink">${p.dish || p.item}</b>
+                    <span class="block text-sm text-plum">${p.shop} <i class="ph-bold ph-navigation-arrow text-xs"></i></span>
+                    ${p.note ? `<span class="block text-xs text-slate-600 mt-0.5">${p.note}</span>` : ''}
+                  </span>
+                  ${p.price ? `<span class="shrink-0 text-sm font-bold text-beni">${p.price}</span>` : ''}
+                </a>
+              </li>`).join('')}
+          </ul>
+          <p class="text-xs text-slate-500">價格與時間是 2026 年 12 月查到的資料，出發前請再確認。</p>
+        </div>`;
 }
 
 function openCoupon(i) {
