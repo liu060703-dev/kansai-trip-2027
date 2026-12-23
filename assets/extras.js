@@ -6,7 +6,7 @@ const FORECAST_URL = location.hostname.endsWith('github.io') ? 'https://kansai-t
 
 const tagIcons = { 景點: 'ph-camera', 美食: 'ph-fork-knife', 交通: 'ph-train', 購物: 'ph-shopping-bag', 體驗: 'ph-sparkle', 住宿: 'ph-bed' };
 
-let journal = { visited: {}, favs: {}, notes: {} };
+let journal = { favs: {}, notes: {} };
 let activeFilter = '全部';
 let forecast = { status: 'loading', cities: {} };
 let mapVisible = false;
@@ -36,7 +36,6 @@ function toast(msg) {
 
 const detailOf = spot => spotDetails[spot.id] || {};
 const photoOf = spot => spotPhotos[detailOf(spot).photo];
-const isVisited = spot => Boolean(journal.visited[spot.id]);
 const matchesFilter = spot =>
   activeFilter === '全部' || (activeFilter === '收藏' ? Boolean(journal.favs[spot.id]) : spot.tag === activeFilter);
 
@@ -173,11 +172,6 @@ function thumbHtml(spot) {
   return p
     ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" onerror="this.style.visibility='hidden'" class="${box} object-cover bg-sakura">`
     : `<span class="${box} bg-sakura text-fuji flex items-center justify-center text-3xl"><i class="ph-bold ${tagIcons[spot.tag] || 'ph-map-pin'}"></i></span>`;
-}
-
-function dayProgressHtml(dayData) {
-  const done = dayData.spots.filter(isVisited).length;
-  return `<div class="text-xs font-bold text-plum bg-plum/10 px-2.5 py-1 rounded-xl">打卡 ${done}/${dayData.spots.length}</div>`;
 }
 
 function renderFilterBar() {
@@ -362,8 +356,7 @@ function renderSpotDialog() {
 
     <div class="sheet-actions">
       <button onclick="stepSpot(-1)" ${isFirst ? 'disabled' : ''} aria-label="上一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-left"></i></button>
-      <button onclick="toggleFav()" aria-pressed="${fav}" aria-label="收藏" class="sheet-icon-btn ${fav ? 'text-beni' : ''}"><i class="${fav ? 'ph-fill' : 'ph-bold'} ph-heart"></i></button>
-      <button onclick="toggleVisited()" aria-pressed="${isVisited(spot)}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${isVisited(spot) ? 'bg-plum/10 text-plum border border-plum' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="ph-bold ${isVisited(spot) ? 'ph-check' : 'ph-map-pin-line'}"></i> ${isVisited(spot) ? '已打卡，點此取消' : '打卡'}</button>
+      <button onclick="toggleFav()" aria-pressed="${fav}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${fav ? 'bg-beni/10 text-beni border border-beni' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="${fav ? 'ph-fill' : 'ph-bold'} ph-heart"></i> ${fav ? '已收藏，點此取消' : '收藏'}</button>
       <button onclick="stepSpot(1)" ${isLast ? 'disabled' : ''} aria-label="下一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-right"></i></button>
     </div>`;
   $('spot-dialog').querySelector('.sheet-scroll').scrollTop = keepScroll;
@@ -377,17 +370,15 @@ function saveNote(text) {
   saveJournal();
 }
 
-function toggleKey(group, message) {
+function toggleFav() {
   const id = currentSpot().id;
-  const on = !journal[group][id];
-  if (on) journal[group][id] = Date.now(); else delete journal[group][id];
+  const on = !journal.favs[id];
+  if (on) journal.favs[id] = Date.now(); else delete journal.favs[id];
   saveJournal();
   renderSpotDialog();
   renderTimeline();
-  if (on) toast(message);
+  if (on) toast('已加入收藏，可用上方篩選查看');
 }
-const toggleVisited = () => toggleKey('visited', '已打卡');
-const toggleFav = () => toggleKey('favs', '已加入收藏，可用上方篩選查看');
 
 async function shareSpot() {
   const spot = currentSpot();
@@ -428,7 +419,7 @@ function renderMap() {
       if (!ll || ll[1] < 130 || !matchesFilter(s)) return;
       line.push(ll);
       points.push(ll);
-      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin ${isVisited(s) ? 'done' : ''}">${sIdx + 1}</span>` });
+      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin">${sIdx + 1}</span>` });
       L.marker(ll, { icon, title: s.title, alt: s.title }).on('click', () => openSpot(dIdx, sIdx)).addTo(mapLayer);
     });
     L.polyline(line, { color: '#432348', weight: 3, opacity: 0.6, dashArray: '6 8' }).addTo(mapLayer);

@@ -244,7 +244,6 @@ function timelineHtml(printing = false) {
               </div>
             </div>
           </div>
-          ${dayProgressHtml(dayData)}
         </div>
 
         <!-- 當日主題 -->
@@ -286,7 +285,6 @@ function timelineHtml(printing = false) {
               <div class="flex flex-wrap items-center gap-2">
                 <span class="whitespace-nowrap font-mono font-bold text-xs text-fuji bg-white px-2 py-0.5 rounded-md border border-slate-200/70">${esc(spot.time)}</span>
                 <span class="whitespace-nowrap text-[11px] px-2 py-0.5 rounded-full font-bold ${tagClass}">${esc(spot.tag)}</span>
-                ${isVisited(spot) ? '<span class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-plum text-white">已打卡</span>' : ''}
                 ${forecastHtml(dayData, spot)}
                 ${distanceHtml(dayData, spot)}
               </div>
