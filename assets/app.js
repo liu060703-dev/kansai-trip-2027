@@ -208,6 +208,7 @@ async function printTrip() {
 // --- 每日行程時間軸渲染 ---
 function renderTimeline() {
   document.getElementById('timeline-container').innerHTML = timelineHtml();
+  renderLocationBar();
 }
 
 function timelineHtml(printing = false) {
@@ -284,6 +285,7 @@ function timelineHtml(printing = false) {
                 <span class="whitespace-nowrap text-[11px] px-2 py-0.5 rounded-full font-bold ${tagClass}">${esc(spot.tag)}</span>
                 ${isVisited(spot) ? '<span class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-plum text-white">已打卡</span>' : ''}
                 ${forecastHtml(dayData, spot)}
+                ${distanceHtml(dayData, spot)}
               </div>
               
               <div class="flex items-center gap-1 no-print">

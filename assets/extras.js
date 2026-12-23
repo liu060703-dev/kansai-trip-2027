@@ -424,6 +424,7 @@ function renderMap() {
     });
     L.polyline(line, { color: '#432348', weight: 3, opacity: 0.6, dashArray: '6 8' }).addTo(mapLayer);
   });
+  drawHere(points);
   if (points.length) dayMap.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
   else dayMap.setView([34.85, 135.5], 9);
 }
@@ -467,6 +468,12 @@ function renderCoupons() {
         <span class="inline-flex items-center gap-1.5 text-sm font-bold text-beni mt-2"><i class="ph-bold ph-barcode text-lg"></i> 顯示條碼</span>
       </span>
     </button>`).join('');
+}
+
+// 手機版攻略字卡：點標題才展開裡面的選項（電腦版一律展開，見 app.css）
+function toggleGuide(button) {
+  const open = button.closest('.guide-card').classList.toggle('open');
+  button.setAttribute('aria-expanded', open);
 }
 
 function renderFoodGuide() {

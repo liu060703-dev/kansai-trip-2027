@@ -83,6 +83,10 @@
       <!-- 類別篩選、地圖與新增 -->
       <div class="flex items-center gap-2 no-print">
         <div class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar" id="filter-bar" role="group" aria-label="篩選行程類別"></div>
+        <button onclick="locateMe()" id="locate-button" aria-label="我的位置" aria-pressed="false" class="min-h-[40px] shrink-0 text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3 rounded-xl transition flex items-center gap-1.5">
+          <i class="ph-bold ph-gps-fix text-blue-700 text-base"></i>
+          <span class="hidden sm:inline">我的位置</span>
+        </button>
         <button onclick="toggleMap()" id="map-toggle" aria-pressed="false" class="min-h-[40px] shrink-0 text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 rounded-xl transition flex items-center gap-1.5">
           <i class="ph-bold ph-map-trifold text-fuji text-sm"></i>
           <span id="map-toggle-text">顯示地圖</span>
@@ -92,6 +96,9 @@
           <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
         </button>
       </div>
+
+      <!-- 定位結果 -->
+      <div id="location-bar" class="flex items-center gap-2.5 bg-blue-50 border border-blue-200 rounded-2xl p-3 text-xs sm:text-sm text-blue-950 leading-relaxed no-print" hidden></div>
 
       <!-- 互動地圖 -->
       <div id="map-panel" class="hidden bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print">
@@ -153,29 +160,31 @@
     <section id="sec-guides" class="hidden space-y-5">
       
       <!-- 必吃名單 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-          <div class="w-9 h-9 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
+      <div class="guide-card bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="guide-head flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
             <i class="ph-bold ph-fork-knife text-xl"></i>
           </div>
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-ink">必吃名單</h2>
+            <h2 class="text-base sm:text-lg font-bold text-ink"><button type="button" class="guide-toggle text-left" onclick="toggleGuide(this)" aria-expanded="false">必吃名單</button></h2>
             <p class="text-xs text-slate-500">照行程順序排好，點開看店家、價格與營業時間</p>
           </div>
+          <i class="guide-caret ph-bold ph-caret-down ml-auto shrink-0" aria-hidden="true"></i>
         </div>
         <div id="food-guide" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
       <!-- 1. 撕票優惠券 (Ticket Stub Coupons) -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-          <div class="w-9 h-9 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
+      <div class="guide-card bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="guide-head flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
             <i class="ph-bold ph-ticket text-xl"></i>
           </div>
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-ink">免稅購物優惠券指南</h2>
+            <h2 class="text-base sm:text-lg font-bold text-ink"><button type="button" class="guide-toggle text-left" onclick="toggleGuide(this)" aria-expanded="false">免稅購物優惠券指南</button></h2>
             <p class="text-xs text-slate-500">點選店家就會彈出條碼與使用條件，結帳時連同護照一起出示</p>
           </div>
+          <i class="guide-caret ph-bold ph-caret-down ml-auto shrink-0" aria-hidden="true"></i>
         </div>
 
         <div class="flex gap-3 bg-amber-50 border border-amber-300 rounded-xl p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
@@ -190,15 +199,16 @@
       </div>
 
       <!-- 2. 關西交通全攻略 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-          <div class="w-9 h-9 rounded-xl bg-fuji/15 text-fuji flex items-center justify-center">
+      <div class="guide-card bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="guide-head flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-fuji/15 text-fuji flex items-center justify-center">
             <i class="ph-bold ph-train text-xl"></i>
           </div>
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-ink">關西交通全攻略</h2>
+            <h2 class="text-base sm:text-lg font-bold text-ink"><button type="button" class="guide-toggle text-left" onclick="toggleGuide(this)" aria-expanded="false">關西交通全攻略</button></h2>
             <p class="text-xs text-slate-500">機場特急、ICOCA 綁定與跨城優惠票券</p>
           </div>
+          <i class="guide-caret ph-bold ph-caret-down ml-auto shrink-0" aria-hidden="true"></i>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
@@ -228,15 +238,16 @@
       </div>
 
       <!-- 3. Day 5 USJ 環球影城攻略 -->
-      <div class="bg-seigaiha text-oshiroi rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-        <div class="flex items-center gap-3 border-b border-white/15 pb-3.5">
+      <div class="guide-card bg-seigaiha text-oshiroi rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="guide-head flex items-center gap-3 border-b border-white/15 pb-3.5">
           <div class="w-10 h-10 rounded-xl bg-beni text-white flex items-center justify-center text-xl shrink-0">
             <i class="ph-bold ph-sparkle"></i>
           </div>
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white">Day 5 日本環球影城 (USJ) 實戰攻略</h2>
+            <h2 class="text-base sm:text-lg font-bold text-white"><button type="button" class="guide-toggle text-left" onclick="toggleGuide(this)" aria-expanded="false">Day 5 日本環球影城 (USJ) 實戰攻略</button></h2>
             <p class="text-xs text-white/75">週四平日入園｜超級任天堂世界整理券搶票秘訣</p>
           </div>
+          <i class="guide-caret ph-bold ph-caret-down ml-auto shrink-0" aria-hidden="true"></i>
         </div>
 
         <div class="rounded-xl bg-white text-ink p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -443,5 +454,6 @@
   <script src="assets/app.js"></script>
   <script src="assets/extras.js"></script>
   <script src="assets/decoration.js"></script>
+  <script src="assets/location.js"></script>
 </body>
 </html>
