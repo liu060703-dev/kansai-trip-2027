@@ -15,21 +15,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M6 30a24 24 0 0 1 48 0M12 30a18 18 0 0 1 36 0M18 30a12 12 0 0 1 24 0M24 30a6 6 0 0 1 12 0'/%3E%3Cpath d='M-30 15a30 30 0 0 1 60 0M-24 15a24 24 0 0 1 48 0M-18 15a18 18 0 0 1 36 0M-12 15a12 12 0 0 1 24 0M-6 15a6 6 0 0 1 12 0'/%3E%3Cpath d='M30 15a30 30 0 0 1 60 0M36 15a24 24 0 0 1 48 0M42 15a18 18 0 0 1 36 0M48 15a12 12 0 0 1 24 0M54 15a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* 登機證條碼裝飾 */
-.barcode-deco {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #2B1B2E 0px, #2B1B2E 2px,
-    transparent 2px, transparent 4px,
-    #2B1B2E 4px, #2B1B2E 5px,
-    transparent 5px, transparent 8px,
-    #2B1B2E 8px, #2B1B2E 11px,
-    transparent 11px, transparent 13px,
-    #2B1B2E 13px, #2B1B2E 14px,
-    transparent 14px, transparent 18px
-  );
-}
-
 /* 護照入境章風格 */
 .passport-stamp {
   border-style: double;
@@ -81,12 +66,11 @@ body {
 h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
 
 /* 行程簡介：祇園夜色與舞妓背影 */
-.gion {
-  background-color: #35193B;
-  background-image: linear-gradient(180deg, rgba(43, 19, 48, 0.15), rgba(43, 19, 48, 0.55));
-}
-.gion-art { position: absolute; right: -28px; bottom: 0; height: 100%; max-height: 440px; pointer-events: none; }
-@media (max-width: 767px) { .gion-art { height: 158px; top: 0; right: -6px; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); } }
+.gion-art { float: right; height: 150px; margin: 4px -6px 0 10px; pointer-events: none; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
+@media (min-width: 1024px) { .gion-art { height: 210px; margin: 8px -6px -24px 24px; } }
+/* 其他分頁只留倒數與標題 */
+#app-header.compact :is(#trip-art, #trip-intro, #app-main-title br) { display: none; }
+#app-header.compact #app-main-title { font-size: 1.125rem; }
 
 /* 暖簾：標題列下緣 */
 .noren {

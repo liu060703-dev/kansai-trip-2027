@@ -156,15 +156,8 @@ function countdownText() {
 
 function renderOverview() {
   const cd = countdownText();
-  $('trip-overview').innerHTML = `
-    ${maikoSvg}
-    <div class="relative p-5 sm:p-7 md:pr-72">
-      <div class="pr-28 md:pr-0">
-        <p class="text-sm font-bold text-kin"><span class="text-4xl sm:text-5xl font-serif font-black tabular-nums align-baseline mr-1.5">${cd.big}</span>${cd.small}</p>
-        <h2 class="text-2xl sm:text-4xl font-black leading-snug mt-3">冬天的關西，<br>三座城市慢慢走</h2>
-      </div>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed max-w-[36em]">先在京都住三晚，把古寺與老街留給人少的清晨；途經奈良看鹿，再以大阪為據點玩環球影城、登天守閣、看梅田夜景。最後一天逛完新世界，傍晚搭機回家。</p>
-    </div>`;
+  $('trip-art').innerHTML = maikoSvg;
+  $('trip-countdown').innerHTML = `<span class="text-4xl font-serif font-black tabular-nums mr-1">${cd.big}</span>${cd.small}`;
 }
 
 // ==================== 列表小元件 ====================

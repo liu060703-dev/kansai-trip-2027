@@ -27,6 +27,8 @@ function loadAppData() {
     appData = importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
   }
   updateReturnTimes(appData);
+  // 沒改過標題的舊存檔換成新標題
+  if (appData.mainTitle === '京阪奈 7天6夜 自由行隨身攻略') appData.mainTitle = defaultItineraryData.mainTitle;
 
   const savedPacking = localStorage.getItem('kansai_2027_packing_v2');
   if (savedPacking) {
@@ -94,10 +96,6 @@ function renderMainTitle() {
 function renderBoardingPass() {
   const key = appData.selectedAirline || 'COMBO';
   const cfg = flightConfigs[key] || flightConfigs.COMBO;
-  document.getElementById('bp-airline-name').innerText = cfg.name;
-  document.getElementById('bp-dep-code').innerText = cfg.depCode;
-  document.getElementById('bp-dep-city').innerText = cfg.depCity;
-  document.getElementById('bp-flight-type').innerText = cfg.type;
   document.getElementById('bp-dep-info').innerText = cfg.depInfo;
   document.getElementById('bp-ret-info').innerText = cfg.retInfo;
 }
@@ -145,7 +143,9 @@ function switchTab(tabId) {
     else fab.classList.add('hidden');
   }
 
-  document.getElementById('trip-overview').classList.toggle('hidden', tabId !== 'itinerary');
+  // 精簡標題會收掉換行，只在每日行程開放編輯，避免把換行存丟
+  document.getElementById('app-header').classList.toggle('compact', tabId !== 'itinerary');
+  document.getElementById('app-main-title').contentEditable = tabId === 'itinerary';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 

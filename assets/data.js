@@ -2,9 +2,6 @@
 const flightConfigs = {
   COMBO: {
     name: "跨航高CP值組合 (虎航去 + 華航回)",
-    depCode: "KHH",
-    depCity: "高雄小港",
-    type: "高雄直飛",
     depInfo: "IT284 06:55 ➔ 10:40",
     retInfo: "CI177 20:10 ➔ 22:45",
     note: "極致早去晚回，兼顧票價與回程 23kg 托運額度",
@@ -12,9 +9,6 @@ const flightConfigs = {
   },
   CI: {
     name: "中華航空 (China Airlines)",
-    depCode: "KHH",
-    depCity: "高雄小港",
-    type: "高雄直飛",
     depInfo: "CI176 15:25 ➔ 19:10",
     retInfo: "CI177 20:10 ➔ 22:45",
     note: "早班 CI166 只飛週一、三、五，1/17 週日僅有下午班，選這個方案第一天行程要重排",
@@ -22,9 +16,6 @@ const flightConfigs = {
   },
   BR: {
     name: "長榮航空 (EVA Air)",
-    depCode: "KHH",
-    depCity: "高雄小港",
-    type: "高雄直飛",
     depInfo: "BR182 07:05 ➔ 10:55",
     retInfo: "BR147 20:20 ➔ 22:55",
     note: "五星級傳統航空服務，時間帶與華航相近",
@@ -32,9 +23,6 @@ const flightConfigs = {
   },
   TPE_HSR: {
     name: "桃園出發 + 左營高鐵來回",
-    depCode: "TPE",
-    depCity: "桃園國際機場",
-    type: "高鐵+機捷",
     depInfo: "CI156 08:05 ➔ 11:35",
     retInfo: "CI173 19:00 ➔ 21:25",
     note: "含高鐵+機捷來回 $2,730，雙人可省約 $6,000-$8,000",
@@ -43,7 +31,7 @@ const flightConfigs = {
 };
 
 const defaultItineraryData = {
-  mainTitle: "京阪奈 7天6夜 自由行隨身攻略",
+  mainTitle: "冬天的關西，\n三座城市慢慢走",
   selectedAirline: "COMBO",
   days: [
     { "dayNum":1,"date":"1/17 (日)","city":"京都","title":"抵達關西 ➔ HARUKA 直奔京都 ➔ 伏見稻荷千本鳥居","hotel":"京都車站周邊飯店", spots: [

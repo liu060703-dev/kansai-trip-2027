@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>京阪奈 7天6夜 自由行隨身攻略 (2027/1/17 - 1/23)</title>
+  <title>冬天的關西，三座城市慢慢走｜京阪奈 7天6夜</title>
   
   <meta name="description" content="京阪奈 7 天 6 夜自由行：每日行程、景點介紹、互動地圖、天氣預報、旅費記帳與日文溝通卡。">
   <meta name="theme-color" content="#432348">
@@ -19,135 +19,70 @@
 </head>
 <body class="min-h-screen lg:pb-16 relative selection:bg-beni/20 selection:text-ink">
 
-  <!-- ==================== 頂部標題列 (含日式青海波紋理) ==================== -->
-  <header class="bg-seigaiha text-oshiroi sticky top-0 z-40 shadow-md no-print">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <!-- 可編輯主標題 -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
-          <i class="ph-bold ph-fan text-xl text-kin"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-base md:text-xl font-bold tracking-wide outline-none border-b border-transparent hover:border-white/40 focus:border-beni focus:bg-black/20 px-1 py-0.5 rounded transition truncate">
-              京阪奈 7天6夜 自由行隨身攻略
-            </h1>
-            <i class="ph-bold ph-pencil-simple text-xs text-white/60 shrink-0"></i>
-          </div>
-          <p class="text-[11px] text-white/75 px-1 font-mono tracking-wider">2027.01.17 — 01.23<span class="hidden sm:inline"> ｜ KANSAI TRIP</span></p>
+  <!-- ==================== 頂部欄：倒數、標題與行程簡介 ==================== -->
+  <header id="app-header" class="bg-seigaiha text-oshiroi no-print">
+    <div class="flow-root max-w-5xl mx-auto px-4 pt-3 pb-4 lg:pb-6">
+      <div class="flex items-center justify-between gap-2">
+        <p class="flex flex-wrap items-baseline gap-x-2.5 min-w-0">
+          <span id="trip-countdown" class="text-sm font-bold text-kin"></span>
+          <span class="text-xs text-white/80">2027/1/17–1/23</span>
+        </p>
+        <!-- 快捷操作按鈕 -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="window.print()" class="min-h-[38px] flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs">
+            <i class="ph-bold ph-printer text-sm"></i>
+            <span class="hidden sm:inline">列印/PDF</span>
+          </button>
+          <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[38px] flex items-center gap-1 bg-beni/90 hover:bg-beni text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs" title="重置為初始行程">
+            <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
+            <span class="hidden md:inline">重置</span>
+          </button>
         </div>
       </div>
-
-      <!-- 快捷操作按鈕 -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="window.print()" class="min-h-[38px] flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-1.5 rounded-xl font-medium transition text-xs">
-          <i class="ph-bold ph-printer text-sm"></i>
-          <span class="hidden sm:inline">列印/PDF</span>
-        </button>
-        <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[38px] flex items-center gap-1 bg-beni/90 hover:bg-beni text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs" title="重置為初始行程">
-          <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
-          <span class="hidden md:inline">重置</span>
-        </button>
-      </div>
+      <div id="trip-art"></div>
+      <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-2xl lg:text-4xl font-black leading-snug lg:mt-2 outline-none rounded focus:bg-black/20">冬天的關西，<br>三座城市慢慢走</h1>
+      <p id="trip-intro" class="mt-2 lg:mt-3 text-sm lg:text-base leading-relaxed max-w-[42em]">先在京都住三晚，把古寺與老街留給人少的清晨；途經奈良看鹿，再以大阪為據點玩環球影城、登天守閣、看梅田夜景。最後一天逛完新世界，晚上搭機回家。</p>
     </div>
-
-    <!-- 電腦版頂部導覽列 (手機版隱藏，改用底部固定導覽列) -->
-    <nav class="hidden lg:flex max-w-5xl mx-auto px-4 gap-1 border-t border-white/15 text-sm">
-      <button onclick="switchTab('itinerary')" id="tab-desktop-itinerary" class="desktop-tab-btn border-b-2 border-beni text-white font-bold px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-calendar-blank text-base"></i> 每日行程表
-      </button>
-      <button onclick="switchTab('packing')" id="tab-desktop-packing" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-suitcase-rolling text-base"></i> 行李清單
-      </button>
-      <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
-      </button>
-      <button onclick="switchTab('tools')" id="tab-desktop-tools" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-toolbox text-base"></i> 旅行工具
-      </button>
-    </nav>
-    <div class="noren" aria-hidden="true"></div>
+    <div class="noren lg:hidden" aria-hidden="true"></div>
   </header>
+
+  <!-- 電腦版頂部導覽列 (手機版隱藏，改用底部固定導覽列) -->
+  <nav class="hidden lg:block sticky top-0 z-40 bg-seigaiha text-oshiroi text-sm shadow-md no-print">
+    <div class="flex max-w-5xl mx-auto px-4 gap-1 border-t border-white/15">
+    <button onclick="switchTab('itinerary')" id="tab-desktop-itinerary" class="desktop-tab-btn border-b-2 border-beni text-white font-bold px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-calendar-blank text-base"></i> 每日行程表
+    </button>
+    <button onclick="switchTab('packing')" id="tab-desktop-packing" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-suitcase-rolling text-base"></i> 行李清單
+    </button>
+    <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
+    </button>
+    <button onclick="switchTab('tools')" id="tab-desktop-tools" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-toolbox text-base"></i> 旅行工具
+    </button>
+    </div>
+    <div class="noren" aria-hidden="true"></div>
+  </nav>
 
   <!-- ==================== 主內容區域 ==================== -->
   <main class="max-w-5xl mx-auto px-3.5 sm:px-4 py-5 space-y-5">
 
-    <!-- ==================== 行程簡介 ==================== -->
-    <section id="trip-overview" class="relative overflow-hidden rounded-2xl shadow-soft gion text-white no-print"></section>
-
     <!-- ==================== SECTION 1: 每日行程表 ==================== -->
     <section id="sec-itinerary" class="space-y-4">
-      <!-- 登機證樣式航班資訊橫幅 (Boarding Pass) -->
-      <div class="relative bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft overflow-hidden">
-        <!-- 頂部航空公司色條 -->
-        <div class="bg-fuji text-white pl-4 pr-2 py-1 flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 font-bold tracking-wide">
-            <i class="ph-fill ph-airplane-tilt text-kin text-sm"></i>
-            <span>BOARDING PASS</span>
-            <span class="opacity-50">|</span>
-            <span id="bp-airline-name" class="font-medium text-white/95">跨航高CP值組合 (IT + CI)</span>
-          </div>
-          <button onclick="openFlightDialog()" class="min-h-[40px] shrink-0 bg-white/15 hover:bg-beni px-3 rounded-xl font-bold flex items-center gap-1 transition no-print">
-            <i class="ph-bold ph-arrows-left-right"></i> 切換航班
-          </button>
+      <!-- 航班字卡 -->
+      <div class="bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft pl-3.5 pr-2 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:gap-6 text-xs leading-relaxed min-w-0">
+          <p><b class="text-plum">去程</b> <span id="bp-dep-info" class="font-mono text-ink"></span></p>
+          <p><b class="text-beni">回程</b> <span id="bp-ret-info" class="font-mono text-ink"></span></p>
         </div>
-
-        <!-- 登機證主體 -->
-        <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 relative">
-          <!-- 左側：起降機場大字代碼 -->
-          <div class="flex items-center justify-between md:justify-start gap-4 sm:gap-6 flex-1">
-            <div>
-              <div id="bp-dep-code" class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KHH</div>
-              <div id="bp-dep-city" class="text-[11px] text-slate-500 mt-1 font-medium">高雄小港</div>
-            </div>
-
-            <div class="flex-1 md:flex-none md:w-28 flex flex-col items-center">
-              <span id="bp-flight-type" class="text-[10px] font-bold text-plum bg-plum/10 px-2 py-0.5 rounded-full mb-1">直飛航班</span>
-              <div class="w-full flex items-center gap-1 text-fuji">
-                <div class="h-[2px] flex-1 border-b-2 border-dashed border-fuji/40"></div>
-                <i class="ph-fill ph-airplane text-beni text-lg transform rotate-90"></i>
-                <div class="h-[2px] flex-1 border-b-2 border-dashed border-fuji/40"></div>
-              </div>
-              <span class="text-[10px] font-mono text-slate-400 mt-1">7D6N TRIP</span>
-            </div>
-
-            <div class="text-right md:text-left">
-              <div class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KIX</div>
-              <div class="text-[11px] text-slate-500 mt-1 font-medium">大阪關西 T1</div>
-            </div>
-          </div>
-
-          <!-- 虛線撕裂線 + 兩側半圓票券缺口 (桌面版為垂直線，手機版為水平線) -->
-          <div class="relative flex md:flex-col items-center justify-center my-1 md:my-0 md:mx-2">
-            <!-- 手機版左右半圓缺口 -->
-            <div class="md:hidden absolute -left-6 w-5 h-5 rounded-full bg-oshiroi border-r border-slate-200"></div>
-            <div class="md:hidden absolute -right-6 w-5 h-5 rounded-full bg-oshiroi border-l border-slate-200"></div>
-            <div class="w-full md:w-px h-px md:h-16 border-b-2 md:border-b-0 md:border-l-2 border-dashed border-slate-200"></div>
-          </div>
-
-          <!-- 右側：去回程詳細時刻與條碼裝飾 -->
-          <div class="flex items-center justify-between gap-4 md:w-80 shrink-0">
-            <div class="space-y-1.5 text-xs flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="bg-plum text-white text-[10px] font-bold px-1.5 py-0.5 rounded">去程</span>
-                <span id="bp-dep-info" class="font-mono font-bold text-ink">IT284 06:55 ➔ 10:40</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="bg-beni text-white text-[10px] font-bold px-1.5 py-0.5 rounded">回程</span>
-                <span id="bp-ret-info" class="font-mono font-bold text-ink">CI177 20:10 ➔ 22:45</span>
-              </div>
-            </div>
-            <!-- 條碼裝飾 -->
-            <div class="hidden sm:flex flex-col items-center opacity-75">
-              <div class="w-10 h-11 barcode-deco"></div>
-              <span class="text-[8px] font-mono text-slate-400 tracking-widest mt-0.5">KANSAI27</span>
-            </div>
-          </div>
-        </div>
+        <button onclick="openFlightDialog()" class="min-h-[40px] shrink-0 bg-sakura hover:bg-slate-200/70 text-ink text-xs font-bold px-3 rounded-xl flex items-center gap-1 transition no-print">
+          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換航班
+        </button>
       </div>
 
       <!-- 天數選單 + 模式切換 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print space-y-2.5">
+      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print lg:space-y-2.5">
         <div class="day-dock"><div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 lg:justify-between" id="day-tabs-header" role="group" aria-label="選擇天數"></div></div>
 
         <div class="flex items-center justify-between gap-2 lg:pt-2 lg:border-t border-slate-100">
