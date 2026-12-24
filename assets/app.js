@@ -19,13 +19,13 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function loadAppData() {
-  const saved = localStorage.getItem('kansai_2027_app_v3');
+  const saved = localStorage.getItem(TRIP_KEY);
   if (saved) {
     try { appData = JSON.parse(saved); } catch (e) { appData = JSON.parse(JSON.stringify(defaultItineraryData)); }
   } else {
-    appData = importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
+    appData = importSevenDayTrip() || importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
   }
-  updateSavedTrip(appData);
+  if (!flightConfigs[appData.selectedAirline]) appData.selectedAirline = 'COMBO';
   // 沒改過標題的舊存檔換成新標題
   if (appData.mainTitle === '京阪奈 7天6夜 自由行隨身攻略') appData.mainTitle = defaultItineraryData.mainTitle;
   if (appData.mainTitle) appData.mainTitle = oneLine(appData.mainTitle);
@@ -39,7 +39,7 @@ function loadAppData() {
 }
 
 function saveAppData() {
-  localStorage.setItem('kansai_2027_app_v3', JSON.stringify(appData));
+  localStorage.setItem(TRIP_KEY, JSON.stringify(appData));
   renderMainTitle();
   renderBoardingPass();
   renderTimeline();
@@ -100,7 +100,10 @@ function renderMainTitle() {
 // 由班號前兩碼對應航空公司圖標
 const airlineNames = { IT: '台灣虎航', CI: '中華航空', BR: '長榮航空' };
 function flightLine(info) {
+  if (!info) return '<span class="whitespace-nowrap">時刻待查</span>';
   const code = info.slice(0, 2);
+  // 沒有圖標的航空公司只顯示班號
+  if (!airlineNames[code]) return `<span class="whitespace-nowrap">${info}</span>`;
   return `<img src="assets/airlines/${code.toLowerCase()}.svg" alt="${airlineNames[code]}" title="${airlineNames[code]}" class="w-9 min-[360px]:w-12 h-6 object-contain shrink-0"><span class="whitespace-nowrap">${info}</span>`;
 }
 
@@ -462,7 +465,7 @@ function openFlightDialog() {
       <div class="flex items-start justify-between gap-3">
         <div>
           <h2 id="flight-dialog-title" class="text-xl sm:text-2xl font-black">切換航班</h2>
-          <p class="text-sm text-slate-600 mt-1">票價是舊的估算，訂票前請重新查價</p>
+          <p class="text-sm text-slate-600 mt-1">1/16 出發的來回參考價，訂票前請重新查價</p>
         </div>
         <button onclick="document.getElementById('flight-dialog').close()" aria-label="關閉" class="w-11 h-11 shrink-0 rounded-full bg-sakura text-lg"><i class="ph-bold ph-x"></i></button>
       </div>

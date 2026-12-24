@@ -1,5 +1,6 @@
 // 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、必吃名單、優惠條碼
 
+const TRIP_KEY = 'kansai_2027_app_v4';
 const JOURNAL_KEY = 'kansai_2027_journal_v1';
 // 日本氣象廳近 7 日預報，由 Cloudflare Worker 每晚 21:00（台灣時間）更新
 const FORECAST_URL = location.hostname.endsWith('github.io') ? 'https://kansai-trip-2027.liu060703.workers.dev/api/forecast' : '/api/forecast';
@@ -39,7 +40,43 @@ const photoOf = spot => spotPhotos[detailOf(spot).photo];
 const matchesFilter = spot =>
   activeFilter === '全部' || (activeFilter === '收藏' ? Boolean(journal.favs[spot.id]) : spot.tag === activeFilter);
 
-// 把舊的 9 天存檔搬到 7 天版：保留使用者改過的內容、刪掉的項目與自訂景點。舊存檔不動，留作備份。
+// 7 天版之後改過的預設文字：[舊, 新]。存檔裡還是舊文字才換，使用者自己改過的不動
+const changedSinceSevenDays = {
+  'd1-1': { desc: ['七天旅程從這裡開始', '六天旅程從這裡開始'] },
+  'd4-2': { time: ['09:45 - 12:15', '09:45 - 11:45'] },
+  'd4-3': {
+    time: ['12:30 - 14:30', '12:00 - 14:30'],
+    title: ['春日大社 & 奈良町志津香釜飯', '春日大社 & 奈良釜飯午餐'],
+    desc: ['午餐吃現煮釜飯與現搗艾草麻糬', '再回車站前吃現煮釜飯與現搗艾草麻糬']
+  },
+  'd4-4': { desc: ['換到大阪住五晚', '換到大阪住兩晚'] },
+  'd7-6': { title: ['圓滿結束 7 天旅程', '圓滿結束 6 天旅程'] }
+};
+
+// 把 7 天存檔搬到 6 天版：拿掉大阪城、梅田那天，其餘保留使用者的修改、刪除、順序與自訂景點。
+// 那天的自訂景點移到最後一天。舊存檔不動，留作備份。
+function importSevenDayTrip() {
+  let old;
+  try { old = JSON.parse(localStorage.getItem('kansai_2027_app_v3')); } catch (e) { return null; }
+  if (old?.days?.length !== 7) return null;
+  updateSavedTrip(old);
+
+  const spotsOf = day => day.spots.filter(s => !/^d6-/.test(s.id));
+  const [d1, d2, d3, d4, d5, dropped, last] = old.days.map(spotsOf);
+  const kept = [d1, d2, d3, d4, d5, [...dropped, ...last]];
+  kept.flat().forEach(s => Object.entries(changedSinceSevenDays[s.id] || {}).forEach(([field, [before, after]]) => {
+    s[field] = (s[field] || '').replace(before, after);
+  }));
+
+  const trip = JSON.parse(JSON.stringify(defaultItineraryData));
+  trip.days.forEach((d, i) => { d.spots = kept[i]; });
+  if (old.selectedAirline) trip.selectedAirline = old.selectedAirline;
+  if (old.mainTitle) trip.mainTitle = old.mainTitle;
+  localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
+  return trip;
+}
+
+// 把舊的 9 天存檔搬到 6 天版：保留使用者改過的內容、刪掉的項目與自訂景點。舊存檔不動，留作備份。
 function importNineDayTrip() {
   let old;
   try { old = JSON.parse(localStorage.getItem('kansai_2027_app_v2')); } catch (e) { return null; }
@@ -63,11 +100,11 @@ function importNineDayTrip() {
   }));
   const removed = Object.keys(legacySpots).filter(t => !kept.has(t)).map(t => legacySpots[t].id);
   trip.days.forEach(d => { d.spots = d.spots.filter(s => !removed.includes(s.id)); });
-  localStorage.setItem('kansai_2027_app_v3', JSON.stringify(trip));
+  localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
   return trip;
 }
 
-// 更新已存檔行程裡的舊回程時間與「九天」字樣；使用者自己改過的內容不動
+// 更新 7 天存檔裡的舊回程時間與「九天」字樣；使用者自己改過的內容不動
 function updateSavedTrip(trip) {
   const newTimes = { 'd7-5': ['16:50 - 20:15', '16:50 - 19:50'], 'd7-6': ['20:35 - 22:50', '20:10 - 22:45'] };
   trip.days.flatMap(d => d.spots).forEach(s => {
@@ -159,10 +196,10 @@ const maikoSvg = `
 function countdownText() {
   const day = 86400000;
   const todayJst = Math.floor((Date.now() + 9 * 3600000) / day);
-  const start = Date.UTC(2027, 0, 17) / day;
+  const start = Date.UTC(2027, 0, 16) / day;
   if (todayJst < start) return { big: start - todayJst, small: '天後出發' };
-  if (todayJst <= start + 6) return { big: todayJst - start + 1, small: '／7 天，旅行中' };
-  return { big: 7, small: '天旅程已完成' };
+  if (todayJst <= start + 5) return { big: todayJst - start + 1, small: '／6 天，旅行中' };
+  return { big: 6, small: '天旅程已完成' };
 }
 
 function renderOverview() {
