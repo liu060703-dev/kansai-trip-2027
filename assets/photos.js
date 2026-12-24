@@ -225,42 +225,6 @@ const spotPhotos = {
     "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Universal_CityWalk_Osaka.JPG"
   },
-  "osakacastle": {
-    "src": "assets/img/osakacastle.jpg",
-    "thumb": "assets/img/osakacastle-s.jpg",
-    "alt": "大阪城天守閣",
-    "author": "Manish Prabhune",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_-_Japan.jpg"
-  },
-  "umeda": {
-    "src": "assets/img/umeda.jpg",
-    "thumb": "assets/img/umeda-s.jpg",
-    "alt": "梅田阪急百貨",
-    "author": "KishujiRapid",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Umeda_Hankyu_Department_Store.JPG"
-  },
-  "umedasky": {
-    "src": "assets/img/umedasky.jpg",
-    "thumb": "assets/img/umedasky-s.jpg",
-    "alt": "梅田藍天大廈",
-    "author": "Martin Falbisoner",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-01.jpg"
-  },
-  "yakiniku": {
-    "src": "assets/img/yakiniku.jpg",
-    "thumb": "assets/img/yakiniku-s.jpg",
-    "alt": "日式燒肉",
-    "author": "mypicture",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:090906_yakiniku.jpg"
-  },
   "nambayasaka": {
     "src": "assets/img/nambayasaka.jpg",
     "thumb": "assets/img/nambayasaka-s.jpg",

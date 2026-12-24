@@ -8,7 +8,6 @@ const cityMeta = {
 // --- 狀態管理 ---
 let appData = null;
 let activeDayFilter = 1;
-let viewMode = 'single';
 let packingState = {};
 let pendingConfirmAction = null;
 
@@ -20,13 +19,16 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 function loadAppData() {
-  const saved = localStorage.getItem('kansai_2027_app_v3');
+  const saved = localStorage.getItem(TRIP_KEY);
   if (saved) {
     try { appData = JSON.parse(saved); } catch (e) { appData = JSON.parse(JSON.stringify(defaultItineraryData)); }
   } else {
-    appData = importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
+    appData = importSevenDayTrip() || importNineDayTrip() || JSON.parse(JSON.stringify(defaultItineraryData));
   }
-  updateReturnTimes(appData);
+  if (!flightConfigs[appData.selectedAirline]) appData.selectedAirline = 'COMBO';
+  // 沒改過標題的舊存檔換成新標題
+  if (appData.mainTitle === '京阪奈 7天6夜 自由行隨身攻略') appData.mainTitle = defaultItineraryData.mainTitle;
+  if (appData.mainTitle) appData.mainTitle = oneLine(appData.mainTitle);
 
   const savedPacking = localStorage.getItem('kansai_2027_packing_v2');
   if (savedPacking) {
@@ -37,16 +39,21 @@ function loadAppData() {
 }
 
 function saveAppData() {
-  localStorage.setItem('kansai_2027_app_v3', JSON.stringify(appData));
+  localStorage.setItem(TRIP_KEY, JSON.stringify(appData));
   renderMainTitle();
   renderBoardingPass();
   renderTimeline();
   renderExtras();
 }
 
+// 標題固定顯示成一行，舊存檔的換行也一併收掉
+function oneLine(title) {
+  return title.trim().replace(/，\s*\n\s*/g, '，').replace(/\s*\n\s*/g, ' ');
+}
+
 function saveMainTitle(newTitle) {
   if (newTitle && newTitle.trim()) {
-    appData.mainTitle = newTitle.trim();
+    appData.mainTitle = oneLine(newTitle);
     saveAppData();
   }
 }
@@ -71,7 +78,6 @@ document.getElementById('confirm-modal-btn').addEventListener('click', () => {
 function resetItineraryConfirmed() {
   appData = JSON.parse(JSON.stringify(defaultItineraryData));
   activeDayFilter = 1;
-  viewMode = 'single';
   saveAppData();
   renderAll();
 }
@@ -81,7 +87,6 @@ function renderAll() {
   renderBoardingPass();
   renderDayTabsHeader();
   renderTimeline();
-  renderFlightOptions();
   renderPackingList();
   renderExtras();
 }
@@ -91,20 +96,29 @@ function renderMainTitle() {
   if (el && appData.mainTitle) el.innerText = appData.mainTitle;
 }
 
-// --- 登機證渲染 ---
+// --- 航班字卡 ---
+// 由班號前兩碼對應航空公司圖標
+const airlineNames = { IT: '台灣虎航', CI: '中華航空', BR: '長榮航空' };
+function flightLine(info) {
+  if (!info) return '<span class="whitespace-nowrap">時刻待查</span>';
+  const code = info.slice(0, 2);
+  // 沒有圖標的航空公司只顯示班號
+  if (!airlineNames[code]) return `<span class="whitespace-nowrap">${info}</span>`;
+  return `<img src="assets/airlines/${code.toLowerCase()}.svg" alt="${airlineNames[code]}" title="${airlineNames[code]}" class="w-9 min-[360px]:w-12 h-6 object-contain shrink-0"><span class="whitespace-nowrap">${info}</span>`;
+}
+
 function renderBoardingPass() {
   const key = appData.selectedAirline || 'COMBO';
   const cfg = flightConfigs[key] || flightConfigs.COMBO;
-  document.getElementById('bp-airline-name').innerText = cfg.name;
-  document.getElementById('bp-dep-code').innerText = cfg.depCode;
-  document.getElementById('bp-dep-city').innerText = cfg.depCity;
-  document.getElementById('bp-flight-type').innerText = cfg.type;
-  document.getElementById('bp-dep-info').innerText = cfg.depInfo;
-  document.getElementById('bp-ret-info').innerText = cfg.retInfo;
+  document.getElementById('bp-dep-info').innerHTML = flightLine(cfg.depInfo);
+  document.getElementById('bp-ret-info').innerHTML = flightLine(cfg.retInfo);
 }
 
 // --- 分頁切換 (同時連動手機底部導覽列與電腦頂部導覽列) ---
-function switchTab(tabId) {
+function switchTab(tabId, guide = null) {
+  if (guide) showGuide(guide);
+  else resetGuide();
+
   // 電腦版頁籤樣式
   document.querySelectorAll('.desktop-tab-btn').forEach(btn => {
     btn.classList.remove('border-beni', 'text-white', 'font-bold');
@@ -132,7 +146,7 @@ function switchTab(tabId) {
   }
 
   // 區塊顯示控制
-  ['itinerary', 'flight', 'packing', 'guides', 'tools'].forEach(sec => {
+  ['itinerary', 'packing', 'guides', 'settings'].forEach(sec => {
     const el = document.getElementById(`sec-${sec}`);
     if (el) el.classList.add('hidden');
   });
@@ -146,8 +160,12 @@ function switchTab(tabId) {
     else fab.classList.add('hidden');
   }
 
-  document.getElementById('trip-overview').classList.toggle('hidden', tabId !== 'itinerary');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  scrollToTop('smooth');
+}
+
+// 手機版捲動的是 #app-scroll，電腦版是整個視窗
+function scrollToTop(behavior = 'auto') {
+  [window, document.getElementById('app-scroll')].forEach(el => el.scrollTo({ top: 0, behavior }));
 }
 
 // --- 橫向膠囊選單 ---
@@ -158,7 +176,7 @@ function renderDayTabsHeader() {
   let html = '';
   appData.days.forEach((d, idx) => {
     const dayNum = idx + 1;
-    const isActive = (viewMode === 'single' && activeDayFilter === dayNum);
+    const isActive = (activeDayFilter === dayNum);
     html += `
       <button onclick="selectSingleDay(${dayNum})" aria-pressed="${isActive}" class="lantern ${isActive ? 'on' : ''}">
         <span class="block text-[13px] font-bold">Day ${dayNum}</span>
@@ -169,43 +187,47 @@ function renderDayTabsHeader() {
   container.innerHTML = html;
   const on = container.querySelector('.on');
   if (on) container.scrollLeft = on.offsetLeft - (container.clientWidth - on.offsetWidth) / 2;
-
-  document.getElementById('view-mode-text').innerText = (viewMode === 'single') ? '切換為 7 天全覽' : '切換為單日模式';
-  document.getElementById('view-mode-icon').className = (viewMode === 'single') ? 'ph-bold ph-rows text-fuji text-sm' : 'ph-bold ph-columns text-fuji text-sm';
 }
 
 function selectSingleDay(dayNum) {
   activeDayFilter = dayNum;
-  viewMode = 'single';
   renderDayTabsHeader();
   renderTimeline();
   renderMap();
+  updateDecoration();
 }
 
-function toggleViewMode() {
-  viewMode = (viewMode === 'single') ? 'all' : 'single';
-  renderDayTabsHeader();
-  renderTimeline();
-  renderMap();
+// --- 列印：不論停在哪個分頁、哪一天或哪個篩選，都印出全部行程 ---
+function renderPrintout() {
+  const cfg = flightConfigs[appData.selectedAirline] || flightConfigs.COMBO;
+  document.getElementById('print-trip').innerHTML = `
+    <h1 class="text-2xl font-black">${esc(appData.mainTitle)}</h1>
+    <p class="flex items-center gap-2 text-sm mt-2"><b>去程</b> ${flightLine(cfg.depInfo)}</p>
+    <p class="flex items-center gap-2 text-sm mt-1 mb-4"><b>回程</b> ${flightLine(cfg.retInfo)}</p>
+    ${timelineHtml(true).replaceAll('loading="lazy"', '')}`;
 }
+window.addEventListener('beforeprint', renderPrintout);
 
-function navigateDay(delta) {
-  const nextDay = activeDayFilter + delta;
-  if (nextDay >= 1 && nextDay <= appData.days.length) {
-    selectSingleDay(nextDay);
-    window.scrollTo({ top: 120, behavior: 'smooth' });
-  }
+async function printTrip() {
+  renderPrintout();
+  // 等照片載入再列印，最多等 3 秒
+  const photos = [...document.querySelectorAll('#print-trip img')].map(img => img.decode().catch(() => {}));
+  await Promise.race([Promise.all(photos), new Promise(done => setTimeout(done, 3000))]);
+  window.print();
 }
 
 // --- 每日行程時間軸渲染 ---
 function renderTimeline() {
-  const container = document.getElementById('timeline-container');
-  if (!container) return;
+  document.getElementById('timeline-container').innerHTML = timelineHtml();
+  renderLocationBar();
+}
+
+function timelineHtml(printing = false) {
   let html = '';
 
   appData.days.forEach((dayData, dIdx) => {
     const dayNum = dIdx + 1;
-    if (viewMode === 'single' && activeDayFilter !== dayNum) return;
+    if (!printing && activeDayFilter !== dayNum) return;
 
     const meta = cityMeta[dayData.city] || cityMeta['大阪'];
     html += `
@@ -230,7 +252,6 @@ function renderTimeline() {
               </div>
             </div>
           </div>
-          ${dayProgressHtml(dayData)}
         </div>
 
         <!-- 當日主題 -->
@@ -244,7 +265,7 @@ function renderTimeline() {
     `;
 
     dayData.spots.forEach((spot, sIdx) => {
-      if (!matchesFilter(spot)) return;
+      if (!printing && !matchesFilter(spot)) return;
       const locQuery = encodeURIComponent(spot.location || spot.title);
       const mapNavUrl = `https://www.google.com/maps/search/?api=1&query=${locQuery}`;
       let transitRouteUrl = '';
@@ -265,15 +286,15 @@ function renderTimeline() {
           <!-- 時間軸圓點 -->
           <div class="absolute -left-[21px] sm:-left-[25px] top-3.5 w-3.5 h-3.5 rounded-full bg-oshiroi border-[3px] border-beni group-hover:scale-125 transition"></div>
 
-          <div class="bg-oshiroi/70 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 space-y-2.5 hover:border-fuji/50 hover:bg-white transition">
+          <div class="break-inside-avoid bg-oshiroi/70 border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 space-y-2.5 hover:border-fuji/50 hover:bg-white transition">
             
             <!-- 時間與操作列 -->
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="whitespace-nowrap font-mono font-bold text-xs text-fuji bg-white px-2 py-0.5 rounded-md border border-slate-200/70">${esc(spot.time)}</span>
                 <span class="whitespace-nowrap text-[11px] px-2 py-0.5 rounded-full font-bold ${tagClass}">${esc(spot.tag)}</span>
-                ${isVisited(spot) ? '<span class="text-[11px] px-2 py-0.5 rounded-full font-bold bg-plum text-white">已打卡</span>' : ''}
                 ${forecastHtml(dayData, spot)}
+                ${distanceHtml(dayData, spot)}
               </div>
               
               <div class="flex items-center gap-1 no-print">
@@ -330,29 +351,15 @@ function renderTimeline() {
       `;
     });
 
-    if (!dayData.spots.some(matchesFilter)) {
+    if (!printing && !dayData.spots.some(matchesFilter)) {
       html += `<p class="text-sm text-slate-500 pl-4 py-4">這一天沒有符合篩選的行程。</p>`;
     }
     html += `</div>`;
 
-    // 單日模式底部大面積「上一天 / 下一天」切換鍵 (單手大拇指好按)
-    if (viewMode === 'single') {
-      html += `
-        <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100 no-print">
-          <button onclick="navigateDay(-1)" ${dayNum === 1 ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === 1 ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-sakura hover:bg-slate-200 text-ink active:scale-[0.98]'}">
-            <i class="ph-bold ph-caret-left text-base"></i> 上一天 ${dayNum > 1 ? `(Day ${dayNum - 1})` : ''}
-          </button>
-          <button onclick="navigateDay(1)" ${dayNum === appData.days.length ? 'disabled' : ''} class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition ${dayNum === appData.days.length ? 'bg-slate-100 text-slate-300 cursor-not-allowed' : 'bg-plum hover:bg-[#2A1730] text-white shadow-sm active:scale-[0.98]'}">
-            下一天 ${dayNum < appData.days.length ? `(Day ${dayNum + 1})` : ''} <i class="ph-bold ph-caret-right text-base"></i>
-          </button>
-        </div>
-      `;
-    }
-
     html += `</article>`;
   });
 
-  container.innerHTML = html;
+  return html;
 }
 
 // --- 行程 CRUD ---
@@ -449,35 +456,39 @@ function handleSaveEvent(e) {
   closeEventModal();
 }
 
-// --- 航班設定 ---
+// --- 切換航班 ---
+function openFlightDialog() {
+  const selected = appData.selectedAirline || 'COMBO';
+  const dlg = document.getElementById('flight-dialog');
+  dlg.innerHTML = `
+    <div class="sheet-scroll custom-scrollbar p-5 sm:p-7">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="flight-dialog-title" class="text-xl sm:text-2xl font-black">切換航班</h2>
+          <p class="text-sm text-slate-600 mt-1">1/16 出發的來回參考價，訂票前請重新查價</p>
+        </div>
+        <button onclick="document.getElementById('flight-dialog').close()" aria-label="關閉" class="w-11 h-11 shrink-0 rounded-full bg-sakura text-lg"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div class="grid gap-3 mt-5">
+        ${Object.entries(flightConfigs).map(([code, cfg]) => `
+          <button onclick="selectAirline('${code}')" aria-pressed="${code === selected}" class="text-left rounded-2xl p-4 transition border-2 ${code === selected ? 'border-beni bg-beni/5' : 'border-slate-200 bg-oshiroi hover:border-fuji/50'}">
+            <span class="flex items-center justify-between gap-2">
+              <span class="font-bold text-ink text-sm">${cfg.name}</span>
+              ${code === selected ? '<span class="bg-beni text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-bold text-fuji shrink-0">${cfg.priceTag}</span>`}
+            </span>
+            <span class="flex items-center gap-2 text-sm text-ink font-mono mt-2"><b class="text-plum font-sans">去程</b> ${flightLine(cfg.depInfo)}</span>
+            <span class="flex items-center gap-2 text-sm text-ink font-mono mt-1"><b class="text-beni font-sans">回程</b> ${flightLine(cfg.retInfo)}</span>
+            <span class="block text-xs text-slate-600 leading-relaxed mt-2">${cfg.note}</span>
+          </button>`).join('')}
+      </div>
+    </div>`;
+  dlg.showModal();
+}
+
 function selectAirline(code) {
   appData.selectedAirline = code;
   saveAppData();
-  renderFlightOptions();
-}
-
-function renderFlightOptions() {
-  const grid = document.getElementById('flight-options-grid');
-  if (!grid) return;
-  const selected = appData.selectedAirline || 'COMBO';
-
-  grid.innerHTML = Object.keys(flightConfigs).map(code => {
-    const cfg = flightConfigs[code];
-    const isSel = (code === selected);
-    return `
-      <div onclick="selectAirline('${code}')" class="cursor-pointer rounded-2xl p-4 transition border-2 ${isSel ? 'border-beni bg-beni/5 shadow-sm' : 'border-slate-200 bg-oshiroi hover:border-fuji/50'}">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="font-bold text-ink text-sm">${cfg.name}</span>
-          ${isSel ? '<span class="bg-beni text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shrink-0">使用中</span>' : `<span class="text-xs font-mono font-bold text-fuji">${cfg.priceTag}</span>`}
-        </div>
-        <div class="space-y-1 text-xs text-slate-600 font-mono">
-          <p><span class="text-plum font-sans font-bold">去程：</span>${cfg.depInfo}</p>
-          <p><span class="text-beni font-sans font-bold">回程：</span>${cfg.retInfo}</p>
-        </div>
-        <p class="text-[11px] text-slate-500 mt-2.5 pt-2 border-t border-slate-200/70">${cfg.note}</p>
-      </div>
-    `;
-  }).join('');
+  document.getElementById('flight-dialog').close();
 }
 
 // --- 行李清單 ---

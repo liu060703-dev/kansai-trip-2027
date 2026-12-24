@@ -15,21 +15,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M0 30a30 30 0 0 1 60 0M6 30a24 24 0 0 1 48 0M12 30a18 18 0 0 1 36 0M18 30a12 12 0 0 1 24 0M24 30a6 6 0 0 1 12 0'/%3E%3Cpath d='M-30 15a30 30 0 0 1 60 0M-24 15a24 24 0 0 1 48 0M-18 15a18 18 0 0 1 36 0M-12 15a12 12 0 0 1 24 0M-6 15a6 6 0 0 1 12 0'/%3E%3Cpath d='M30 15a30 30 0 0 1 60 0M36 15a24 24 0 0 1 48 0M42 15a18 18 0 0 1 36 0M48 15a12 12 0 0 1 24 0M54 15a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* 登機證條碼裝飾 */
-.barcode-deco {
-  background-image: repeating-linear-gradient(
-    90deg,
-    #2B1B2E 0px, #2B1B2E 2px,
-    transparent 2px, transparent 4px,
-    #2B1B2E 4px, #2B1B2E 5px,
-    transparent 5px, transparent 8px,
-    #2B1B2E 8px, #2B1B2E 11px,
-    transparent 11px, transparent 13px,
-    #2B1B2E 13px, #2B1B2E 14px,
-    transparent 14px, transparent 18px
-  );
-}
-
 /* 護照入境章風格 */
 .passport-stamp {
   border-style: double;
@@ -70,23 +55,32 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* 列印版行程平常不顯示 */
+#print-trip { display: none; }
+
 @media print {
   .no-print { display: none !important; }
   body { background-color: #FFFFFF !important; color: #000000 !important; padding-bottom: 0 !important; }
   .print-shadow-none { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
   .page-break { page-break-before: always; }
+  @page { margin: 10mm; }
+  /* 縮小版面，五個行程剛好一頁 A4 */
+  #print-trip { display: block !important; zoom: .74; }
+  #print-trip article:first-of-type { page-break-before: auto; }
+  dialog { display: none !important; }
 }
 
 /* 標題用明體，呼應京都老舖招牌 */
 h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
 
-/* 行程簡介：祇園夜色與舞妓背影 */
-.gion {
-  background-color: #35193B;
-  background-image: linear-gradient(180deg, rgba(43, 19, 48, 0.15), rgba(43, 19, 48, 0.55));
-}
-.gion-art { position: absolute; right: -28px; bottom: 0; height: 100%; max-height: 440px; pointer-events: none; }
-@media (max-width: 767px) { .gion-art { height: 158px; top: 0; right: -6px; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); } }
+/* 頂部欄：祇園夜色與舞妓背影 */
+/* 貼齊頂部欄右下角 */
+.gion-art { position: absolute; right: 8px; bottom: 0; height: 76px; pointer-events: none; mask-image: linear-gradient(#000 86%, transparent); -webkit-mask-image: linear-gradient(#000 86%, transparent); }
+
+/* 飄雪、下雨裝飾：蓋在內容上但不擋點擊，在導覽列之下 */
+#decoration:not([hidden]) { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
+
+#sec-guides [hidden] { display: none; }
 
 /* 暖簾：標題列下緣 */
 .noren {
@@ -124,10 +118,27 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
   color: #fff;
 }
 
-/* 手機：天數選單固定在底部導覽列上方，單手就能切換 */
-@media (max-width: 1023px) {
+/* 手機：頁面固定一個螢幕高，只有 #app-scroll 捲動。
+   iOS 收起鍵盤後會把 position: fixed 的元素留在畫面中間，所以底部的元素都不用 fixed。 */
+@media screen and (max-width: 1023px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  #app-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 6.5rem;
+  }
+  /* 以 body 為定位基準，不會跟著 #app-scroll 捲動；單手就能切換天數 */
   .day-dock {
-    position: fixed;
+    position: absolute;
     left: 0;
     right: 0;
     bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
@@ -136,7 +147,7 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
     background: #F3E6EB;
     border-top: 1px solid #D9C3CE;
   }
-  body { padding-bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px)); }
+  #decoration:not([hidden]), body > #toast { position: absolute; }
 }
 @media print { .day-dock { display: none; } }
 
@@ -173,7 +184,6 @@ h1, h2, h3, h4, .font-serif { font-family: 'Noto Serif TC', serif; }
 .sheet-icon-btn:disabled { opacity: 0.35; }
 @media (min-width: 768px) {
   .sheet-dialog { width: 42rem; margin: auto; max-height: 88dvh; border-radius: 1.25rem; }
-  #phrase-dialog { width: 30rem; }
 }
 body:has(dialog[open]) { overflow: hidden; }
 
@@ -191,29 +201,16 @@ body:has(dialog[open]) { overflow: hidden; }
   font: 700 14px 'Noto Sans TC', sans-serif;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
-.map-pin.done { background: #432348; }
+.here-dot { display: block; width: 20px; height: 20px; border-radius: 50%; background: #1D4ED8; border: 3px solid #fff; box-shadow: 0 1px 6px rgb(29 78 216 / 0.6); }
+#location-bar[hidden] { display: none; }
 
-/* 集章 */
-.stamp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 76px;
-  height: 76px;
-  margin: 0 auto;
-  border-radius: 50%;
-  border: 2px dashed #94A3B8;
-  color: #64748B;
-  font-size: 1.6rem;
-  overflow: hidden;
-}
-.stamp.on { border: 4px double #B8283F; padding: 3px; color: #B8283F; transform: rotate(var(--tilt)); }
-.stamp img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+/* 停在日期列與功能列上方，並避開 iPhone 底部安全區 */
+#mobile-fab { bottom: calc(10.75rem + env(safe-area-inset-bottom, 0px)); }
 
 #toast {
   position: fixed;
   left: 50%;
-  bottom: 10rem;
+  bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));
   transform: translate(-50%, 1rem);
   background: #2B1B2E;
   color: #fff;

@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>京阪奈 7天6夜 自由行隨身攻略 (2027/1/17 - 1/23)</title>
+  <title>冬天的關西，三座城市慢慢走｜京阪奈 6天5夜</title>
   
-  <meta name="description" content="京阪奈 7 天 6 夜自由行：每日行程、景點介紹、互動地圖、天氣預報、預算與集章。">
+  <meta name="description" content="京阪奈 6 天 5 夜自由行：每日行程、景點介紹、互動地圖、天氣預報、必吃名單與優惠條碼。">
   <meta name="theme-color" content="#432348">
+  <link rel="icon" href="assets/icons/penguin-favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/penguin-favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/penguin-180.png">
+  <link rel="manifest" href="assets/icons/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="關西 2027">
   <link rel="stylesheet" href="assets/tailwind.css">
   <link rel="stylesheet" href="assets/vendor/phosphor/bold.css">
   <link rel="stylesheet" href="assets/vendor/phosphor/fill.css">
@@ -19,161 +24,83 @@
 </head>
 <body class="min-h-screen lg:pb-16 relative selection:bg-beni/20 selection:text-ink">
 
-  <!-- ==================== 頂部標題列 (含日式青海波紋理) ==================== -->
-  <header class="bg-seigaiha text-oshiroi sticky top-0 z-40 shadow-md no-print">
-    <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-      <!-- 可編輯主標題 -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
-          <i class="ph-bold ph-fan text-xl text-kin"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-base md:text-xl font-bold tracking-wide outline-none border-b border-transparent hover:border-white/40 focus:border-beni focus:bg-black/20 px-1 py-0.5 rounded transition truncate">
-              京阪奈 7天6夜 自由行隨身攻略
-            </h1>
-            <i class="ph-bold ph-pencil-simple text-xs text-white/60 shrink-0"></i>
-          </div>
-          <p class="text-[11px] text-white/75 px-1 font-mono tracking-wider">2027.01.17 — 01.23<span class="hidden sm:inline"> ｜ KANSAI TRIP</span></p>
-        </div>
-      </div>
-
-      <!-- 快捷操作按鈕 -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="window.print()" class="min-h-[38px] flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/20 text-white px-3 py-1.5 rounded-xl font-medium transition text-xs">
-          <i class="ph-bold ph-printer text-sm"></i>
-          <span class="hidden sm:inline">列印/PDF</span>
-        </button>
-        <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[38px] flex items-center gap-1 bg-beni/90 hover:bg-beni text-white px-2.5 py-1.5 rounded-xl font-medium transition text-xs" title="重置為初始行程">
-          <i class="ph-bold ph-arrow-counter-clockwise text-sm"></i>
-          <span class="hidden md:inline">重置</span>
-        </button>
-      </div>
+  <!-- 手機版由這一層捲動，底部功能欄不必浮動定位 -->
+  <div id="app-scroll">
+  <!-- ==================== 頂部欄：倒數與標題 ==================== -->
+  <header id="app-header" class="bg-seigaiha text-oshiroi no-print">
+    <div class="relative max-w-5xl mx-auto px-4 py-3">
+      <p class="flex items-center gap-2 min-w-0 leading-tight">
+        <span id="countdown-number" class="text-4xl font-serif font-black tabular-nums leading-none text-kin"></span>
+        <span>
+          <span id="countdown-label" class="block text-sm font-bold text-kin"></span>
+          <span class="block text-xs text-white/80">2027/1/16–1/21</span>
+        </span>
+      </p>
+      <div id="trip-art"></div>
+      <h1 id="app-main-title" contenteditable="true" onblur="saveMainTitle(this.innerText)" title="點擊即可直接修改標題" class="text-lg font-black leading-snug mt-1 mr-[50px] outline-none rounded focus:bg-black/20">冬天的關西，三座城市慢慢走</h1>
     </div>
-
-    <!-- 電腦版頂部導覽列 (手機版隱藏，改用底部固定導覽列) -->
-    <nav class="hidden lg:flex max-w-5xl mx-auto px-4 gap-1 border-t border-white/15 text-sm">
-      <button onclick="switchTab('itinerary')" id="tab-desktop-itinerary" class="desktop-tab-btn border-b-2 border-beni text-white font-bold px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-calendar-blank text-base"></i> 每日行程表
-      </button>
-      <button onclick="switchTab('flight')" id="tab-desktop-flight" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-airplane-tilt text-base"></i> 航班設定
-      </button>
-      <button onclick="switchTab('packing')" id="tab-desktop-packing" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-suitcase-rolling text-base"></i> 行李清單
-      </button>
-      <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
-      </button>
-      <button onclick="switchTab('tools')" id="tab-desktop-tools" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
-        <i class="ph-bold ph-stamp text-base"></i> 旅行工具
-      </button>
-    </nav>
-    <div class="noren" aria-hidden="true"></div>
+    <div class="noren lg:hidden" aria-hidden="true"></div>
   </header>
 
+  <!-- 電腦版頂部導覽列 (手機版隱藏，改用底部固定導覽列) -->
+  <nav class="hidden lg:block sticky top-0 z-40 bg-seigaiha text-oshiroi text-sm shadow-md no-print">
+    <div class="flex max-w-5xl mx-auto px-4 gap-1 border-t border-white/15">
+    <button onclick="switchTab('itinerary')" id="tab-desktop-itinerary" class="desktop-tab-btn border-b-2 border-beni text-white font-bold px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-calendar-blank text-base"></i> 每日行程表
+    </button>
+    <button onclick="switchTab('packing')" id="tab-desktop-packing" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-suitcase-rolling text-base"></i> 行李清單
+    </button>
+    <button onclick="switchTab('guides')" id="tab-desktop-guides" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-ticket text-base"></i> 旅遊攻略 & 優惠券
+    </button>
+    <button onclick="switchTab('settings')" id="tab-desktop-settings" class="desktop-tab-btn border-b-2 border-transparent text-white/70 hover:text-white px-4 py-3 flex items-center gap-2 transition">
+      <i class="ph-bold ph-gear text-base"></i> 設定
+    </button>
+    </div>
+    <div class="noren" aria-hidden="true"></div>
+  </nav>
+
   <!-- ==================== 主內容區域 ==================== -->
-  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 py-5 space-y-5">
-
-    <!-- ==================== 行程簡介 ==================== -->
-    <section id="trip-overview" class="relative overflow-hidden rounded-2xl shadow-soft gion text-white no-print"></section>
-
-    <!-- 登機證樣式航班資訊橫幅 (Boarding Pass) -->
-    <section onclick="switchTab('flight')" class="cursor-pointer group relative bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft overflow-hidden transition hover:border-fuji/50">
-      <!-- 頂部航空公司色條 -->
-      <div class="bg-fuji text-white px-4 py-2 flex items-center justify-between text-xs">
-        <div class="flex items-center gap-2 font-bold tracking-wide">
-          <i class="ph-fill ph-airplane-tilt text-kin text-sm"></i>
-          <span>BOARDING PASS</span>
-          <span class="opacity-50">|</span>
-          <span id="bp-airline-name" class="font-medium text-white/95">跨航高CP值組合 (IT + CI)</span>
-        </div>
-        <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full flex items-center gap-1 group-hover:bg-beni transition no-print">
-          <i class="ph-bold ph-arrows-left-right"></i> 切換航班
-        </span>
-      </div>
-
-      <!-- 登機證主體 -->
-      <div class="p-4 sm:p-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 relative">
-        <!-- 左側：起降機場大字代碼 -->
-        <div class="flex items-center justify-between md:justify-start gap-4 sm:gap-6 flex-1">
-          <div>
-            <div id="bp-dep-code" class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KHH</div>
-            <div id="bp-dep-city" class="text-[11px] text-slate-500 mt-1 font-medium">高雄小港</div>
-          </div>
-
-          <div class="flex-1 md:flex-none md:w-28 flex flex-col items-center">
-            <span id="bp-flight-type" class="text-[10px] font-bold text-plum bg-plum/10 px-2 py-0.5 rounded-full mb-1">直飛航班</span>
-            <div class="w-full flex items-center gap-1 text-fuji">
-              <div class="h-[2px] flex-1 border-b-2 border-dashed border-fuji/40"></div>
-              <i class="ph-fill ph-airplane text-beni text-lg transform rotate-90"></i>
-              <div class="h-[2px] flex-1 border-b-2 border-dashed border-fuji/40"></div>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400 mt-1">7D6N TRIP</span>
-          </div>
-
-          <div class="text-right md:text-left">
-            <div class="text-2xl sm:text-3xl font-black font-mono text-ink tracking-tight leading-none">KIX</div>
-            <div class="text-[11px] text-slate-500 mt-1 font-medium">大阪關西 T1</div>
-          </div>
-        </div>
-
-        <!-- 虛線撕裂線 + 兩側半圓票券缺口 (桌面版為垂直線，手機版為水平線) -->
-        <div class="relative flex md:flex-col items-center justify-center my-1 md:my-0 md:mx-2">
-          <!-- 手機版左右半圓缺口 -->
-          <div class="md:hidden absolute -left-6 w-5 h-5 rounded-full bg-oshiroi border-r border-slate-200"></div>
-          <div class="md:hidden absolute -right-6 w-5 h-5 rounded-full bg-oshiroi border-l border-slate-200"></div>
-          <div class="w-full md:w-px h-px md:h-16 border-b-2 md:border-b-0 md:border-l-2 border-dashed border-slate-200"></div>
-        </div>
-
-        <!-- 右側：去回程詳細時刻與條碼裝飾 -->
-        <div class="flex items-center justify-between gap-4 md:w-80 shrink-0">
-          <div class="space-y-1.5 text-xs flex-1">
-            <div class="flex items-center gap-1.5">
-              <span class="bg-plum text-white text-[10px] font-bold px-1.5 py-0.5 rounded">去程</span>
-              <span id="bp-dep-info" class="font-mono font-bold text-ink">IT284 06:55 ➔ 10:40</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <span class="bg-beni text-white text-[10px] font-bold px-1.5 py-0.5 rounded">回程</span>
-              <span id="bp-ret-info" class="font-mono font-bold text-ink">CI177 20:10 ➔ 22:45</span>
-            </div>
-          </div>
-          <!-- 條碼裝飾 -->
-          <div class="hidden sm:flex flex-col items-center opacity-75">
-            <div class="w-10 h-11 barcode-deco"></div>
-            <span class="text-[8px] font-mono text-slate-400 tracking-widest mt-0.5">KANSAI27</span>
-          </div>
-        </div>
-      </div>
-    </section>
+  <main class="no-print max-w-5xl mx-auto px-3.5 sm:px-4 py-5 space-y-5">
 
     <!-- ==================== SECTION 1: 每日行程表 ==================== -->
     <section id="sec-itinerary" class="space-y-4">
-      
-      <!-- 天數選單 + 模式切換 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print space-y-2.5">
-        <div class="day-dock"><div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 lg:justify-between" id="day-tabs-header" role="group" aria-label="選擇天數"></div></div>
-
-        <div class="flex items-center justify-between gap-2 lg:pt-2 lg:border-t border-slate-100">
-          <button onclick="toggleViewMode()" class="min-h-[40px] flex-1 sm:flex-none text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="ph-bold ph-rows text-fuji text-sm" id="view-mode-icon"></i>
-            <span id="view-mode-text">切換為 7 天全覽</span>
-          </button>
-
-          <button onclick="toggleMap()" id="map-toggle" aria-pressed="false" class="min-h-[40px] flex-1 sm:flex-none text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 py-2 rounded-xl transition flex items-center justify-center gap-1.5">
-            <i class="ph-bold ph-map-trifold text-fuji text-sm"></i>
-            <span id="map-toggle-text">顯示地圖</span>
-          </button>
-
-          <!-- 電腦版新增按鈕 (手機版使用右下角 FAB) -->
-          <button onclick="openAddEventModal()" class="hidden lg:flex min-h-[40px] text-xs bg-beni hover:bg-[#971F31] text-white font-bold px-4 py-2 rounded-xl transition items-center gap-1.5 shadow-sm">
-            <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
-          </button>
+      <!-- 航班字卡 -->
+      <div class="bg-cardBg border border-slate-200/90 rounded-2xl shadow-soft pl-3.5 pr-2 py-1.5 flex items-center justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:gap-6 text-[11px] min-[360px]:text-xs leading-relaxed min-w-0">
+          <p class="flex items-center gap-1.5"><b class="text-plum shrink-0">去程</b><span id="bp-dep-info" class="flex items-center gap-1.5 font-mono text-ink"></span></p>
+          <p class="flex items-center gap-1.5"><b class="text-beni shrink-0">回程</b><span id="bp-ret-info" class="flex items-center gap-1.5 font-mono text-ink"></span></p>
         </div>
+        <button onclick="openFlightDialog()" class="min-h-[40px] shrink-0 bg-sakura hover:bg-slate-200/70 text-ink text-xs font-bold px-3 rounded-xl flex items-center gap-1 transition no-print">
+          <i class="ph-bold ph-arrows-left-right text-fuji"></i> 切換<span class="-ml-1 hidden min-[375px]:inline">航班</span>
+        </button>
       </div>
 
-      <!-- 類別篩選 -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar no-print" id="filter-bar" role="group" aria-label="篩選行程類別"></div>
+      <!-- 天數選單 (手機版固定在底部導覽列上方) -->
+      <div class="contents lg:block lg:bg-cardBg lg:border border-slate-200/80 rounded-2xl p-2.5 lg:shadow-soft no-print">
+        <div class="day-dock"><div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1 lg:justify-between" id="day-tabs-header" role="group" aria-label="選擇天數"></div></div>
+      </div>
+
+      <!-- 類別篩選、地圖與新增 -->
+      <div class="flex items-center gap-2 no-print">
+        <div class="flex-1 min-w-0 flex items-center gap-2 overflow-x-auto no-scrollbar" id="filter-bar" role="group" aria-label="篩選行程類別"></div>
+        <button onclick="locateMe()" id="locate-button" aria-label="我的位置" aria-pressed="false" class="min-h-[40px] shrink-0 text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3 rounded-xl transition flex items-center gap-1.5">
+          <i class="ph-bold ph-gps-fix text-blue-700 text-base"></i>
+          <span class="hidden sm:inline">我的位置</span>
+        </button>
+        <button onclick="toggleMap()" id="map-toggle" aria-pressed="false" class="min-h-[40px] shrink-0 text-xs bg-sakura hover:bg-slate-200/70 text-ink font-bold px-3.5 rounded-xl transition flex items-center gap-1.5">
+          <i class="ph-bold ph-map-trifold text-fuji text-sm"></i>
+          <span id="map-toggle-text">顯示地圖</span>
+        </button>
+        <!-- 電腦版新增按鈕 (手機版使用右下角 FAB) -->
+        <button onclick="openAddEventModal()" class="hidden lg:flex min-h-[40px] shrink-0 text-xs bg-beni hover:bg-[#971F31] text-white font-bold px-4 rounded-xl transition items-center gap-1.5 shadow-sm">
+          <i class="ph-bold ph-plus-circle text-sm"></i> 新增自訂景點
+        </button>
+      </div>
+
+      <!-- 定位結果 -->
+      <div id="location-bar" class="flex items-center gap-2.5 bg-blue-50 border border-blue-200 rounded-2xl p-3 text-xs sm:text-sm text-blue-950 leading-relaxed no-print" hidden></div>
 
       <!-- 互動地圖 -->
       <div id="map-panel" class="hidden bg-cardBg border border-slate-200/80 rounded-2xl p-2.5 shadow-soft no-print">
@@ -187,26 +114,7 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: 航班設定 ==================== -->
-    <section id="sec-flight" class="hidden space-y-4">
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <div class="flex items-center gap-2.5 mb-1.5">
-          <div class="w-9 h-9 rounded-xl bg-fuji/10 text-fuji flex items-center justify-center">
-            <i class="ph-bold ph-airplane-tilt text-xl"></i>
-          </div>
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-ink">航班方案選擇</h2>
-            <p class="text-xs text-slate-500">點選後同步更新首頁登機證。票價是原本 1/25 回程的估算，改 1/23 回程請重新查價</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5" id="flight-options-grid">
-          <!-- JS 動態渲染航班選項 -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 3: 行李清單 ==================== -->
+    <!-- ==================== SECTION 2: 行李清單 ==================== -->
     <section id="sec-packing" class="hidden space-y-4">
       <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -250,13 +158,81 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 4: 旅遊攻略 & 購物優惠券 ==================== -->
+    <!-- ==================== SECTION 3: 旅遊攻略 & 購物優惠券 ==================== -->
     <section id="sec-guides" class="hidden space-y-5">
+      <!-- 功能選單 -->
+      <div id="guide-menu" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <button onclick="openGuide('food')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-beni/15 text-beni flex items-center justify-center"><i class="ph-bold ph-fork-knife text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">必吃名單</span>
+            <span class="block text-xs mt-0.5 opacity-75">沿路店家與料理</span>
+          </span>
+        </button>
+        <button onclick="openGuide('gift')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center"><i class="ph-bold ph-gift text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">必買伴手禮</span>
+            <span class="block text-xs mt-0.5 opacity-75">各地名產與價格</span>
+          </span>
+        </button>
+        <button onclick="openGuide('coupon')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center"><i class="ph-bold ph-ticket text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">免稅優惠券</span>
+            <span class="block text-xs mt-0.5 opacity-75">條碼與使用條件</span>
+          </span>
+        </button>
+        <button onclick="openGuide('transit')" class="bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-fuji/15 text-fuji flex items-center justify-center"><i class="ph-bold ph-train text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">關西交通</span>
+            <span class="block text-xs mt-0.5 opacity-75">特急、ICOCA、一日券</span>
+          </span>
+        </button>
+        <button onclick="openGuide('usj')" class="col-span-2 lg:col-span-1 bg-cardBg text-ink border border-slate-200/80 hover:border-beni rounded-2xl p-4 sm:p-6 min-h-[150px] shadow-soft text-left flex flex-col justify-between gap-4 transition active:scale-[0.98]">
+          <span class="w-12 h-12 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center"><i class="ph-bold ph-sparkle text-2xl"></i></span>
+          <span>
+            <span class="block font-serif font-bold text-base sm:text-lg">環球影城</span>
+            <span class="block text-xs mt-0.5 opacity-75">App、整理券與排隊</span>
+          </span>
+        </button>
+      </div>
+      <button id="guide-back" onclick="closeGuide()" hidden class="min-h-[44px] pr-4 text-sm font-bold text-plum flex items-center gap-1.5"><i class="ph-bold ph-caret-left text-base"></i> 旅遊攻略</button>
       
-      <!-- 1. 撕票優惠券 (Ticket Stub Coupons) -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+      <!-- 必吃名單 -->
+      <div id="guide-food" data-guide hidden class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
         <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-          <div class="w-9 h-9 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
+            <i class="ph-bold ph-fork-knife text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">必吃名單</h2>
+            <p class="text-xs text-slate-500">依城市與地點排好，點開看營業時間與介紹</p>
+          </div>
+        </div>
+        <div id="food-guide" class="space-y-6"></div>
+      </div>
+
+      <!-- 必買伴手禮 -->
+      <div id="guide-gift" data-guide hidden class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <i class="ph-bold ph-gift text-xl"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-ink">必買伴手禮</h2>
+            <p class="text-xs text-slate-500">依城市與地點排好，點開看店家與保存天數</p>
+          </div>
+        </div>
+        <p class="rounded-xl bg-amber-50 text-amber-950 p-3.5 text-sm">肉類製品（包括 551 豬肉包）、新鮮水果和生鮮蛋不能帶回台灣，攜帶肉類最高可罰 100 萬元。</p>
+        <div id="gift-guide" class="space-y-6"></div>
+      </div>
+
+      <!-- 1. 撕票優惠券 (Ticket Stub Coupons) -->
+      <div id="guide-coupon" data-guide hidden class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-beni/15 text-beni flex items-center justify-center">
             <i class="ph-bold ph-ticket text-xl"></i>
           </div>
           <div>
@@ -277,9 +253,9 @@
       </div>
 
       <!-- 2. 關西交通全攻略 -->
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+      <div id="guide-transit" data-guide hidden class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
         <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-          <div class="w-9 h-9 rounded-xl bg-fuji/15 text-fuji flex items-center justify-center">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-fuji/15 text-fuji flex items-center justify-center">
             <i class="ph-bold ph-train text-xl"></i>
           </div>
           <div>
@@ -293,7 +269,7 @@
             <h3 class="font-bold text-plum text-sm flex items-center gap-1.5"><i class="ph-bold ph-ticket"></i> HARUKA 機場特急</h3>
             <p class="text-slate-600 leading-relaxed">
               • <b>Day 1 關西機場 ➔ 京都</b>：預購電子票，於 KIX 白色機台掃護照領票，80 分鐘直達京都。<br>
-              • <b>Day 7 難波 ➔ 關西機場</b>：搭南海電鐵空港急行直達，約 45–50 分鐘。
+              • <b>Day 6 難波 ➔ 關西機場</b>：搭南海電鐵空港急行直達，約 45–50 分鐘。
             </p>
           </div>
 
@@ -306,27 +282,27 @@
           </div>
 
           <div class="p-4 bg-oshiroi rounded-xl border border-slate-200/80 space-y-1.5">
-            <h3 class="font-bold text-beni text-sm flex items-center gap-1.5"><i class="ph-bold ph-map-trifold"></i> 推薦必買一日券</h3>
+            <h3 class="font-bold text-beni text-sm flex items-center gap-1.5"><i class="ph-bold ph-map-trifold"></i> 市區交通</h3>
             <p class="text-slate-600 leading-relaxed">
-              • <b>大阪地鐵一日券</b>：Day 6 跑大阪城、梅田，搭 3 趟以上再買比較划算。
+              • <b>大阪地鐵</b>：這次只搭幾趟，刷 ICOCA 就好，不用買一日券。
             </p>
           </div>
         </div>
       </div>
 
       <!-- 3. Day 5 USJ 環球影城攻略 -->
-      <div class="bg-seigaiha text-oshiroi rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
-        <div class="flex items-center gap-3 border-b border-white/15 pb-3.5">
-          <div class="w-10 h-10 rounded-xl bg-beni text-white flex items-center justify-center text-xl shrink-0">
+      <div id="guide-usj" data-guide hidden class="bg-cardBg text-ink border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl shrink-0">
             <i class="ph-bold ph-sparkle"></i>
           </div>
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white">Day 5 日本環球影城 (USJ) 實戰攻略</h2>
-            <p class="text-xs text-white/75">週四平日入園｜超級任天堂世界整理券搶票秘訣</p>
+            <h2 class="text-base sm:text-lg font-bold text-ink">Day 5 日本環球影城 (USJ) 實戰攻略</h2>
+            <p class="text-xs text-slate-600">週三平日入園｜超級任天堂世界整理券搶票秘訣</p>
           </div>
         </div>
 
-        <div class="rounded-xl bg-white text-ink p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="rounded-xl bg-sakura text-ink p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-bold text-sm sm:text-base">先下載 USJ 官方 App</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">綁定門票、看等候時間、領取瑪利歐園區整理券都會用到</p>
@@ -337,74 +313,68 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs leading-relaxed">
-          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
-            <h3 class="font-bold text-beni text-sm">1. 入園前準備與 APP 綁定</h3>
-            <p class="text-white/90">• <b>提前綁定門票</b>：下載 USJ 官方 APP，先掃描綁定所有同行者的門票 QR Code。</p>
-            <p class="text-white/90">• <b>提早 45 分鐘排隊</b>：1/21 公告 09:00 開園，常會提早放行，建議 07:50 前抵達大門。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm leading-relaxed">
+          <div class="bg-beni/5 border-beni/20 p-4 rounded-xl border space-y-1.5">
+            <h3 class="font-bold text-beni text-base">1. 入園前準備與 APP 綁定</h3>
+            <p class="text-slate-700">• <b class="text-ink">提前綁定門票</b>：下載 USJ 官方 APP，先掃描綁定所有同行者的門票 QR Code。</p>
+            <p class="text-slate-700">• <b class="text-ink">提早 45 分鐘排隊</b>：1/20 公告 09:00 開園，常會提早放行，建議 07:50 前抵達大門。</p>
           </div>
 
-          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
-            <h3 class="font-bold text-beni text-sm">2. 瑪利歐「整理券」搶票步驟</h3>
-            <p class="text-white/90">• <b>過閘門立刻開 APP</b>：一通過驗票口，馬上點選「區域入場整理券」。</p>
-            <p class="text-white/90">• <b>全體同批次</b>：勾選所有綁定門票，搶取最早時段進入超級任天堂世界。</p>
+          <div class="bg-amber-50 border-amber-200 p-4 rounded-xl border space-y-1.5">
+            <h3 class="font-bold text-amber-800 text-base">2. 瑪利歐「整理券」搶票步驟</h3>
+            <p class="text-slate-700">• <b class="text-ink">過閘門立刻開 APP</b>：一通過驗票口，馬上點選「區域入場整理券」。</p>
+            <p class="text-slate-700">• <b class="text-ink">全體同批次</b>：勾選所有綁定門票，搶取最早時段進入超級任天堂世界。</p>
           </div>
 
-          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
-            <h3 class="font-bold text-beni text-sm">3. 省時排隊技巧</h3>
-            <p class="text-white/90">• <b>開園直衝</b>：搶完整理券後，先衝「哈利波特禁忌之旅」或「飛天翼龍」。</p>
-            <p class="text-white/90">• <b>Single Rider 單人通道</b>：若排隊超過 60 分鐘，善用單人通道可省下一半時間。</p>
+          <div class="bg-fuji/10 border-fuji/20 p-4 rounded-xl border space-y-1.5">
+            <h3 class="font-bold text-fuji text-base">3. 省時排隊技巧</h3>
+            <p class="text-slate-700">• <b class="text-ink">開園直衝</b>：搶完整理券後，先衝「哈利波特禁忌之旅」或「飛天翼龍」。</p>
+            <p class="text-slate-700">• <b class="text-ink">Single Rider 單人通道</b>：若排隊超過 60 分鐘，善用單人通道可省下一半時間。</p>
           </div>
 
-          <div class="bg-black/20 backdrop-blur-sm p-4 rounded-xl border border-white/10 space-y-1.5">
-            <h3 class="font-bold text-beni text-sm">4. 1月冬季防風與錯峰用餐</h3>
-            <p class="text-white/90">• <b>海風防寒</b>：大阪灣冬季體感極冷，務必帶防風外套、毛帽與暖暖包。</p>
-            <p class="text-white/90">• <b>錯峰吃飯</b>：11:00 前或 14:30 後再進三根掃帚／奇諾比奧咖啡廳避開人潮。</p>
+          <div class="bg-sky-50 border-sky-200 p-4 rounded-xl border space-y-1.5">
+            <h3 class="font-bold text-sky-800 text-base">4. 1月冬季防風與錯峰用餐</h3>
+            <p class="text-slate-700">• <b class="text-ink">海風防寒</b>：大阪灣冬季體感極冷，務必帶防風外套、毛帽與暖暖包。</p>
+            <p class="text-slate-700">• <b class="text-ink">錯峰吃飯</b>：11:00 前或 14:30 後再進三根掃帚／奇諾比奧咖啡廳避開人潮。</p>
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- ==================== SECTION 5: 旅行工具 ==================== -->
-    <section id="sec-tools" class="hidden space-y-5">
+    <!-- ==================== SECTION 4: 設定 ==================== -->
+    <section id="sec-settings" class="hidden space-y-5">
       <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <h2 class="text-base sm:text-lg font-bold text-ink">景點集章冊</h2>
-        <p class="text-xs text-slate-500 mt-0.5">在景點介紹按「打卡」就會蓋章，點印章可以再看一次介紹</p>
-        <div id="stamp-book" class="mt-5 space-y-6"></div>
+        <h2 class="text-base sm:text-lg font-bold text-ink">頁面裝飾</h2>
+        <p class="text-xs text-slate-500 mt-0.5">選「依天氣」時，會照預報換成晴、陰、雪、雨的效果</p>
+        <div id="decoration-options" class="grid grid-cols-4 lg:grid-cols-7 gap-2 mt-4" role="group" aria-label="頁面裝飾"></div>
+        <p id="decoration-status" class="text-xs text-slate-600 mt-3" role="status"></p>
       </div>
 
       <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <h2 class="text-base sm:text-lg font-bold text-ink">旅費記帳與日幣換算</h2>
-        <p class="text-xs text-slate-500 mt-0.5">匯率請填當天牌告，紀錄只存在這台裝置</p>
-        <div id="budget-panel" class="mt-5"></div>
-      </div>
-
-      <div class="bg-cardBg border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-soft">
-        <h2 class="text-base sm:text-lg font-bold text-ink">日文溝通卡</h2>
-        <p class="text-xs text-slate-500 mt-0.5">點卡片放大給店員看，也可以播放發音</p>
-        <div id="phrase-filter" class="flex gap-2 mt-4 overflow-x-auto no-scrollbar"></div>
-        <div id="phrase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div>
+        <h2 class="text-base sm:text-lg font-bold text-ink">列印與重置行程</h2>
+        <p class="text-xs text-slate-500 mt-0.5">列印會包含全部 6 天；重置會清掉你編輯過的行程</p>
+        <div class="grid grid-cols-2 gap-3 mt-4 text-sm font-bold">
+          <button onclick="printTrip()" class="min-h-[48px] rounded-xl bg-plum hover:bg-[#2A1730] text-white flex items-center justify-center gap-2 transition"><i class="ph-bold ph-printer text-lg"></i> 列印／PDF</button>
+          <button onclick="showConfirmDialog('確定要將所有行程重置為初始設定嗎？您自訂編輯的內容將會復原。', resetItineraryConfirmed)" class="min-h-[48px] rounded-xl bg-beni/10 hover:bg-beni/20 text-beni flex items-center justify-center gap-2 transition"><i class="ph-bold ph-arrow-counter-clockwise text-lg"></i> 重置行程</button>
+        </div>
       </div>
     </section>
 
   </main>
+  </div>
 
   <!-- ==================== 手機版右下角浮動新增按鈕 (FAB) ==================== -->
-  <button id="mobile-fab" onclick="openAddEventModal()" aria-label="新增行程" class="lg:hidden fixed bottom-40 right-4 z-40 w-14 h-14 rounded-full bg-beni hover:bg-[#971F31] active:scale-95 text-white shadow-fab flex items-center justify-center transition no-print">
+  <button id="mobile-fab" onclick="openAddEventModal()" aria-label="新增行程" class="lg:hidden absolute right-4 z-40 w-14 h-14 rounded-full bg-beni hover:bg-[#971F31] active:scale-95 text-white shadow-fab flex items-center justify-center transition no-print">
     <i class="ph-bold ph-plus text-2xl"></i>
   </button>
 
   <!-- ==================== 手機版底部固定導覽列 (Fixed Bottom Tab Bar) ==================== -->
-  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-cardBg/95 backdrop-blur-md border-t border-slate-200 shadow-bottom-nav pb-safe no-print">
-    <div class="grid grid-cols-5 h-16">
+  <nav class="lg:hidden shrink-0 relative z-40 bg-cardBg border-t border-slate-200 shadow-bottom-nav pb-safe no-print">
+    <div class="grid grid-cols-4 h-16">
       <button onclick="switchTab('itinerary')" id="tab-mobile-itinerary" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-beni font-bold transition">
         <i class="ph-fill ph-calendar-blank text-xl"></i>
         <span class="text-[11px]">每日行程</span>
-      </button>
-      <button onclick="switchTab('flight')" id="tab-mobile-flight" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
-        <i class="ph-bold ph-airplane-tilt text-xl"></i>
-        <span class="text-[11px]">航班設定</span>
       </button>
       <button onclick="switchTab('packing')" id="tab-mobile-packing" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
         <i class="ph-bold ph-suitcase-rolling text-xl"></i>
@@ -414,9 +384,9 @@
         <i class="ph-bold ph-ticket text-xl"></i>
         <span class="text-[11px]">旅遊攻略</span>
       </button>
-      <button onclick="switchTab('tools')" id="tab-mobile-tools" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
-        <i class="ph-bold ph-stamp text-xl"></i>
-        <span class="text-[11px]">旅行工具</span>
+      <button onclick="switchTab('settings')" id="tab-mobile-settings" class="mobile-tab-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition">
+        <i class="ph-bold ph-gear text-xl"></i>
+        <span class="text-[11px]">設定</span>
       </button>
     </div>
   </nav>
@@ -519,12 +489,16 @@
   <!-- ==================== 景點介紹彈出頁 ==================== -->
   <dialog id="spot-dialog" class="sheet-dialog" aria-labelledby="spot-dialog-title"></dialog>
 
+  <!-- ==================== 切換航班彈出頁 ==================== -->
+  <dialog id="flight-dialog" class="sheet-dialog" aria-labelledby="flight-dialog-title"></dialog>
+
   <!-- ==================== 優惠條碼彈出頁 ==================== -->
   <dialog id="coupon-dialog" class="sheet-dialog" aria-labelledby="coupon-dialog-title"></dialog>
 
-  <!-- ==================== 日文溝通卡放大 ==================== -->
-  <dialog id="phrase-dialog" class="sheet-dialog" aria-label="日文溝通卡"></dialog>
+  <!-- 列印用：全部 6 天，畫面上不顯示 -->
+  <div id="print-trip"></div>
 
+  <canvas id="decoration" class="no-print" aria-hidden="true" hidden></canvas>
   <div id="toast" role="status" aria-live="polite" class="no-print"></div>
 
   <script src="assets/vendor/leaflet/leaflet.js"></script>
@@ -532,5 +506,7 @@
   <script src="assets/photos.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/extras.js"></script>
+  <script src="assets/decoration.js"></script>
+  <script src="assets/location.js"></script>
 </body>
 </html>

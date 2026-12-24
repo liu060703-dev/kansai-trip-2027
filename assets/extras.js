@@ -1,21 +1,19 @@
-// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、集章、記帳、日文溝通卡
+// 互動功能：行程簡介、景點彈出頁、天氣預報、地圖、必吃名單、優惠條碼
 
+const TRIP_KEY = 'kansai_2027_app_v4';
 const JOURNAL_KEY = 'kansai_2027_journal_v1';
-const BUDGET_KEY = 'kansai_2027_budget_v1';
 // 日本氣象廳近 7 日預報，由 Cloudflare Worker 每晚 21:00（台灣時間）更新
 const FORECAST_URL = location.hostname.endsWith('github.io') ? 'https://kansai-trip-2027.liu060703.workers.dev/api/forecast' : '/api/forecast';
 
 const tagIcons = { 景點: 'ph-camera', 美食: 'ph-fork-knife', 交通: 'ph-train', 購物: 'ph-shopping-bag', 體驗: 'ph-sparkle', 住宿: 'ph-bed' };
 
-let journal = { visited: {}, favs: {}, notes: {} };
-let budget = { rate: 0.21, total: 60000, items: [] };
+let journal = { favs: {}, notes: {} };
 let activeFilter = '全部';
 let forecast = { status: 'loading', cities: {} };
 let mapVisible = false;
 let dayMap = null;
 let mapLayer = null;
 let openedSpot = null; // { dIdx, sIdx }
-let phraseCategory = '全部';
 
 const $ = id => document.getElementById(id);
 
@@ -28,7 +26,6 @@ function readStore(key, fallback) {
 }
 
 function saveJournal() { localStorage.setItem(JOURNAL_KEY, JSON.stringify(journal)); }
-function saveBudget() { localStorage.setItem(BUDGET_KEY, JSON.stringify(budget)); }
 
 function toast(msg) {
   const el = $('toast');
@@ -40,11 +37,46 @@ function toast(msg) {
 
 const detailOf = spot => spotDetails[spot.id] || {};
 const photoOf = spot => spotPhotos[detailOf(spot).photo];
-const isVisited = spot => Boolean(journal.visited[spot.id]);
 const matchesFilter = spot =>
   activeFilter === '全部' || (activeFilter === '收藏' ? Boolean(journal.favs[spot.id]) : spot.tag === activeFilter);
 
-// 把舊的 9 天存檔搬到 7 天版：保留使用者改過的內容、刪掉的項目與自訂景點。舊存檔不動，留作備份。
+// 7 天版之後改過的預設文字：[舊, 新]。存檔裡還是舊文字才換，使用者自己改過的不動
+const changedSinceSevenDays = {
+  'd1-1': { desc: ['七天旅程從這裡開始', '六天旅程從這裡開始'] },
+  'd4-2': { time: ['09:45 - 12:15', '09:45 - 11:45'] },
+  'd4-3': {
+    time: ['12:30 - 14:30', '12:00 - 14:30'],
+    title: ['春日大社 & 奈良町志津香釜飯', '春日大社 & 奈良釜飯午餐'],
+    desc: ['午餐吃現煮釜飯與現搗艾草麻糬', '再回車站前吃現煮釜飯與現搗艾草麻糬']
+  },
+  'd4-4': { desc: ['換到大阪住五晚', '換到大阪住兩晚'] },
+  'd7-6': { title: ['圓滿結束 7 天旅程', '圓滿結束 6 天旅程'] }
+};
+
+// 把 7 天存檔搬到 6 天版：拿掉大阪城、梅田那天，其餘保留使用者的修改、刪除、順序與自訂景點。
+// 那天的自訂景點移到最後一天。舊存檔不動，留作備份。
+function importSevenDayTrip() {
+  let old;
+  try { old = JSON.parse(localStorage.getItem('kansai_2027_app_v3')); } catch (e) { return null; }
+  if (old?.days?.length !== 7) return null;
+  updateSavedTrip(old);
+
+  const spotsOf = day => day.spots.filter(s => !/^d6-/.test(s.id));
+  const [d1, d2, d3, d4, d5, dropped, last] = old.days.map(spotsOf);
+  const kept = [d1, d2, d3, d4, d5, [...dropped, ...last]];
+  kept.flat().forEach(s => Object.entries(changedSinceSevenDays[s.id] || {}).forEach(([field, [before, after]]) => {
+    s[field] = (s[field] || '').replace(before, after);
+  }));
+
+  const trip = JSON.parse(JSON.stringify(defaultItineraryData));
+  trip.days.forEach((d, i) => { d.spots = kept[i]; });
+  if (old.selectedAirline) trip.selectedAirline = old.selectedAirline;
+  if (old.mainTitle) trip.mainTitle = old.mainTitle;
+  localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
+  return trip;
+}
+
+// 把舊的 9 天存檔搬到 6 天版：保留使用者改過的內容、刪掉的項目與自訂景點。舊存檔不動，留作備份。
 function importNineDayTrip() {
   let old;
   try { old = JSON.parse(localStorage.getItem('kansai_2027_app_v2')); } catch (e) { return null; }
@@ -68,29 +100,28 @@ function importNineDayTrip() {
   }));
   const removed = Object.keys(legacySpots).filter(t => !kept.has(t)).map(t => legacySpots[t].id);
   trip.days.forEach(d => { d.spots = d.spots.filter(s => !removed.includes(s.id)); });
-  localStorage.setItem('kansai_2027_app_v3', JSON.stringify(trip));
+  localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
   return trip;
 }
 
-// 已存檔的行程若還是舊的回程時間，換成華航冬季班表的時間；使用者自己改過的時間不動
-function updateReturnTimes(trip) {
+// 更新 7 天存檔裡的舊回程時間與「九天」字樣；使用者自己改過的內容不動
+function updateSavedTrip(trip) {
   const newTimes = { 'd7-5': ['16:50 - 20:15', '16:50 - 19:50'], 'd7-6': ['20:35 - 22:50', '20:10 - 22:45'] };
   trip.days.flatMap(d => d.spots).forEach(s => {
     const [before, after] = newTimes[s.id] || [];
     if (before && s.time === before) s.time = after;
+    if (s.id === 'd1-1') s.desc = s.desc.replace('九天旅程從這裡開始', '七天旅程從這裡開始');
   });
 }
 
 function initExtras() {
   journal = readStore(JOURNAL_KEY, journal);
-  budget = readStore(BUDGET_KEY, budget);
   renderTimeline();
   renderExtras();
-  renderPhrases();
-  renderBudget();
   renderCoupons();
+  initDecoration();
 
-  ['spot-dialog', 'phrase-dialog', 'coupon-dialog'].forEach(id => {
+  ['spot-dialog', 'flight-dialog', 'coupon-dialog'].forEach(id => {
     const dlg = $(id);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   });
@@ -106,12 +137,28 @@ function initExtras() {
 
   const linked = location.hash.match(/^#spot=([\w-]+)$/);
   if (linked) openSpotById(linked[1]);
+  if (guideFromUrl()) switchTab('guides', guideFromUrl());
+
+  // iOS 收起鍵盤後可能沒把畫面推回原位
+  document.addEventListener('focusout', () => setTimeout(() => {
+    const typing = document.activeElement?.matches('input, textarea, select, [contenteditable]');
+    if (!typing && matchMedia('(max-width: 1023px)').matches) window.scrollTo(0, 0);
+  }, 150));
+
+  window.addEventListener('popstate', () => {
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    guideInHistory = false;
+    const id = guideFromUrl();
+    if (id) switchTab('guides', id);
+    else showGuide(null);
+  });
 }
 
 function renderExtras() {
+  renderPlaceGuide('food-guide', 'eat');
+  renderPlaceGuide('gift-guide', 'buy');
   renderOverview();
   renderFilterBar();
-  renderStamps();
   renderMap();
 }
 
@@ -146,46 +193,20 @@ const maikoSvg = `
   <path d="M174 0h8v14h-8z" fill="#1C1020"/>
 </svg>`;
 
-const cityRoute = [
-  { city: '京都', days: '1/17–1/19', day: 1, text: '清晨的清水寺、嵐山竹林與千本鳥居' },
-  { city: '奈良', days: '1/20', day: 4, text: '和鹿打招呼，仰望東大寺大佛' },
-  { city: '大阪', days: '1/20–1/23', day: 5, text: '環球影城、天守閣與道頓堀的夜' }
-];
-
 function countdownText() {
   const day = 86400000;
   const todayJst = Math.floor((Date.now() + 9 * 3600000) / day);
-  const start = Date.UTC(2027, 0, 17) / day;
+  const start = Date.UTC(2027, 0, 16) / day;
   if (todayJst < start) return { big: start - todayJst, small: '天後出發' };
-  if (todayJst <= start + 6) return { big: todayJst - start + 1, small: '／7 天，旅行中' };
-  return { big: 7, small: '天旅程已完成' };
+  if (todayJst <= start + 5) return { big: todayJst - start + 1, small: '／6 天，旅行中' };
+  return { big: 6, small: '天旅程已完成' };
 }
 
 function renderOverview() {
-  const all = appData.days.flatMap(d => d.spots);
-  const done = all.filter(isVisited).length;
   const cd = countdownText();
-  $('trip-overview').innerHTML = `
-    ${maikoSvg}
-    <div class="relative p-5 sm:p-7 md:pr-72">
-      <div class="pr-28 md:pr-0">
-        <p class="text-sm font-bold text-kin"><span class="text-4xl sm:text-5xl font-serif font-black tabular-nums align-baseline mr-1.5">${cd.big}</span>${cd.small}</p>
-        <h2 class="text-2xl sm:text-4xl font-black leading-snug mt-3">冬天的關西，<br>三座城市慢慢走</h2>
-      </div>
-      <p class="mt-4 text-sm sm:text-base leading-relaxed max-w-[36em]">先在京都住三晚，把古寺與老街留給人少的清晨；途經奈良看鹿，再以大阪為據點玩環球影城、登天守閣、看梅田夜景。最後一天逛完新世界，傍晚搭機回家。</p>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-5">
-        ${cityRoute.map(c => `
-          <button onclick="selectSingleDay(${c.day}); $('sec-itinerary').scrollIntoView({ behavior: 'smooth' })" class="text-left rounded-xl bg-[#2B1330]/80 hover:bg-[#2B1330] border border-kin/50 p-3 transition">
-            <span class="flex items-baseline justify-between gap-2"><b class="text-base">${c.city}</b><span class="text-xs">${c.days}</span></span>
-            <span class="block text-xs leading-relaxed mt-1">${c.text}</span>
-          </button>`).join('')}
-      </div>
-      <button onclick="switchTab('tools')" class="mt-4 min-h-[40px] w-full flex items-center gap-3 text-xs sm:text-sm font-bold">
-        <span class="shrink-0">已打卡 ${done} / ${all.length}</span>
-        <span class="flex-1 h-2 rounded-full bg-white/30 overflow-hidden"><span class="block h-full bg-kin rounded-full" style="width:${all.length ? done / all.length * 100 : 0}%"></span></span>
-        <span class="shrink-0">看集章冊</span>
-      </button>
-    </div>`;
+  $('trip-art').innerHTML = maikoSvg;
+  $('countdown-number').textContent = cd.big;
+  $('countdown-label').textContent = cd.small;
 }
 
 // ==================== 列表小元件 ====================
@@ -195,11 +216,6 @@ function thumbHtml(spot) {
   return p
     ? `<img src="${p.thumb}" alt="${esc(p.alt)}" loading="lazy" onerror="this.style.visibility='hidden'" class="${box} object-cover bg-sakura">`
     : `<span class="${box} bg-sakura text-fuji flex items-center justify-center text-3xl"><i class="ph-bold ${tagIcons[spot.tag] || 'ph-map-pin'}"></i></span>`;
-}
-
-function dayProgressHtml(dayData) {
-  const done = dayData.spots.filter(isVisited).length;
-  return `<div class="text-xs font-bold text-plum bg-plum/10 px-2.5 py-1 rounded-xl">打卡 ${done}/${dayData.spots.length}</div>`;
 }
 
 function renderFilterBar() {
@@ -225,6 +241,7 @@ async function fetchForecast() {
     forecast.status = 'error';
   }
   renderTimeline();
+  updateDecoration();
   if (openedSpot) renderSpotDialog();
 }
 
@@ -339,6 +356,8 @@ function renderSpotDialog() {
             </div>`).join('')}
         </dl>
 
+        ${pickListHtml('必吃名單', info.eat, forecastCity(day, spot))}
+        ${pickListHtml('必買伴手禮', info.buy, forecastCity(day, spot))}
         ${info.hi ? `<div><h3 class="font-bold text-ink">不要錯過</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-beni">${info.hi.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         ${info.tips ? `<div><h3 class="font-bold text-ink">出發前知道</h3><ul class="mt-2 space-y-1.5 text-sm text-slate-700 list-disc pl-5 marker:text-plum">${info.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
 
@@ -365,8 +384,7 @@ function renderSpotDialog() {
 
     <div class="sheet-actions">
       <button onclick="stepSpot(-1)" ${isFirst ? 'disabled' : ''} aria-label="上一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-left"></i></button>
-      <button onclick="toggleFav()" aria-pressed="${fav}" aria-label="收藏" class="sheet-icon-btn ${fav ? 'text-beni' : ''}"><i class="${fav ? 'ph-fill' : 'ph-bold'} ph-heart"></i></button>
-      <button onclick="toggleVisited()" aria-pressed="${isVisited(spot)}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${isVisited(spot) ? 'bg-plum/10 text-plum border border-plum' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="ph-bold ${isVisited(spot) ? 'ph-check' : 'ph-stamp'}"></i> ${isVisited(spot) ? '已打卡，點此取消' : '打卡蓋章'}</button>
+      <button onclick="toggleFav()" aria-pressed="${fav}" class="flex-1 min-h-[48px] rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition ${fav ? 'bg-beni/10 text-beni border border-beni' : 'bg-plum hover:bg-[#2A1730] text-white'}"><i class="${fav ? 'ph-fill' : 'ph-bold'} ph-heart"></i> ${fav ? '已收藏，點此取消' : '收藏'}</button>
       <button onclick="stepSpot(1)" ${isLast ? 'disabled' : ''} aria-label="下一個行程" class="sheet-icon-btn"><i class="ph-bold ph-caret-right"></i></button>
     </div>`;
   $('spot-dialog').querySelector('.sheet-scroll').scrollTop = keepScroll;
@@ -380,19 +398,15 @@ function saveNote(text) {
   saveJournal();
 }
 
-function toggleKey(group, message) {
+function toggleFav() {
   const id = currentSpot().id;
-  const on = !journal[group][id];
-  if (on) journal[group][id] = Date.now(); else delete journal[group][id];
+  const on = !journal.favs[id];
+  if (on) journal.favs[id] = Date.now(); else delete journal.favs[id];
   saveJournal();
   renderSpotDialog();
   renderTimeline();
-  renderOverview();
-  renderStamps();
-  if (on) toast(message);
+  if (on) toast('已加入收藏，可用上方篩選查看');
 }
-const toggleVisited = () => toggleKey('visited', '蓋章完成，已收進集章冊');
-const toggleFav = () => toggleKey('favs', '已加入收藏，可用上方篩選查看');
 
 async function shareSpot() {
   const spot = currentSpot();
@@ -425,7 +439,7 @@ function renderMap() {
   mapLayer.clearLayers();
   const points = [];
   appData.days.forEach((d, dIdx) => {
-    if (viewMode === 'single' && activeDayFilter !== dIdx + 1) return;
+    if (activeDayFilter !== dIdx + 1) return;
     const line = [];
     d.spots.forEach((s, sIdx) => {
       const ll = detailOf(s).ll;
@@ -433,162 +447,47 @@ function renderMap() {
       if (!ll || ll[1] < 130 || !matchesFilter(s)) return;
       line.push(ll);
       points.push(ll);
-      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin ${isVisited(s) ? 'done' : ''}">${viewMode === 'single' ? sIdx + 1 : d.dayNum}</span>` });
+      const icon = L.divIcon({ className: '', iconSize: [32, 32], html: `<span class="map-pin">${sIdx + 1}</span>` });
       L.marker(ll, { icon, title: s.title, alt: s.title }).on('click', () => openSpot(dIdx, sIdx)).addTo(mapLayer);
     });
     L.polyline(line, { color: '#432348', weight: 3, opacity: 0.6, dashArray: '6 8' }).addTo(mapLayer);
   });
+  drawHere(points);
   if (points.length) dayMap.fitBounds(points, { padding: [36, 36], maxZoom: 16 });
   else dayMap.setView([34.85, 135.5], 9);
 }
 
-// ==================== 集章冊 ====================
-function renderStamps() {
-  $('stamp-book').innerHTML = Object.keys(cityMeta).map(city => {
-    const spots = appData.days.filter(d => d.city === city).flatMap(d => d.spots).filter(s => s.tag !== '交通' && s.tag !== '住宿');
-    if (!spots.length) return '';
-    const done = spots.filter(isVisited).length;
-    return `
-      <div>
-        <div class="flex items-baseline justify-between border-b border-slate-200 pb-2">
-          <h3 class="font-bold text-ink">${city}</h3><span class="text-xs text-slate-600">${done === spots.length ? '全部收集完成' : `${done} / ${spots.length}`}</span>
-        </div>
-        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mt-3">
-          ${spots.map((s, i) => {
-            const p = photoOf(s);
-            const on = isVisited(s);
-            const when = on ? new Date(journal.visited[s.id]) : null;
-            return `
-              <button onclick="openSpotById('${esc(s.id)}')" class="text-center group" aria-label="${esc(s.title)}${on ? '，已打卡' : ''}">
-                <span class="stamp ${on ? 'on' : ''}" style="--tilt:${(i % 3 - 1) * 5}deg">
-                  ${on && p ? `<img src="${p.thumb}" alt="" loading="lazy">` : `<i class="ph-bold ${tagIcons[s.tag] || 'ph-map-pin'}"></i>`}
-                </span>
-                <span class="block text-xs leading-snug mt-2 ${on ? 'font-bold text-ink' : 'text-slate-600'}">${esc(s.title.split(/ ➔ | & | \(/)[0])}</span>
-                ${when ? `<span class="block text-[11px] text-plum">${when.getMonth() + 1}/${when.getDate()} 打卡</span>` : ''}
-              </button>`;
-          }).join('')}
-        </div>
-      </div>`;
-  }).join('');
+// ==================== 旅遊攻略：功能塊選單，各自一頁 ====================
+let guideInHistory = false; // 從選單點進來的，返回時交給瀏覽器的上一頁
+
+function showGuide(id) {
+  $('guide-menu').hidden = Boolean(id);
+  $('guide-back').hidden = !id;
+  document.querySelectorAll('[data-guide]').forEach(el => { el.hidden = el.id !== `guide-${id}`; });
+  scrollToTop();
 }
 
-// ==================== 記帳與換算 ====================
-const expenseTypes = ['餐飲', '交通', '門票', '購物', '住宿', '其他'];
-const yen = n => `¥${Math.round(n).toLocaleString()}`;
-const twd = n => `NT$${Math.round(n * budget.rate).toLocaleString()}`;
-
-function renderBudget() {
-  const field = 'min-h-[44px] w-full bg-oshiroi border border-slate-300 rounded-xl px-3 text-base sm:text-sm text-ink focus:outline-none focus:border-plum';
-  $('budget-panel').innerHTML = `
-    <div class="grid grid-cols-2 gap-3 text-sm">
-      <label class="font-bold">匯率（1 日圓＝台幣）<input type="number" inputmode="decimal" step="0.001" min="0" value="${budget.rate}" oninput="setBudget('rate', this.value)" class="${field} mt-1 font-normal"></label>
-      <label class="font-bold">旅費預算（日圓）<input type="number" inputmode="numeric" min="0" step="1000" value="${budget.total}" oninput="setBudget('total', this.value)" class="${field} mt-1 font-normal"></label>
-    </div>
-    <div id="budget-summary" class="mt-5"></div>
-    <form onsubmit="addExpense(event)" class="grid grid-cols-2 sm:grid-cols-[1fr_8rem_7rem_auto] gap-2.5 mt-5">
-      <input id="exp-name" required maxlength="40" aria-label="花費項目" placeholder="花費項目" class="${field} col-span-2 sm:col-span-1">
-      <input id="exp-yen" required type="number" inputmode="numeric" min="1" aria-label="日圓金額" placeholder="日圓" oninput="$('exp-hint').textContent = this.value ? '約 ' + twd(this.value) : ''" class="${field}">
-      <select id="exp-type" aria-label="花費類別" class="${field}">${expenseTypes.map(t => `<option>${t}</option>`).join('')}</select>
-      <button class="col-span-2 sm:col-span-1 min-h-[44px] px-5 rounded-xl bg-plum hover:bg-[#2A1730] text-white font-bold text-sm">記一筆</button>
-    </form>
-    <p id="exp-hint" class="text-sm text-slate-600 mt-2 h-5"></p>
-    <ul id="expense-list" class="divide-y divide-slate-200 text-sm"></ul>`;
-  renderBudgetResult();
+function openGuide(id) {
+  history.pushState(null, '', `#guide=${id}`);
+  guideInHistory = true;
+  showGuide(id);
 }
 
-function setBudget(key, value) {
-  budget[key] = Math.max(0, Number(value) || 0);
-  saveBudget();
-  renderBudgetResult();
+function closeGuide() {
+  if (guideInHistory) history.back();
+  else resetGuide();
 }
 
-function addExpense(e) {
-  e.preventDefault();
-  budget.items.unshift({ id: Date.now(), name: $('exp-name').value.trim(), yen: Number($('exp-yen').value), type: $('exp-type').value });
-  saveBudget();
-  e.target.reset();
-  $('exp-hint').textContent = '';
-  renderBudgetResult();
+// 回到選單並清掉網址上的頁面標記
+function resetGuide() {
+  guideInHistory = false;
+  if (location.hash.startsWith('#guide=')) history.replaceState(null, '', location.pathname + location.search);
+  showGuide(null);
 }
 
-function removeExpense(id) {
-  budget.items = budget.items.filter(x => x.id !== id);
-  saveBudget();
-  renderBudgetResult();
-}
-
-function renderBudgetResult() {
-  const spent = budget.items.reduce((a, x) => a + x.yen, 0);
-  const left = budget.total - spent;
-  const pct = budget.total ? Math.min(100, spent / budget.total * 100) : 0;
-  const byType = expenseTypes.map(t => [t, budget.items.filter(x => x.type === t).reduce((a, x) => a + x.yen, 0)]).filter(x => x[1]);
-  $('budget-summary').innerHTML = `
-    <div class="flex flex-wrap items-end justify-between gap-2">
-      <p class="text-sm text-slate-600">已花 <b class="text-2xl text-ink tabular-nums">${yen(spent)}</b>　約 ${twd(spent)}</p>
-      <p class="text-sm font-bold ${left < 0 ? 'text-red-700' : 'text-plum'}">${left < 0 ? '超出' : '還有'} ${yen(Math.abs(left))}</p>
-    </div>
-    <div class="h-3 rounded-full bg-sakura overflow-hidden mt-2"><div class="h-full rounded-full ${left < 0 ? 'bg-red-700' : 'bg-plum'}" style="width:${pct}%"></div></div>
-    ${byType.length ? `<p class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-slate-600">${byType.map(([t, n]) => `<span>${t} <b class="text-ink">${yen(n)}</b></span>`).join('')}</p>` : ''}`;
-  $('expense-list').innerHTML = budget.items.length
-    ? budget.items.map(x => `
-      <li class="flex items-center gap-3 py-2">
-        <span class="text-xs text-slate-600 w-8 shrink-0">${esc(x.type)}</span><span class="flex-1 min-w-0 truncate">${esc(x.name)}</span>
-        <span class="text-right"><b class="tabular-nums">${yen(x.yen)}</b><span class="block text-xs text-slate-500">${twd(x.yen)}</span></span>
-        <button onclick="removeExpense(${Number(x.id)})" aria-label="刪除 ${esc(x.name)}" class="w-10 h-10 rounded-lg text-slate-500 hover:bg-sakura hover:text-red-700"><i class="ph-bold ph-trash"></i></button>
-      </li>`).join('')
-    : '<li class="py-4 text-slate-500">還沒有紀錄，輸入金額就會換算成台幣。</li>';
-}
-
-// ==================== 日文溝通卡 ====================
-const phrases = [
-  ['餐廳', '我們有兩位', '二人です', 'futari desu'],
-  ['餐廳', '有中文菜單嗎？', '中国語のメニューはありますか？', 'chūgokugo no menyū wa arimasu ka'],
-  ['餐廳', '請給我這個', 'これをお願いします', 'kore o onegai shimasu'],
-  ['餐廳', '麻煩結帳', 'お会計をお願いします', 'okaikei o onegai shimasu'],
-  ['餐廳', '我對蝦蟹過敏', 'エビとカニのアレルギーがあります', 'ebi to kani no arerugī ga arimasu'],
-  ['購物', '可以免稅嗎？', '免税できますか？', 'menzei dekimasu ka'],
-  ['購物', '可以試穿嗎？', '試着してもいいですか？', 'shichaku shite mo ii desu ka'],
-  ['購物', '可以刷卡嗎？', 'カードは使えますか？', 'kādo wa tsukaemasu ka'],
-  ['交通', '這班車有到這裡嗎？', 'この電車はここに行きますか？', 'kono densha wa koko ni ikimasu ka'],
-  ['交通', '置物櫃在哪裡？', 'コインロッカーはどこですか？', 'koin rokkā wa doko desu ka'],
-  ['交通', '洗手間在哪裡？', 'お手洗いはどこですか？', 'otearai wa doko desu ka'],
-  ['住宿', '可以寄放行李嗎？', '荷物を預かってもらえますか？', 'nimotsu o azukatte moraemasu ka'],
-  ['求助', '可以幫我們拍照嗎？', '写真を撮ってもらえますか？', 'shashin o totte moraemasu ka'],
-  ['求助', '身體不舒服', '体の具合が悪いです', 'karada no guai ga warui desu'],
-  ['求助', '護照不見了', 'パスポートをなくしました', 'pasupōto o nakushimashita']
-];
-
-function renderPhrases() {
-  $('phrase-filter').innerHTML = ['全部', ...new Set(phrases.map(p => p[0]))].map(c => `
-    <button onclick="phraseCategory='${c}'; renderPhrases()" aria-pressed="${c === phraseCategory}" class="min-h-[40px] px-3.5 rounded-xl text-xs font-bold shrink-0 border ${c === phraseCategory ? 'bg-ink text-white border-ink' : 'bg-oshiroi text-ink border-slate-200'}">${c}</button>`).join('');
-  $('phrase-grid').innerHTML = phrases.map((p, i) => phraseCategory !== '全部' && p[0] !== phraseCategory ? '' : `
-    <div class="flex items-stretch bg-oshiroi border border-slate-200 rounded-xl overflow-hidden">
-      <button onclick="showPhrase(${i})" class="flex-1 min-w-0 text-left p-3.5 hover:bg-sakura"><span class="block text-xs text-slate-600">${p[1]}</span><span lang="ja" class="block font-bold text-ink mt-1">${p[2]}</span></button>
-      <button onclick="speak(${i})" aria-label="播放：${p[1]}" class="w-12 shrink-0 text-xl text-plum hover:bg-sakura border-l border-slate-200"><i class="ph-bold ph-speaker-high"></i></button>
-    </div>`).join('');
-}
-
-function showPhrase(i) {
-  const p = phrases[i];
-  $('phrase-dialog').innerHTML = `
-    <div class="p-7 text-center">
-      <p lang="ja" class="text-3xl sm:text-4xl font-black leading-snug text-balance">${p[2]}</p>
-      <p class="text-sm text-slate-600 mt-4">${p[3]}</p><p class="font-bold mt-1">${p[1]}</p>
-      <div class="grid grid-cols-2 gap-2.5 mt-7 font-bold text-sm">
-        <button onclick="$('phrase-dialog').close()" class="min-h-[46px] rounded-xl bg-sakura hover:bg-slate-200">關閉</button>
-        <button onclick="speak(${i})" class="min-h-[46px] rounded-xl bg-plum hover:bg-[#2A1730] text-white"><i class="ph-bold ph-speaker-high"></i> 播放發音</button>
-      </div>
-    </div>`;
-  $('phrase-dialog').showModal();
-}
-
-function speak(i) {
-  if (!window.speechSynthesis) { toast('這個瀏覽器不支援發音'); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(phrases[i][2]);
-  u.lang = 'ja-JP';
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
+function guideFromUrl() {
+  const id = location.hash.match(/^#guide=(\w+)$/)?.[1];
+  return id && $(`guide-${id}`)?.hasAttribute('data-guide') ? id : null;
 }
 
 // ==================== 優惠條碼 ====================
@@ -630,6 +529,67 @@ function renderCoupons() {
         <span class="inline-flex items-center gap-1.5 text-sm font-bold text-beni mt-2"><i class="ph-bold ph-barcode text-lg"></i> 顯示條碼</span>
       </span>
     </button>`).join('');
+}
+
+// 必吃名單（eat）與必買伴手禮（buy）共用：先分城市，再分地點；同一地點就算排在不同天也放在一起
+function renderPlaceGuide(targetId, key) {
+  const cities = new Map();
+  appData.days.forEach(day => day.spots.forEach(spot => {
+    const info = detailOf(spot);
+    (info[key] || []).forEach(pick => {
+      const city = pick.city || forecastCity(day, spot);
+      const area = pick.area || info.area || spot.location;
+      if (!cities.has(city)) cities.set(city, new Map());
+      const areas = cities.get(city);
+      if (!areas.has(area)) areas.set(area, []);
+      areas.get(area).push({ ...pick, spot, date: day.date });
+    });
+  }));
+
+  $(targetId).innerHTML = [...cities].map(([city, areas]) => `
+    <section>
+      <h3 class="font-bold text-lg text-plum">${esc(city)}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2 items-start">
+        ${[...areas].map(([area, picks]) => `
+        <div class="bg-oshiroi border border-slate-200 rounded-2xl overflow-hidden">
+          <h4 class="px-4 py-2.5 bg-sakura font-bold text-ink text-base flex items-center gap-1.5"><i class="ph-fill ph-map-pin text-beni"></i> ${esc(area)}</h4>
+          <div class="divide-y divide-slate-200">
+            ${picks.map(p => `
+            <button onclick="openSpotById('${p.spot.id}')" class="w-full px-4 py-3 flex items-center gap-3 text-left hover:bg-sakura/60 transition">
+              <span class="min-w-0 flex-1">
+                <span class="block font-bold text-ink text-sm sm:text-base">${p.dish || p.item}</span>
+                <span class="block text-xs sm:text-sm text-slate-600 mt-0.5">${p.shop}${p.price ? `・${p.price}` : ''}</span>
+              </span>
+              <span class="text-xs text-slate-600 shrink-0">${esc(p.date)}</span>
+              <i class="ph-bold ph-caret-right text-beni shrink-0"></i>
+            </button>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
+}
+
+// 景點頁裡的清單，點店家開地圖
+function pickListHtml(title, picks, spotCity) {
+  if (!picks) return '';
+  return `
+        <div>
+          <h3 class="font-bold text-ink">${title}</h3>
+          <ul class="mt-1 divide-y divide-slate-200">
+            ${picks.map(p => `
+              <li>
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.shop} ${p.city || spotCity}`)}" target="_blank" rel="noopener" class="flex items-start justify-between gap-3 py-3">
+                  <span class="min-w-0">
+                    <b class="block text-ink">${p.dish || p.item}</b>
+                    <span class="block text-sm text-plum">${p.shop} <i class="ph-bold ph-navigation-arrow text-xs"></i></span>
+                    ${p.note ? `<span class="block text-xs text-slate-600 mt-0.5">${p.note}</span>` : ''}
+                  </span>
+                  ${p.price ? `<span class="shrink-0 text-sm font-bold text-beni">${p.price}</span>` : ''}
+                </a>
+              </li>`).join('')}
+          </ul>
+          <p class="text-xs text-slate-500">價格與時間是 2026 年 12 月查到的資料，出發前請再確認。</p>
+        </div>`;
 }
 
 function openCoupon(i) {
